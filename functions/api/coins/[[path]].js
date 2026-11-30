@@ -49,6 +49,17 @@ const LIVEBOT_COINS = 2000;
 const livebotOwned = async (env, uid) => !!(await env.DB.prepare("select 1 from livebot_orders where uid = ?").bind(uid).first());
 const mwtiklivebotOwned = async (env, uid) => !!(await env.DB.prepare("select 1 from mwtiklivebot_orders where uid = ?").bind(uid).first());
 const mwtiklivebotOwnedFull = async (env, uid) => !!(await env.DB.prepare("select 1 from mwtiklivebot_orders where uid = ? and edition = 'full'").bind(uid).first());
+/* Armonia — $20/month add-on subscription (2026-11-28, Malik's pick).
+ * ARMONIA_CENTS is the monthly price in cents (2000 = $20.00); the
+ * checkout uses inline recurring price_data, never a Stripe Price ID.
+ * Entitlement is status == "active" ONLY — past_due, canceled,
+ * unpaid and anything else all mean Armonia is off. */
+const ARMONIA_CENTS = 2000;
+const armoniaSubForUid = async (env, uid) => await env.DB.prepare("select stripe_subscription_id, status, current_period_end from armonia_subscriptions where uid = ? order by updated_at desc limit 1").bind(uid).first();
+const armoniaActiveSub = async (env, uid) => {
+  const row = await armoniaSubForUid(env, uid);
+  return row && row.status === "active" ? row : null;
+};
 /* CJdropshipping products sold on the site itself (Stripe Checkout).
  * Customer pays through Meechie's Stripe; on payment the webhook auto-creates
  * the CJ order (vid = CJ variant id) and pays it from his CJ balance, so CJ
@@ -129,6 +140,22 @@ const SCHEMA = [
   "create index if not exists mwtiklivebot_orders_uid on mwtiklivebot_orders (uid)",
   "create table if not exists mwtiklivebot_checkouts (session text primary key, uid text not null, edition text not null default 'launch', url text not null, at integer not null)",
   "create index if not exists mwtiklivebot_checkouts_uid on mwtiklivebot_checkouts (uid, at)",
+  // Armonia — $20/month add-on subscription (2026-11-28, Malik's pick):
+  // the buyer owns the base program first, then subscribes. One row
+  // per Stripe subscription, idempotent on the Stripe subscription id.
+  // status is Stripe's own (active / past_due / canceled / unpaid …)
+  // and Armonia is entitled ONLY while status == "active". The
+  // webhook writes this row on checkout.session.completed (first
+  // payment) and keeps it current from customer.subscription.updated
+  // / deleted and invoice.payment_succeeded / payment_failed.
+  // armonia_checkouts remembers a subscription checkout just opened
+  // so a buyer who comes back resumes it instead of opening (and
+  // paying) a second one.
+  "create table if not exists armonia_subscriptions (stripe_subscription_id text primary key, uid text not null, buyer_email text, stripe_customer_id text, status text not null default 'active', current_period_end integer, created_at integer not null, updated_at integer not null)",
+  "create index if not exists armonia_subscriptions_uid on armonia_subscriptions (uid, status)",
+  "create index if not exists armonia_subscriptions_email on armonia_subscriptions (buyer_email, status)",
+  "create table if not exists armonia_checkouts (session text primary key, uid text not null, url text not null, at integer not null)",
+  "create index if not exists armonia_checkouts_uid on armonia_checkouts (uid, at)",
   // MwTiklivebot AUTOMATED fulfilment (2026-11-26): one delivery row
   // per paid order — the webhook mints + registers the key and emails
   // it, nobody touches anything. license_key is the RAW key the buyer
@@ -421,6 +448,24 @@ export async function onRequest({ request, env, params }) {
           try { await fulfilMwtiklivebotOrder(env, s, uid, now); } catch (e) { console.error("mwtiklivebot fulfilment failed for cs:" + s.id, e); }
         }
       }
+      // a paid Armonia subscription (first payment): record the
+      // subscription in armonia_subscriptions (idempotent on the
+      // Stripe subscription id) and land the first $20 in Meechie's
+      // purse as an armonia-subscription sale. The purse credit runs
+      // only when the subscription row is newly inserted, so a
+      // webhook replay never pays twice. current_period_end starts
+      // NULL — the invoice.payment_succeeded event for the first
+      // invoice fills it in within seconds. Renewals credit the
+      // purse on invoice.payment_succeeded (see below), never here.
+      if (s.metadata && s.metadata.kind === "mwtiklivebot-armonia" && s.payment_status === "paid") {
+        const subId = String(s.subscription || "");
+        if (uid && subId) {
+          const now = Date.now();
+          const email = String((s.customer_details && s.customer_details.email) || s.customer_email || "").slice(0, 120);
+          const r = await env.DB.prepare("insert or ignore into armonia_subscriptions (stripe_subscription_id, uid, buyer_email, stripe_customer_id, status, current_period_end, created_at, updated_at) values (?,?,?,?,'active',NULL,?,?)").bind(subId, uid, email, String(s.customer || ""), now, now).run();
+          if (r.meta.changes) await creditPurse(env, { coins: s.amount_total || 0, cents: s.amount_total || 0, source: "armonia-subscription", ref: "cs:" + s.id, data: { uid, subscription: subId } });
+        }
+      }
       // a paid CJ product: auto-create the CJ order and pay it from his CJ
       // balance, so CJ ships it direct. Idempotent on the session id — a
       // retried webhook never double-orders. The profit (what the customer
@@ -464,6 +509,42 @@ export async function onRequest({ request, env, params }) {
           }
         }
       }
+    }
+    // Armonia subscription lifecycle (2026-11-28): Stripe tells us
+    // when a subscription changes, and the program's Armonia gate
+    // reads armonia_subscriptions — active ONLY while status is
+    // "active". Every handler is an idempotent update keyed on the
+    // Stripe subscription id, so replays change nothing twice.
+    // NOTE: the Stripe dashboard must send these events to this
+    // endpoint (in addition to checkout.session.completed) — see
+    // LAUNCH-READINESS.md § "Stripe setup still needed".
+    if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
+      const sub = ev.data.object;
+      const status = ev.type === "customer.subscription.deleted" ? "canceled" : String(sub.status || "active");
+      const cpe = sub.current_period_end ? sub.current_period_end * 1000 : null;
+      await env.DB.prepare("update armonia_subscriptions set status = ?, current_period_end = coalesce(?, current_period_end), updated_at = ? where stripe_subscription_id = ?").bind(status, cpe, Date.now(), String(sub.id)).run();
+    }
+    if (ev.type === "invoice.payment_succeeded") {
+      const inv = ev.data.object, subId = String(inv.subscription || "");
+      if (subId) {
+        const row = await env.DB.prepare("select uid from armonia_subscriptions where stripe_subscription_id = ?").bind(subId).first();
+        const period = inv.lines && inv.lines.data && inv.lines.data[0] && inv.lines.data[0].period ? inv.lines.data[0].period.end * 1000 : null;
+        // Re-activate: this is also the past_due recovery path — a
+        // buyer whose payment failed, then paid, is active again.
+        await env.DB.prepare("update armonia_subscriptions set status = 'active', current_period_end = coalesce(?, current_period_end), updated_at = ? where stripe_subscription_id = ?").bind(period, Date.now(), subId).run();
+        // Renewal purse credit: ONLY subscription_cycle invoices.
+        // The first invoice's $20 was already credited at
+        // checkout.session.completed above — crediting it here too
+        // would pay it twice. Idempotent on the invoice id.
+        if (row && inv.billing_reason === "subscription_cycle" && inv.amount_paid > 0) {
+          const tx = await env.DB.prepare("insert or ignore into coin_tx (id, uid, kind, coins, cents, other, at) values (?,?,?,?,?,?,?)").bind("armonia-inv:" + inv.id, row.uid, "armonia-renewal", 0, inv.amount_paid, subId, Date.now()).run();
+          if (tx.meta.changes) await creditPurse(env, { coins: inv.amount_paid, cents: inv.amount_paid, source: "armonia-subscription", ref: "armonia-inv:" + inv.id, data: { uid: row.uid, subscription: subId } });
+        }
+      }
+    }
+    if (ev.type === "invoice.payment_failed") {
+      const inv = ev.data.object, subId = String(inv.subscription || "");
+      if (subId) await env.DB.prepare("update armonia_subscriptions set status = 'past_due', updated_at = ? where stripe_subscription_id = ?").bind(Date.now(), subId).run();
     }
     return json({ received: true });
   }
@@ -541,6 +622,27 @@ export async function onRequest({ request, env, params }) {
     (await env.DB.prepare("select fingerprint, name, first_seen from mwtiklivebot_license_devices where key_hash = ? order by first_seen").bind(keyHash).all()).results || [];
   const licDeviceList = (devices, thisFp) => devices.map((d) => ({ name: d.name || "a PC", first_seen: d.first_seen, this_device: thisFp ? d.fingerprint === thisFp : false }));
 
+  // Armonia entitlement for a license. A FULL ($300) key INCLUDES
+  // her (Malik's pick, 2026-11-28: "Armonia included in FULL") —
+  // no subscription needed, no expiry. Otherwise, by the buyer
+  // email on the license row (the subscription row carries the same
+  // Stripe customer email): active ONLY while the subscription
+  // status == "active". The program's gate (license.py
+  // armonia_gate) reads this block off every verify/activate
+  // answer. If the base was bought with a different email than the
+  // subscription, the join misses and Armonia reads "none" — that
+  // buyer contacts support and Malik links the two (the product
+  // page, which reads by site uid, still shows the right state).
+  const armoniaForLicense = async (env, lic) => {
+    if (lic && lic.edition === "full") return { active: true, status: "active", current_period_end: null, included_via: "full" };
+    const email = lic && lic.buyer_email;
+    if (!email) return { active: false, status: "none", current_period_end: null };
+    const row = await env.DB.prepare("select status, current_period_end from armonia_subscriptions where buyer_email = ? order by updated_at desc limit 1").bind(email).first();
+    if (!row) return { active: false, status: "none", current_period_end: null };
+    return { active: row.status === "active", status: row.status, current_period_end: row.current_period_end || null };
+  };
+
+
   // activate: first time a buyer types their key on a PC. Needs the raw
   // key (once) so the server can check its checksum; after this the
   // program only ever sends the key hash.
@@ -555,14 +657,14 @@ export async function onRequest({ request, env, params }) {
     if (!(await licenseChecksumOk(key, env))) return json({ ok: false, error: "bad_checksum", message: "Bad checksum — check for a typo (0 vs O, 1 vs I) and retype the key." }, 400);
     const keyHash = await sha256hex(key);
     if (!(await take(env, "lic-key:" + keyHash.slice(0, 16), 3600, 60))) return err("Too many tries. Wait a little.", 429);
-    const lic = await env.DB.prepare("select edition, status from mwtiklivebot_licenses where key_hash = ?").bind(keyHash).first();
+    const lic = await env.DB.prepare("select edition, status, buyer_email from mwtiklivebot_licenses where key_hash = ?").bind(keyHash).first();
     if (!lic) return json({ ok: false, error: "key_not_registered", message: "This key isn't registered yet — it may not have been emailed to you, or it was typed wrong. Check the key, or contact support." }, 400);
     if (lic.status === "revoked") return json({ ok: false, error: "key_revoked", message: "This key has been revoked — contact support." }, 403);
     const devices = await licDevices(env, keyHash);
     const now = Date.now();
     if (devices.some((d) => d.fingerprint === fp)) {
       await env.DB.prepare("update mwtiklivebot_license_devices set last_seen = ? where key_hash = ? and fingerprint = ?").bind(now, keyHash, fp).run();
-      return json({ ok: true, edition: lic.edition, devices_used: devices.length, devices: licDeviceList(devices, fp) });
+      return json({ ok: true, edition: lic.edition, devices_used: devices.length, devices: licDeviceList(devices, fp), armonia: await armoniaForLicense(env, lic) });
     }
     if (devices.length >= LICENSE_MAX_DEVICES) return json({ ok: false, error: "devices_full", message: "This key is already activated on 2 devices — the limit for one purchase. Free a slot: run `python license.py deactivate` on a PC you no longer use, or contact support.", devices_used: devices.length }, 403);
     await env.DB.batch([
@@ -570,7 +672,7 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("insert into mwtiklivebot_license_events (key_hash, event, fingerprint, detail, at) values (?,?,?,?,?)").bind(keyHash, "activate", fp, name, now),
     ]);
     const after = await licDevices(env, keyHash);
-    return json({ ok: true, edition: lic.edition, devices_used: after.length, devices: licDeviceList(after, fp) });
+    return json({ ok: true, edition: lic.edition, devices_used: after.length, devices: licDeviceList(after, fp), armonia: await armoniaForLicense(env, lic) });
   }
 
   // verify: the program re-checks at most once every 7 days (and never
@@ -583,7 +685,7 @@ export async function onRequest({ request, env, params }) {
     const fp = String(b.fingerprint || "").slice(0, 64);
     if (!/^[0-9a-f]{64}$/.test(keyHash) || !fp) return json({ ok: false, error: "bad_request", message: "Missing key or device." }, 400);
     if (!(await take(env, "lic-ver:" + fp, 3600, 60))) return err("Too many tries. Wait a little.", 429);
-    const lic = await env.DB.prepare("select edition, status from mwtiklivebot_licenses where key_hash = ?").bind(keyHash).first();
+    const lic = await env.DB.prepare("select edition, status, buyer_email from mwtiklivebot_licenses where key_hash = ?").bind(keyHash).first();
     if (!lic) return json({ ok: false, error: "key_not_registered", message: "This key isn't registered — contact support." }, 400);
     if (lic.status === "revoked") return json({ ok: false, error: "key_revoked", message: "This key has been revoked — contact support." }, 403);
     const now = Date.now();
@@ -595,7 +697,7 @@ export async function onRequest({ request, env, params }) {
     const devices = await licDevices(env, keyHash);
     if (!devices.some((d) => d.fingerprint === fp)) return json({ ok: false, error: "device_not_listed", message: "This PC is not on the activation list for this key — it may have been deactivated. Activate the key again to use this PC." }, 403);
     await env.DB.prepare("update mwtiklivebot_license_devices set last_seen = ? where key_hash = ? and fingerprint = ?").bind(now, keyHash, fp).run();
-    return json({ ok: true, edition: lic.edition, devices_used: devices.length, devices: licDeviceList(devices, fp) });
+    return json({ ok: true, edition: lic.edition, devices_used: devices.length, devices: licDeviceList(devices, fp), armonia: await armoniaForLicense(env, lic) });
   }
 
   // deactivate: free this PC's slot (idempotent — saying it twice is fine).
@@ -956,6 +1058,65 @@ export async function onRequest({ request, env, params }) {
     return json({ url: s.url });
   }
 
+  /* ---------------- Armonia — $20/month add-on subscription (2026-11-28) ----
+   * Malik's pick: buyers buy the base program once ($19.99 launch /
+   * $25 regular), then Armonia is a $20/month subscription ON TOP.
+   * NOT a standalone edition. A $300 FULL owner gets her INCLUDED
+   * (Malik's pick, 2026-11-28: "Armonia included in FULL") — no
+   * subscription needed; the checkout route answers {owned:true}
+   * for them instead of opening a session, and the license server
+   * answers her included for a FULL key. Stripe Checkout in
+   * mode "subscription", inline recurring price_data, 2000 cents a
+   * month, metadata.kind "mwtiklivebot-armonia", metadata.edition
+   * "armonia-sub". No Stripe Price IDs anywhere — same as the base
+   * and FULL checkouts. Guards: sign-in required; the buyer must
+   * OWN the base program first (a non-owner gets need_base, not a
+   * session); a buyer with an active subscription gets {owned:true}
+   * instead of a second subscription; an open subscription checkout
+   * from the last 30 minutes is resumed. The webhook records the
+   * subscription in armonia_subscriptions and credits Meechie's
+   * purse $20 on the first payment; renewals credit on
+   * invoice.payment_succeeded (billing_reason subscription_cycle).
+   * Armonia is entitled ONLY while status == "active" — cancelled
+   * and past_due both switch her off in the program — except a
+   * FULL owner, whose inclusion never expires. */
+  if (route === "mwtiklivebot-armonia-checkout" && method === "POST") {
+    if (!paid) return err("The MwTiklivebot shop isn't switched on yet.", 501);
+    if (!(await take(env, "armoniabuy:" + me.id, 3600, 20))) return err("Too many tries. Wait a little.", 429);
+    if (!admin && !(await mwtiklivebotOwned(env, me.id))) return json({ ok: false, error: "need_base", message: "Buy MwTiklivebot first — Armonia is an add-on for owners of the program ($19.99 launch). Buy the program above, then add Armonia." }, 403);
+    if (admin || (await mwtiklivebotOwnedFull(env, me.id)) || (await armoniaActiveSub(env, me.id))) return json({ owned: true, armonia: true });
+    // resume a subscription checkout opened in the last 30 minutes instead of a second one
+    const pend = await env.DB.prepare("select url from armonia_checkouts where uid = ? and at > ? order by at desc limit 1").bind(me.id, Date.now() - 30 * 60 * 1000).first();
+    if (pend && pend.url) return json({ url: pend.url });
+    const origin = new URL(request.url).origin;
+    const s = await stripe(env, "checkout/sessions", {
+      mode: "subscription", "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "usd", "line_items[0][price_data][unit_amount]": String(ARMONIA_CENTS),
+      "line_items[0][price_data][recurring][interval]": "month",
+      "line_items[0][price_data][product_data][name]": "Armonia — AI co-host add-on for MwTiklivebot ($20/month)",
+      "metadata[uid]": me.id, "metadata[kind]": "mwtiklivebot-armonia", "metadata[edition]": "armonia-sub",
+      "subscription_data[metadata][uid]": me.id, "subscription_data[metadata][kind]": "mwtiklivebot-armonia", "subscription_data[metadata][edition]": "armonia-sub",
+      client_reference_id: me.id, success_url: origin + "/mwtiklivebot/?paid=1&armonia=1", cancel_url: origin + "/mwtiklivebot/",
+    });
+    await env.DB.prepare("insert or ignore into armonia_checkouts (session, uid, url, at) values (?,?,?,?)").bind(s.id, me.id, s.url, Date.now()).run();
+    return json({ url: s.url });
+  }
+
+  /* ---------------- Armonia — manage / cancel (Stripe Billing Portal) ----
+   * The portal is where a subscriber cancels or updates their card.
+   * It needs the Billing Portal enabled in the Stripe dashboard
+   * (Settings → Billing → Customer portal) — see LAUNCH-READINESS.md.
+   * The Stripe customer id lives on the buyer's armonia_subscriptions
+   * row. Without a subscription row there is nothing to manage. */
+  if (route === "mwtiklivebot-armonia-portal" && method === "POST") {
+    if (!paid) return err("The MwTiklivebot shop isn't switched on yet.", 501);
+    if (!(await take(env, "armoniaportal:" + me.id, 3600, 20))) return err("Too many tries. Wait a little.", 429);
+    const row = await env.DB.prepare("select stripe_customer_id from armonia_subscriptions where uid = ? order by updated_at desc limit 1").bind(me.id).first();
+    if (!row || !row.stripe_customer_id) return err("No Armonia subscription on this account yet.");
+    const origin = new URL(request.url).origin;
+    const s = await stripe(env, "billing_portal/sessions", { customer: row.stripe_customer_id, return_url: origin + "/mwtiklivebot/" });
+    return json({ url: s.url });
+  }
+
   // already own it? (the buy page asks this so a returning buyer sees their
   // download instead of a second buy button). When the buyer owns it, the
   // delivery row hands back their license key + download link too — the
@@ -967,9 +1128,10 @@ export async function onRequest({ request, env, params }) {
   if (route === "mwtiklivebot" && method === "GET") {
     const ownedNow = admin || (await mwtiklivebotOwned(env, me.id));
     const ownsFullNow = admin || (await mwtiklivebotOwnedFull(env, me.id));
+    const armoniaRow = await armoniaSubForUid(env, me.id);
     let delivery = null;
     if (ownedNow) delivery = await env.DB.prepare("select license_key, download_url, emailed, at from mwtiklivebot_deliveries where uid = ? order by at desc limit 1").bind(me.id).first();
-    return json({ owned: ownedNow, ownsFull: ownsFullNow, cents: MW_TIKLIVEBOT.cents, regularCents: MW_TIKLIVEBOT.regularCents, fullCents: MW_TIKLIVEBOT.fullCents, key: delivery ? delivery.license_key : null, downloadUrl: (delivery && delivery.download_url) || env.MWTIKLIVEBOT_DOWNLOAD_URL || "", emailSent: delivery ? !!delivery.emailed : false });
+    return json({ owned: ownedNow, ownsFull: ownsFullNow, cents: MW_TIKLIVEBOT.cents, regularCents: MW_TIKLIVEBOT.regularCents, fullCents: MW_TIKLIVEBOT.fullCents, key: delivery ? delivery.license_key : null, downloadUrl: (delivery && delivery.download_url) || env.MWTIKLIVEBOT_DOWNLOAD_URL || "", emailSent: delivery ? !!delivery.emailed : false, armoniaCents: ARMONIA_CENTS, armonia: ownsFullNow ? { active: true, status: "active", currentPeriodEnd: null, includedVia: "full" } : armoniaRow ? { active: armoniaRow.status === "active", status: armoniaRow.status, currentPeriodEnd: armoniaRow.current_period_end || null } : { active: false, status: "none", currentPeriodEnd: null } });
   }
 
   /* CJ products sold on the site itself (Stripe Checkout). Customer pays
