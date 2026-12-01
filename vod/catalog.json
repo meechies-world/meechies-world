@@ -4176,6 +4176,18 @@
    "verify": "GAP — not a launch title. The channel's premiere seed (station.js tvSeedPremiere) points at /media/my-empire-ep1.mp4 and /media/my-empire-teaser.mp4 — NEITHER file exists in repo media/. The episode is served only through the owner-gated /empire page (empire.html: parts are named by /api/empire only after a server-side admins check; the page itself carries no media URL and shows 'Owner-only preview'). media/ does hold my-empire-ep1-v3-p1..p6.mp4 (the v3 cut, 109,464,306 B total) but nothing public references those parts, and the current cut — v5, a 543 MB local review master — is not on the site at all and Malik's verdict on it is still pending. VOD is a no-login public shelf, so MY EMPIRE joins only when Malik picks the cut and a public file is placed in media/ under his word. Do NOT upload the 543 MB v5 master to the repo."
   },
   {
+   "id": "last-light",
+   "title": "The Last Light — Armonia & Dario",
+   "shelf": "His Shows",
+   "group": "The Last Light",
+   "collection": "Armonia Drama",
+   "kind": "file",
+   "url": "/media/the-last-light-final-v2.mp4",
+   "dur": 22.8,
+   "status": "ready",
+   "verify": "Malik's own production — he is the creator and rights holder (drama-production-system sample scene 'The Last Light', Armonia & Dario, v2 with fixed lip-sync; 1280x720 H.264+AAC stereo, 22.8s, 2,659,178 B, md5 ae9ad006d719dfba137078d126df5a4e). NOTE: mp4 NOT yet on repo main at catalog-edit time — upload media/the-last-light-final-v2.mp4 (GitHub web UI) in the same change before this entry can play."
+  },
+  {
    "id": "brk-my-empire-ad",
    "title": "MY EMPIRE — Premiere Commercial",
    "shelf": "Extras",
