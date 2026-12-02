@@ -98,6 +98,40 @@ const faxActiveSub = async (env, uid) => {
   return row && row.status === "active" ? row : null;
 };
 const faxOwned = async (env, uid) => (await faxOwnedLifetime(env, uid)) || !!(await faxActiveSub(env, uid));
+
+/* Fax Machine top-up packs (2026-12-02): extra pages a buyer buys on
+ * the site when the plan's included monthly pages run out — the
+ * buyer's fax app draws from these pages instead of just tracking a
+ * bill. ONE place to change sizes and prices: a pack is priced at
+ * the buyer's tier overage rate — Starter/Standard/Lifetime
+ * $0.05/page, Business $0.03/page — so 100/200/500 pages cost
+ * $5/$10/$25 at the $0.05 rate and $3/$6/$15 at the Business rate.
+ * The checkout, the webhook, the sale page and the tests all read
+ * from this table; change it here and everything follows. */
+const FAX_TOPUP_PACKS = {
+  "100": { pages: 100 },
+  "200": { pages: 200 },
+  "500": { pages: 500 },
+};
+const FAX_TOPUP_RATE_CENTS = { starter: 5, standard: 5, lifetime: 5, business: 3 };
+const faxTopupCents = (tier, pack) => (FAX_TOPUP_RATE_CENTS[tier] ?? 5) * FAX_TOPUP_PACKS[pack].pages;
+/* The buyer's tier for top-up pricing: Lifetime wins, otherwise the
+ * latest subscription row. The checkout route itself requires an
+ * owned plan first, so by the time this runs it is the active tier. */
+const faxTierForUid = async (env, uid) => {
+  if (await faxOwnedLifetime(env, uid)) return "lifetime";
+  const row = await faxSubForUid(env, uid);
+  return row ? row.tier : null;
+};
+/* The top-up code: per buyer, issued at the first top-up purchase.
+ * "FXTP-" + 24 hex chars from a crypto UUID (96 bits — not
+ * guessable). The code is the app's only credential for balance
+ * reads + usage reports, so it is shown ONLY to its owner (their
+ * success page + their order email) and it never takes a uid
+ * parameter — the code's own row is the owner. */
+const faxMintTopupCode = () => "FXTP-" + uuid().replace(/-/g, "").slice(0, 24).toUpperCase();
+const faxBalanceForUid = async (env, uid) => await env.DB.prepare("select uid, balance, topup_code, updated_at from fax_balances where uid = ?").bind(uid).first();
+const faxBalanceForCode = async (env, code) => await env.DB.prepare("select uid, balance, topup_code, updated_at from fax_balances where topup_code = ?").bind(code).first();
 /* CJdropshipping products sold on the site itself (Stripe Checkout).
  * Customer pays through Meechie's Stripe; on payment the webhook auto-creates
  * the CJ order (vid = CJ variant id) and pays it from his CJ balance, so CJ
@@ -219,6 +253,22 @@ const SCHEMA = [
   "create index if not exists fax_subscriptions_uid on fax_subscriptions (uid, status)",
   "create table if not exists fax_deliveries (order_id text primary key, uid text not null, tier text not null, interval text not null default 'monthly', download_url text not null default '', emailed integer not null default 0, email_error text not null default '', at integer not null)",
   "create index if not exists fax_deliveries_uid on fax_deliveries (uid)",
+  // Fax Machine top-ups (2026-12-02): fax_topups is the order
+  // record (one row per completed top-up purchase, idempotent on
+  // the Stripe session id); fax_balances is one row per buyer
+  // holding their prepaid page balance + their top-up code;
+  // fax_topup_checkouts remembers a top-up checkout just opened so
+  // a buyer who comes back resumes it instead of opening (and
+  // paying) a second one; fax_usage_reports is one row per usage
+  // report from a buyer's app, idempotent on the client-generated
+  // reportId so a retried report never decrements twice.
+  "create table if not exists fax_topups (id text primary key, uid text not null, tier text not null, pack text not null, pages integer not null, cents integer not null default 0, topup_code text not null default '', at integer not null)",
+  "create index if not exists fax_topups_uid on fax_topups (uid)",
+  "create table if not exists fax_balances (uid text primary key, balance integer not null default 0, topup_code text not null default '', updated_at integer not null)",
+  "create table if not exists fax_topup_checkouts (session text primary key, uid text not null, tier text not null, pack text not null, url text not null, at integer not null)",
+  "create index if not exists fax_topup_checkouts_uid on fax_topup_checkouts (uid, at)",
+  "create table if not exists fax_usage_reports (report_id text primary key, uid text not null, pages integer not null, balance_after integer not null, shortfall integer not null default 0, at integer not null)",
+  "create index if not exists fax_usage_reports_uid on fax_usage_reports (uid, at)",
   // MwTiklivebot AUTOMATED fulfilment (2026-11-26): one delivery row
   // per paid order — the webhook mints + registers the key and emails
   // it, nobody touches anything. license_key is the RAW key the buyer
@@ -513,6 +563,54 @@ export async function onRequest({ request, env, params }) {
     await env.DB.prepare("update fax_deliveries set emailed = ?, email_error = ? where order_id = ?").bind(emailed ? 1 : 0, emailError, orderId).run();
     return { ok: true, emailed, emailError };
   };
+
+  /* Fax Machine top-up fulfilment (2026-12-02): credit the pack pages
+   * to the buyer's balance and email them the pack + new balance +
+   * their top-up code. Idempotent on the session id — the order row
+   * is insert-or-ignore, so a webhook replay never credits twice.
+   * The code is issued at the first top-up purchase (insert-or-
+   * ignore on the balance row keeps the first code) and reused
+   * after that. If Resend is down, the pages are still credited
+   * and the code is still on the buyer's success page. */
+  const sendFaxTopupEmail = async (env, to, tier, pack, pages, cents, balance, code) => {
+    if (!env.RESEND_API_KEY) return { sent: false, error: "no_resend_key" };
+    const planLabel = tier === "lifetime" ? "Lifetime" : (tier.charAt(0).toUpperCase() + tier.slice(1));
+    const subject = "Your Fax Machine top-up — " + pages + " extra pages";
+    const text = "Thanks — your Fax Machine top-up is in!\n\nPack: " + pages + " pages (" + planLabel + " rate, $" + (cents / 100).toFixed(2) + ")\nYour top-up balance: " + balance + " pages\n\nYour top-up code — paste it in your Fax Machine app under Settings, then hit Check my balance:\n" + code + "\n\nKeep the code private — anyone with it can read your balance and report usage for your account. Your code and balance are also on the Fax Machine page while you're signed in.\n\n14-day refund, no questions asked — reply to this email.\n— Meechie's World Inc";
+    const html = "<p>Thanks — your Fax Machine top-up is in!</p><p><b>Pack:</b> " + pages + " pages (" + escapeHtml(planLabel) + " rate, $" + (cents / 100).toFixed(2) + ")<br><b>Your top-up balance:</b> " + balance + " pages</p><p><b>Your top-up code</b> — paste it in your Fax Machine app under Settings, then hit Check my balance:<br><span style=\"font-size:20px;letter-spacing:.06em\"><b>" + escapeHtml(code) + "</b></span></p><p>Keep the code private — anyone with it can read your balance and report usage for your account. Your code and balance are also on the Fax Machine page while you're signed in.</p><p>14-day refund, no questions asked — reply to this email.<br>— Meechie's World Inc</p>";
+    try {
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" }, body: JSON.stringify({ from: "Meechie's World <orders@meechiesworldinc.com>", reply_to: "meechiesworldinc@gmail.com", to: [to], subject, html, text }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); return { sent: false, error: String((j && j.message) || ("resend_" + r.status)).slice(0, 120) }; }
+      return { sent: true };
+    } catch (e) { return { sent: false, error: String((e && e.message) || e).slice(0, 120) }; }
+  };
+  const fulfilFaxTopup = async (env, s, uid, now) => {
+    const orderId = "cs:" + s.id;
+    const tier = String((s.metadata && s.metadata.tier) || "standard");
+    const pack = String((s.metadata && s.metadata.pack) || "");
+    const P = FAX_TOPUP_PACKS[pack];
+    if (!P) return { ok: false, error: "bad_pack" };
+    const pages = P.pages;
+    const cents = s.amount_total || 0;
+    const claimed = await env.DB.prepare("insert or ignore into fax_topups (id, uid, tier, pack, pages, cents, topup_code, at) values (?,?,?,?,?,?,?,?)").bind(orderId, uid, tier, pack, pages, cents, "", now).run();
+    if (!claimed.meta.changes) return { already: true };
+    const code = faxMintTopupCode();
+    await env.DB.prepare("insert or ignore into fax_balances (uid, balance, topup_code, updated_at) values (?,?,?,?)").bind(uid, 0, code, now).run();
+    await env.DB.prepare("update fax_balances set balance = balance + ?, updated_at = ? where uid = ?").bind(pages, now, uid).run();
+    const bal = await faxBalanceForUid(env, uid);
+    const balance = bal ? bal.balance : pages;
+    const topupCode = bal ? bal.topup_code : code;
+    await env.DB.prepare("update fax_topups set topup_code = ? where id = ?").bind(topupCode, orderId).run();
+    const email = String((s.customer_details && s.customer_details.email) || s.customer_email || "").slice(0, 120);
+    let emailed = false, emailError = "";
+    if (email) {
+      const sent = await sendFaxTopupEmail(env, email, tier, pack, pages, cents, balance, topupCode);
+      emailed = sent.sent; emailError = sent.error || "";
+    } else {
+      emailError = "no_buyer_email";
+    }
+    return { ok: true, pages, balance, code: topupCode, emailed, emailError };
+  };
   if (route === "webhook" && method === "POST") {
     const body = await request.text();
     if (!(await stripeSigned(env, body, request.headers.get("stripe-signature")))) return err("bad signature", 400);
@@ -599,6 +697,22 @@ export async function onRequest({ request, env, params }) {
             await env.DB.prepare("insert or ignore into fax_subscriptions (stripe_subscription_id, uid, buyer_email, stripe_customer_id, tier, interval, status, current_period_end, created_at, updated_at) values (?,?,?,?,?,?,'active',NULL,?,?)").bind(subId, uid, email, String(s.customer || ""), tier, interval, now, now).run();
           }
           try { await fulfilFaxOrder(env, s, uid, now); } catch (e) { console.error("fax-machine fulfilment failed for cs:" + s.id, e); }
+        }
+      }
+      // a paid Fax Machine top-up (2026-12-02): credit the pack pages
+      // to the buyer's balance and land the sale in Meechie's purse
+      // as a fax-machine-topup sale, then email the buyer the pack +
+      // their new balance + their top-up code. fulfilFaxTopup is
+      // idempotent on the session id, so a webhook replay never
+      // credits twice — the purse credit runs only when the
+      // fulfilment says the order was new.
+      if (s.metadata && s.metadata.kind === "fax-machine-topup" && s.payment_status === "paid") {
+        if (uid) {
+          const now = Date.now();
+          try {
+            const done = await fulfilFaxTopup(env, s, uid, now);
+            if (done && done.ok) await creditPurse(env, { coins: s.amount_total || 0, cents: s.amount_total || 0, source: "fax-machine-topup", ref: "cs:" + s.id, data: { uid, tier: String(s.metadata.tier || ""), pack: String(s.metadata.pack || ""), pages: done.pages } });
+          } catch (e) { console.error("fax-machine-topup fulfilment failed for cs:" + s.id, e); }
         }
       }
       // a paid CJ product: auto-create the CJ order and pay it from his CJ
@@ -916,6 +1030,65 @@ export async function onRequest({ request, env, params }) {
     const devices = await licDevices(env, keyHash);
     const events = (await env.DB.prepare("select event, fingerprint, detail, at from mwtiklivebot_license_events where key_hash = ? order by at desc limit 10").bind(keyHash).all()).results || [];
     return json({ ok: true, edition: lic.edition, status: lic.status, buyer_email: lic.buyer_email, order_ref: lic.order_ref, created_at: lic.created_at, revoked_at: lic.revoked_at, devices: licDeviceList(devices), events });
+  }
+
+  /* ---------------- Fax Machine top-ups — code-authenticated (2026-12-02) ----
+   * These two routes are authenticated by the buyer's TOP-UP CODE, not
+   * by the site session — the standalone app has no browser session.
+   * The code grants balance-read and usage-report ONLY, nothing else,
+   * and it can never name another buyer: there is no uid parameter
+   * anywhere here, the code's own row is the owner. A wrong code is
+   * rejected; a code never reads or spends another buyer's balance.
+   * They sit ABOVE the sign-in gate on purpose, like the license
+   * routes above them. */
+  if (route === "fax-machine-balance" && method === "GET") {
+    let code = "";
+    try { code = String(new URL(request.url).searchParams.get("code") || "").trim().slice(0, 64); } catch (_) { code = ""; }
+    if (!/^FXTP-[0-9A-F]{24}$/.test(code)) return err("That top-up code isn't right.", 401);
+    const bal = await faxBalanceForCode(env, code);
+    if (!bal) return err("That top-up code isn't right.", 401);
+    return json({ balance: bal.balance || 0 });
+  }
+  if (route === "fax-machine-usage" && method === "POST") {
+    const b = await request.json().catch(() => ({}));
+    const code = String(b.code || "").trim().slice(0, 64);
+    if (!/^FXTP-[0-9A-F]{24}$/.test(code)) return err("That top-up code isn't right.", 401);
+    const bal = await faxBalanceForCode(env, code);
+    if (!bal) return err("That top-up code isn't right.", 401);
+    const pages = Number(b.pages);
+    if (!Number.isInteger(pages) || pages < 1 || pages > 10000) return err("Pages must be 1–10000.");
+    const reportId = String(b.reportId || "").trim().slice(0, 64);
+    if (!reportId) return err("A report id is required.");
+    const now = Date.now();
+    const uid = bal.uid;
+    // Insert-or-ignore on reportId: a retried report is a replay and
+    // never decrements twice — the stored row is the answer. The
+    // balance write is guarded by its expected value, so a
+    // concurrent report can't over-decrement either; the loop fixes
+    // the report row to the fresh numbers and retries.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const cur = await faxBalanceForUid(env, uid);
+      const before = cur ? cur.balance : 0;
+      const spent = Math.min(pages, before);
+      const shortfall = pages - spent;
+      const after = before - spent;
+      const claimed = await env.DB.prepare("insert or ignore into fax_usage_reports (report_id, uid, pages, balance_after, shortfall, at) values (?,?,?,?,?,?)").bind(reportId, uid, pages, after, shortfall, now).run();
+      if (!claimed.meta.changes) {
+        const prev = await env.DB.prepare("select pages, balance_after, shortfall from fax_usage_reports where report_id = ?").bind(reportId).first();
+        if (!prev) continue; // lost a race with a concurrent first insert — retry
+        return json({ balance: prev.balance_after, spent: prev.pages - prev.shortfall, shortfall: prev.shortfall, replay: true });
+      }
+      const upd = await env.DB.prepare("update fax_balances set balance = ?, updated_at = ? where uid = ? and balance = ?").bind(after, now, uid, before).run();
+      if (upd.meta.changes) return json({ balance: after, spent, shortfall, replay: false });
+      const fresh = await faxBalanceForUid(env, uid);
+      const fb = fresh ? fresh.balance : 0;
+      const fspent = Math.min(pages, fb);
+      const fafter = fb - fspent;
+      await env.DB.prepare("update fax_usage_reports set balance_after = ?, shortfall = ? where report_id = ?").bind(fafter, pages - fspent, reportId).run();
+      const upd2 = await env.DB.prepare("update fax_balances set balance = ?, updated_at = ? where uid = ? and balance = ?").bind(fafter, now, uid, fb).run();
+      if (upd2.meta.changes) return json({ balance: fafter, spent: fspent, shortfall: pages - fspent, replay: false });
+    }
+    return err("Couldn't record that usage — try again.", 500);
   }
 
   const me = await userFrom(request, env);
@@ -1333,7 +1506,43 @@ export async function onRequest({ request, env, params }) {
     let delivery = null;
     if (ownedNow) delivery = await env.DB.prepare("select download_url, emailed, tier, interval, at from fax_deliveries where uid = ? order by at desc limit 1").bind(me.id).first();
     const downloadUrl = (delivery && delivery.download_url) || String(env.FAX_MACHINE_DOWNLOAD_URL || FAX_DOWNLOAD_URL);
-    return json({ owned: ownedNow, tier: delivery ? delivery.tier : (subRow ? subRow.tier : null), interval: delivery ? delivery.interval : (subRow ? subRow.interval : null), accessUrl: ownedNow ? downloadUrl : "", emailSent: delivery ? !!delivery.emailed : false, subscription: subRow ? { active: subRow.status === "active", status: subRow.status, currentPeriodEnd: subRow.current_period_end || null } : { active: false, status: "none", currentPeriodEnd: null } });
+    const topBal = await faxBalanceForUid(env, me.id);
+    return json({ owned: ownedNow, tier: delivery ? delivery.tier : (subRow ? subRow.tier : null), interval: delivery ? delivery.interval : (subRow ? subRow.interval : null), accessUrl: ownedNow ? downloadUrl : "", emailSent: delivery ? !!delivery.emailed : false, subscription: subRow ? { active: subRow.status === "active", status: subRow.status, currentPeriodEnd: subRow.current_period_end || null } : { active: false, status: "none", currentPeriodEnd: null }, topupBalance: topBal ? topBal.balance : 0, topupCode: topBal ? topBal.topup_code : "" });
+  }
+
+  /* ---------------- Fax Machine top-up checkout (2026-12-02) --------
+   * One-time Stripe Checkout for a pack of extra pages (100/200/500),
+   * priced at the buyer's tier overage rate from FAX_TOPUP_PACKS +
+   * FAX_TOPUP_RATE_CENTS. Inline price_data, never a Price ID.
+   * Guards: sign-in required; the buyer must own a fax plan (any
+   * tier, Lifetime included) or it errors; an open top-up checkout
+   * from the last 30 minutes is resumed. The webhook credits the
+   * pack to the buyer's balance and emails the pack + new balance +
+   * the top-up code. */
+  if (route === "fax-machine-topup-checkout" && method === "POST") {
+    if (!paid) return err("The Fax Machine shop isn't switched on yet.", 501);
+    if (!(await take(env, "faxtopup:" + me.id, 3600, 20))) return err("Too many tries. Wait a little.", 429);
+    const b = await request.json().catch(() => ({}));
+    const pack = String(b.pack || "");
+    const P = FAX_TOPUP_PACKS[pack];
+    if (!P) return err("Pick a top-up pack — 100, 200 or 500 pages.");
+    if (!admin && !(await faxOwned(env, me.id))) return err("Buy a Fax Machine plan first — top-ups are extra pages for plan owners.");
+    const tier = (await faxTierForUid(env, me.id)) || "standard";
+    // resume a checkout opened in the last 30 minutes instead of a second one
+    const pend = await env.DB.prepare("select url from fax_topup_checkouts where uid = ? and tier = ? and pack = ? and at > ? order by at desc limit 1").bind(me.id, tier, pack, Date.now() - 30 * 60 * 1000).first();
+    if (pend && pend.url) return json({ url: pend.url });
+    const origin = new URL(request.url).origin;
+    const cents = faxTopupCents(tier, pack);
+    const form = {
+      mode: "payment",
+      "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "usd", "line_items[0][price_data][unit_amount]": String(cents),
+      "line_items[0][price_data][product_data][name]": "Fax Machine — " + P.pages + " extra pages (" + (FAX_TIERS[tier] || FAX_TIERS.standard).name + ")",
+      "metadata[uid]": me.id, "metadata[kind]": "fax-machine-topup", "metadata[tier]": tier, "metadata[pack]": pack, "metadata[pages]": String(P.pages),
+      client_reference_id: me.id, success_url: origin + "/fax-machine/?paid=topup", cancel_url: origin + "/fax-machine/",
+    };
+    const s = await stripe(env, "checkout/sessions", form);
+    await env.DB.prepare("insert or ignore into fax_topup_checkouts (session, uid, tier, pack, url, at) values (?,?,?,?,?,?)").bind(s.id, me.id, tier, pack, s.url, Date.now()).run();
+    return json({ url: s.url });
   }
 
   /* ---------------- Fax Machine — manage / cancel (Stripe Billing Portal) ----
