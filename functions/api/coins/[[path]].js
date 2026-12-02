@@ -60,6 +60,44 @@ const armoniaActiveSub = async (env, uid) => {
   const row = await armoniaSubForUid(env, uid);
   return row && row.status === "active" ? row : null;
 };
+
+/* Fax Machine sold on the site itself (Stripe Checkout, 2026-12-02).
+ * Four tiers: Starter $5/mo (50 pages/mo incl.), Standard $10/mo
+ * (200 pages/mo incl.), Business $25/mo (1,000 pages/mo incl.),
+ * Lifetime $150 one-time (500 pages/mo forever). Yearly = 10x the
+ * monthly price (2 months free). The checkout uses inline price_data,
+ * never a Stripe Price ID — same as the bot and Armonia.
+ * Fulfilment: the app is single-owner, so every buyer gets their OWN
+ * private copy — a downloadable package (zip) with the app + a
+ * standalone server + a buyer README. The webhook records the order
+ * (fax_orders) and emails the buyer the download link; the link is
+ * also on the buyer's success page (fax_deliveries). The download
+ * URL comes from env FAX_MACHINE_DOWNLOAD_URL (a Drive share link,
+ * like MWTIKLIVEBOT_DOWNLOAD_URL for the bot), falling back to the
+ * Drive link below when the env var is not set yet. Nothing of Malik's
+ * — no keys, no numbers, no server secrets — ever ships in a buyer
+ * copy. Entitlement: a Lifetime order OR a subscription whose status
+ * is "active" — past_due, canceled, unpaid all mean the download is
+ * off. 14-day refund, no questions asked — same as MwTiklivebot. */
+const FAX_TIERS = {
+  starter: { name: "Fax Machine — Starter", monthlyCents: 500, yearlyCents: 5000, pages: 50 },
+  standard: { name: "Fax Machine — Standard", monthlyCents: 1000, yearlyCents: 10000, pages: 200 },
+  business: { name: "Fax Machine — Business", monthlyCents: 2500, yearlyCents: 25000, pages: 1000 },
+  lifetime: { name: "Fax Machine — Lifetime", cents: 15000, pages: 500 },
+};
+/* The buyer package on Drive (Fax-Machine.zip, 886,709 bytes, uploaded
+ * 2026-12-02, anyone-with-link reader — revealed only to entitled
+ * buyers via the signed-in GET route + the order email, same exposure
+ * model as the bot's installer link). The Cloudflare env var
+ * FAX_MACHINE_DOWNLOAD_URL overrides this when set. */
+const FAX_DOWNLOAD_URL = "https://drive.google.com/uc?id=10Ahps1egDdvHD997rwpUYVuuDbXTItrI&export=download";
+const faxOwnedLifetime = async (env, uid) => !!(await env.DB.prepare("select 1 from fax_orders where uid = ? and tier = 'lifetime'").bind(uid).first());
+const faxSubForUid = async (env, uid) => await env.DB.prepare("select stripe_subscription_id, tier, interval, status, current_period_end from fax_subscriptions where uid = ? order by updated_at desc limit 1").bind(uid).first();
+const faxActiveSub = async (env, uid) => {
+  const row = await faxSubForUid(env, uid);
+  return row && row.status === "active" ? row : null;
+};
+const faxOwned = async (env, uid) => (await faxOwnedLifetime(env, uid)) || !!(await faxActiveSub(env, uid));
 /* CJdropshipping products sold on the site itself (Stripe Checkout).
  * Customer pays through Meechie's Stripe; on payment the webhook auto-creates
  * the CJ order (vid = CJ variant id) and pays it from his CJ balance, so CJ
@@ -156,6 +194,31 @@ const SCHEMA = [
   "create index if not exists armonia_subscriptions_email on armonia_subscriptions (buyer_email, status)",
   "create table if not exists armonia_checkouts (session text primary key, uid text not null, url text not null, at integer not null)",
   "create index if not exists armonia_checkouts_uid on armonia_checkouts (uid, at)",
+  // Fax Machine (2026-12-02): same shape as the bot + Armonia.
+  // fax_orders is the entitlement record (one row per completed
+  // purchase, idempotent on the Stripe session id); `tier` is the
+  // plan bought, `interval` is 'monthly', 'yearly', or 'once'
+  // (Lifetime). fax_subscriptions is one row per Stripe
+  // subscription, idempotent on the Stripe subscription id; the
+  // download is entitled ONLY while status == "active". The
+  // webhook writes both rows on checkout.session.completed and
+  // keeps the subscription current from
+  // customer.subscription.updated / deleted and
+  // invoice.payment_succeeded / payment_failed. fax_checkouts
+  // remembers a checkout just opened so a buyer who comes back
+  // resumes it instead of opening (and paying) a second one.
+  // fax_deliveries is one row per paid order — the webhook emails
+  // the buyer their private download link and records it here, so
+  // the buyer's own success page can show it again if the email
+  // is slow.
+  "create table if not exists fax_orders (id text primary key, uid text not null, tier text not null, interval text not null default 'monthly', cents integer not null default 0, at integer not null)",
+  "create index if not exists fax_orders_uid on fax_orders (uid)",
+  "create table if not exists fax_checkouts (session text primary key, uid text not null, tier text not null, interval text not null default 'monthly', url text not null, at integer not null)",
+  "create index if not exists fax_checkouts_uid on fax_checkouts (uid, at)",
+  "create table if not exists fax_subscriptions (stripe_subscription_id text primary key, uid text not null, buyer_email text, stripe_customer_id text, tier text not null, interval text not null default 'monthly', status text not null default 'active', current_period_end integer, created_at integer not null, updated_at integer not null)",
+  "create index if not exists fax_subscriptions_uid on fax_subscriptions (uid, status)",
+  "create table if not exists fax_deliveries (order_id text primary key, uid text not null, tier text not null, interval text not null default 'monthly', download_url text not null default '', emailed integer not null default 0, email_error text not null default '', at integer not null)",
+  "create index if not exists fax_deliveries_uid on fax_deliveries (uid)",
   // MwTiklivebot AUTOMATED fulfilment (2026-11-26): one delivery row
   // per paid order — the webhook mints + registers the key and emails
   // it, nobody touches anything. license_key is the RAW key the buyer
@@ -402,6 +465,54 @@ export async function onRequest({ request, env, params }) {
   };
 
   // Stripe → us: a purchase finished
+
+  /* Fax Machine fulfilment (2026-12-02): the buyer gets their OWN
+   * private copy — a downloadable zip (the app + a standalone
+   * server + a buyer README with their Telnyx setup steps). The
+   * webhook records the delivery row and emails the download link;
+   * the link is also on the buyer's success page. Idempotent on
+   * the session id — a webhook replay never emails twice. If
+   * Resend is down, the order is still recorded and the link is
+   * still on the success page; the email_error says so. */
+  const sendFaxEmail = async (env, to, tier, interval, downloadUrl) => {
+    if (!env.RESEND_API_KEY) return { sent: false, error: "no_resend_key" };
+    const T = FAX_TIERS[tier] || FAX_TIERS.standard;
+    const planLabel = tier === "lifetime" ? "Lifetime" : (tier.charAt(0).toUpperCase() + tier.slice(1) + " (" + (interval === "yearly" ? "yearly" : "monthly") + ")");
+    const subject = "Your Fax Machine download — you're in";
+    const dlHtml = downloadUrl
+      ? `<p><b>Download your Fax Machine:</b><br><a href="${escapeHtml(downloadUrl)}">${escapeHtml(downloadUrl)}</a></p>`
+      : `<p><b>Download:</b> the download link is being posted on the <a href="https://meechiesworldinc.com/fax-machine/">Fax Machine page</a> — check there in a little while.</p>`;
+    const dlText = downloadUrl
+      ? `Download your Fax Machine:\n${downloadUrl}\n`
+      : `Download: the download link is being posted on the Fax Machine page (https://meechiesworldinc.com/fax-machine/) — check there in a little while.\n`;
+    const text = `You're in — thanks for buying Fax Machine (${planLabel})!\n\n${dlText}\nHow to start:\n1. Download the zip and unzip it on your computer.\n2. Double-click start (start.bat on Windows, start.sh on Mac/Linux) — it opens Fax Machine in your browser.\n3. In Telnyx Setup, add YOUR OWN Telnyx API key and YOUR OWN fax number (create your Telnyx account and buy your number at telnyx.com — about $1/month, paid to Telnyx). The app stays Not connected until you do.\n\nYour download link is also on the Fax Machine page while you're signed in, in case this email is slow.\n\n14-day refund, no questions asked — reply to this email.\n— Meechie's World Inc`;
+    const html = `<p>You're in — thanks for buying Fax Machine (${escapeHtml(planLabel)})!</p>${dlHtml}<p><b>How to start:</b></p><ol><li>Download the zip and unzip it on your computer.</li><li>Double-click start (start.bat on Windows, start.sh on Mac/Linux) — it opens Fax Machine in your browser.</li><li>In Telnyx Setup, add <b>your own</b> Telnyx API key and <b>your own</b> fax number (create your Telnyx account and buy your number at telnyx.com — about $1/month, paid to Telnyx). The app stays Not connected until you do.</li></ol><p>Your download link is also on the Fax Machine page while you're signed in, in case this email is slow.</p><p>14-day refund, no questions asked — reply to this email.<br>— Meechie's World Inc</p>`;
+    try {
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" }, body: JSON.stringify({ from: "Meechie's World <orders@meechiesworldinc.com>", reply_to: "meechiesworldinc@gmail.com", to: [to], subject, html, text }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); return { sent: false, error: String((j && j.message) || ("resend_" + r.status)).slice(0, 120) }; }
+      return { sent: true };
+    } catch (e) { return { sent: false, error: String((e && e.message) || e).slice(0, 120) }; }
+  };
+  const fulfilFaxOrder = async (env, s, uid, now) => {
+    const orderId = "cs:" + s.id;
+    const done = await env.DB.prepare("select 1 from fax_deliveries where order_id = ?").bind(orderId).first();
+    if (done) return { already: true };
+    const tier = String((s.metadata && s.metadata.tier) || "standard");
+    const interval = String((s.metadata && s.metadata.interval) || "monthly");
+    const email = String((s.customer_details && s.customer_details.email) || s.customer_email || "").slice(0, 120);
+    const downloadUrl = String(env.FAX_MACHINE_DOWNLOAD_URL || FAX_DOWNLOAD_URL);
+    const claimed = await env.DB.prepare("insert or ignore into fax_deliveries (order_id, uid, tier, interval, download_url, emailed, email_error, at) values (?,?,?,?,0,?,?)").bind(orderId, uid, tier, interval, downloadUrl, "", now).run();
+    if (!claimed.meta.changes) return { already: true };
+    let emailed = false, emailError = "";
+    if (email) {
+      const sent = await sendFaxEmail(env, email, tier, interval, downloadUrl);
+      emailed = sent.sent; emailError = sent.error || "";
+    } else {
+      emailError = "no_buyer_email";
+    }
+    await env.DB.prepare("update fax_deliveries set emailed = ?, email_error = ? where order_id = ?").bind(emailed ? 1 : 0, emailError, orderId).run();
+    return { ok: true, emailed, emailError };
+  };
   if (route === "webhook" && method === "POST") {
     const body = await request.text();
     if (!(await stripeSigned(env, body, request.headers.get("stripe-signature")))) return err("bad signature", 400);
@@ -466,6 +577,30 @@ export async function onRequest({ request, env, params }) {
           if (r.meta.changes) await creditPurse(env, { coins: s.amount_total || 0, cents: s.amount_total || 0, source: "armonia-subscription", ref: "cs:" + s.id, data: { uid, subscription: subId } });
         }
       }
+      // a paid Fax Machine (2026-12-02): record the purchase
+      // (idempotent on the session id) and land the sale in
+      // Meechie's purse as a fax-machine sale, then fulfil it
+      // AUTOMATICALLY: record the delivery row and email the buyer
+      // their private download link — nobody touches anything.
+      // A subscription also records its row in fax_subscriptions
+      // (idempotent on the Stripe subscription id); a Lifetime
+      // order has no subscription. fulfilFaxOrder is idempotent
+      // on the session id, so a webhook replay never emails twice.
+      if (s.metadata && s.metadata.kind === "fax-machine" && s.payment_status === "paid") {
+        if (uid) {
+          const now = Date.now();
+          const tier = String(s.metadata.tier || "standard");
+          const interval = String(s.metadata.interval || "monthly");
+          const r = await env.DB.prepare("insert or ignore into fax_orders (id, uid, tier, interval, cents, at) values (?,?,?,?,?,?)").bind("cs:" + s.id, uid, tier, interval, s.amount_total || 0, now).run();
+          if (r.meta.changes) await creditPurse(env, { coins: s.amount_total || 0, cents: s.amount_total || 0, source: "fax-machine-sale", ref: "cs:" + s.id, data: { uid, tier, interval } });
+          const subId = String(s.subscription || "");
+          if (subId) {
+            const email = String((s.customer_details && s.customer_details.email) || s.customer_email || "").slice(0, 120);
+            await env.DB.prepare("insert or ignore into fax_subscriptions (stripe_subscription_id, uid, buyer_email, stripe_customer_id, tier, interval, status, current_period_end, created_at, updated_at) values (?,?,?,?,?,?,'active',NULL,?,?)").bind(subId, uid, email, String(s.customer || ""), tier, interval, now, now).run();
+          }
+          try { await fulfilFaxOrder(env, s, uid, now); } catch (e) { console.error("fax-machine fulfilment failed for cs:" + s.id, e); }
+        }
+      }
       // a paid CJ product: auto-create the CJ order and pay it from his CJ
       // balance, so CJ ships it direct. Idempotent on the session id — a
       // retried webhook never double-orders. The profit (what the customer
@@ -523,6 +658,7 @@ export async function onRequest({ request, env, params }) {
       const status = ev.type === "customer.subscription.deleted" ? "canceled" : String(sub.status || "active");
       const cpe = sub.current_period_end ? sub.current_period_end * 1000 : null;
       await env.DB.prepare("update armonia_subscriptions set status = ?, current_period_end = coalesce(?, current_period_end), updated_at = ? where stripe_subscription_id = ?").bind(status, cpe, Date.now(), String(sub.id)).run();
+      await env.DB.prepare("update fax_subscriptions set status = ?, current_period_end = coalesce(?, current_period_end), updated_at = ? where stripe_subscription_id = ?").bind(status, cpe, Date.now(), String(sub.id)).run();
     }
     if (ev.type === "invoice.payment_succeeded") {
       const inv = ev.data.object, subId = String(inv.subscription || "");
@@ -540,11 +676,26 @@ export async function onRequest({ request, env, params }) {
           const tx = await env.DB.prepare("insert or ignore into coin_tx (id, uid, kind, coins, cents, other, at) values (?,?,?,?,?,?,?)").bind("armonia-inv:" + inv.id, row.uid, "armonia-renewal", 0, inv.amount_paid, subId, Date.now()).run();
           if (tx.meta.changes) await creditPurse(env, { coins: inv.amount_paid, cents: inv.amount_paid, source: "armonia-subscription", ref: "armonia-inv:" + inv.id, data: { uid: row.uid, subscription: subId } });
         }
+        // Fax Machine renewal (2026-12-02): same shape as Armonia —
+        // re-activate on a paid invoice, credit the purse ONLY on
+        // subscription_cycle invoices (the first invoice was already
+        // credited at checkout.session.completed above).
+        const faxRow = await env.DB.prepare("select uid from fax_subscriptions where stripe_subscription_id = ?").bind(subId).first();
+        const faxPeriod = inv.lines && inv.lines.data && inv.lines.data[0] && inv.lines.data[0].period ? inv.lines.data[0].period.end * 1000 : null;
+        await env.DB.prepare("update fax_subscriptions set status = 'active', current_period_end = coalesce(?, current_period_end), updated_at = ? where stripe_subscription_id = ?").bind(faxPeriod, Date.now(), subId).run();
+        if (faxRow && inv.billing_reason === "subscription_cycle" && inv.amount_paid > 0) {
+          const faxTx = await env.DB.prepare("insert or ignore into coin_tx (id, uid, kind, coins, cents, other, at) values (?,?,?,?,?,?,?)").bind("fax-inv:" + inv.id, faxRow.uid, "fax-renewal", 0, inv.amount_paid, subId, Date.now()).run();
+          if (faxTx.meta.changes) await creditPurse(env, { coins: inv.amount_paid, cents: inv.amount_paid, source: "fax-machine-subscription", ref: "fax-inv:" + inv.id, data: { uid: faxRow.uid, subscription: subId } });
+        }
       }
     }
     if (ev.type === "invoice.payment_failed") {
       const inv = ev.data.object, subId = String(inv.subscription || "");
       if (subId) await env.DB.prepare("update armonia_subscriptions set status = 'past_due', updated_at = ? where stripe_subscription_id = ?").bind(Date.now(), subId).run();
+    }
+    if (ev.type === "invoice.payment_failed") {
+      const inv = ev.data.object, subId = String(inv.subscription || "");
+      if (subId) await env.DB.prepare("update fax_subscriptions set status = 'past_due', updated_at = ? where stripe_subscription_id = ?").bind(Date.now(), subId).run();
     }
     return json({ received: true });
   }
@@ -1114,6 +1265,91 @@ export async function onRequest({ request, env, params }) {
     if (!row || !row.stripe_customer_id) return err("No Armonia subscription on this account yet.");
     const origin = new URL(request.url).origin;
     const s = await stripe(env, "billing_portal/sessions", { customer: row.stripe_customer_id, return_url: origin + "/mwtiklivebot/" });
+    return json({ url: s.url });
+  }
+
+  /* ---------------- Fax Machine (Stripe, 2026-12-02) ----------------
+   * Four tiers (see FAX_TIERS): Starter $5/mo, Standard $10/mo,
+   * Business $25/mo, Lifetime $150 one-time. Yearly = 10x monthly
+   * (2 months free). Monthly plans are Stripe subscriptions
+   * (mode "subscription", recurring month or year); Lifetime is a
+   * one-time payment. Inline price_data, never a Stripe Price ID —
+   * same as the bot and Armonia. Guards: sign-in required; a
+   * Lifetime owner or a buyer with an active subscription gets
+   * {owned:true} instead of a second purchase (plan changes go
+   * through the Billing Portal below); an open checkout from the
+   * last 30 minutes is resumed. The webhook records the order +
+   * subscription and emails the download link; renewals credit
+   * the purse on invoice.payment_succeeded (billing_reason
+   * subscription_cycle). The download is entitled while the buyer
+   * owns Lifetime or holds an active subscription. */
+  if (route === "fax-machine-checkout" && method === "POST") {
+    if (!paid) return err("The Fax Machine shop isn't switched on yet.", 501);
+    if (!(await take(env, "faxbuy:" + me.id, 3600, 20))) return err("Too many tries. Wait a little.", 429);
+    const b = await request.json().catch(() => ({}));
+    const tier = String(b.tier || "standard");
+    const T = FAX_TIERS[tier];
+    if (!T) return err("Pick a Fax Machine plan.");
+    const interval = tier === "lifetime" ? "once" : (String(b.interval || "monthly") === "yearly" ? "yearly" : "monthly");
+    if (admin || (await faxOwnedLifetime(env, me.id)) || (await faxActiveSub(env, me.id))) return json({ owned: true });
+    // resume a checkout opened in the last 30 minutes instead of a second one
+    const pend = await env.DB.prepare("select url from fax_checkouts where uid = ? and tier = ? and interval = ? and at > ? order by at desc limit 1").bind(me.id, tier, interval, Date.now() - 30 * 60 * 1000).first();
+    if (pend && pend.url) return json({ url: pend.url });
+    const origin = new URL(request.url).origin;
+    const cents = tier === "lifetime" ? T.cents : (interval === "yearly" ? T.yearlyCents : T.monthlyCents);
+    const form = {
+      "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "usd", "line_items[0][price_data][unit_amount]": String(cents),
+      "line_items[0][price_data][product_data][name]": T.name + (tier === "lifetime" ? " — yours forever (500 pages a month)" : " — " + interval + " (" + T.pages + " pages a month included)"),
+      "metadata[uid]": me.id, "metadata[kind]": "fax-machine", "metadata[tier]": tier, "metadata[interval]": interval,
+      client_reference_id: me.id, success_url: origin + "/fax-machine/?paid=1", cancel_url: origin + "/fax-machine/",
+    };
+    if (tier === "lifetime") {
+      form.mode = "payment";
+    } else {
+      form.mode = "subscription";
+      form["line_items[0][price_data][recurring][interval]"] = interval === "yearly" ? "year" : "month";
+      form["subscription_data[metadata][uid]"] = me.id;
+      form["subscription_data[metadata][kind]"] = "fax-machine";
+      form["subscription_data[metadata][tier]"] = tier;
+      form["subscription_data[metadata][interval]"] = interval;
+    }
+    const s = await stripe(env, "checkout/sessions", form);
+    await env.DB.prepare("insert or ignore into fax_checkouts (session, uid, tier, interval, url, at) values (?,?,?,?,?,?)").bind(s.id, me.id, tier, interval, s.url, Date.now()).run();
+    return json({ url: s.url });
+  }
+
+  // already own it? (the buy page asks this so a returning buyer sees
+  // their download instead of a second buy button). When the buyer
+  // owns it, the delivery row hands back their download link too —
+  // the success page shows it even if the email is slow. This route
+  // is behind the sign-in gate and scoped to the buyer's own uid, so
+  // a download link is never shown to anyone but its buyer (or the
+  // owner). `tier` / `interval` tell the page which plan the buyer
+  // holds, so the button can read "you own Standard" instead of a
+  // second buy button.
+  if (route === "fax-machine" && method === "GET") {
+    const ownedNow = admin || (await faxOwned(env, me.id));
+    const subRow = await faxSubForUid(env, me.id);
+    let delivery = null;
+    if (ownedNow) delivery = await env.DB.prepare("select download_url, emailed, tier, interval, at from fax_deliveries where uid = ? order by at desc limit 1").bind(me.id).first();
+    const downloadUrl = (delivery && delivery.download_url) || String(env.FAX_MACHINE_DOWNLOAD_URL || FAX_DOWNLOAD_URL);
+    return json({ owned: ownedNow, tier: delivery ? delivery.tier : (subRow ? subRow.tier : null), interval: delivery ? delivery.interval : (subRow ? subRow.interval : null), accessUrl: ownedNow ? downloadUrl : "", emailSent: delivery ? !!delivery.emailed : false, subscription: subRow ? { active: subRow.status === "active", status: subRow.status, currentPeriodEnd: subRow.current_period_end || null } : { active: false, status: "none", currentPeriodEnd: null } });
+  }
+
+  /* ---------------- Fax Machine — manage / cancel (Stripe Billing Portal) ----
+   * The portal is where a subscriber cancels, changes plan, or updates
+   * their card. It needs the Billing Portal enabled in the Stripe
+   * dashboard (Settings → Billing → Customer portal) — the same
+   * setting the Armonia portal uses. The Stripe customer id lives on
+   * the buyer's fax_subscriptions row. Without a subscription row
+   * there is nothing to manage (Lifetime owners have no subscription). */
+  if (route === "fax-machine-portal" && method === "POST") {
+    if (!paid) return err("The Fax Machine shop isn't switched on yet.", 501);
+    if (!(await take(env, "faxportal:" + me.id, 3600, 20))) return err("Too many tries. Wait a little.", 429);
+    const row = await env.DB.prepare("select stripe_customer_id from fax_subscriptions where uid = ? order by updated_at desc limit 1").bind(me.id).first();
+    if (!row || !row.stripe_customer_id) return err("No Fax Machine subscription on this account yet.");
+    const origin = new URL(request.url).origin;
+    const s = await stripe(env, "billing_portal/sessions", { customer: row.stripe_customer_id, return_url: origin + "/fax-machine/" });
     return json({ url: s.url });
   }
 
