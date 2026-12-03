@@ -551,7 +551,7 @@ export async function onRequest({ request, env, params }) {
     const interval = String((s.metadata && s.metadata.interval) || "monthly");
     const email = String((s.customer_details && s.customer_details.email) || s.customer_email || "").slice(0, 120);
     const downloadUrl = String(env.FAX_MACHINE_DOWNLOAD_URL || FAX_DOWNLOAD_URL);
-    const claimed = await env.DB.prepare("insert or ignore into fax_deliveries (order_id, uid, tier, interval, download_url, emailed, email_error, at) values (?,?,?,?,0,?,?)").bind(orderId, uid, tier, interval, downloadUrl, "", now).run();
+    const claimed = await env.DB.prepare("insert or ignore into fax_deliveries (order_id, uid, tier, interval, download_url, emailed, email_error, at) values (?,?,?,?,?,0,?,?)").bind(orderId, uid, tier, interval, downloadUrl, "", now).run();
     if (!claimed.meta.changes) return { already: true };
     let emailed = false, emailError = "";
     if (email) {
