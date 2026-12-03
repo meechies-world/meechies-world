@@ -289,7 +289,7 @@
     var picks = document.querySelectorAll(".pick");
     for (var i = 0; i < picks.length; i++) picks[i].classList.toggle("sel", picks[i].getAttribute("data-tier") === t);
   }
-  function setInterval(iv) {
+  function setBillInterval(iv) {
     selectedInterval = iv;
     var btns = document.querySelectorAll("#bill-toggle button");
     for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("sel", btns[i].getAttribute("data-interval") === iv);
@@ -299,7 +299,7 @@
     var picks = document.querySelectorAll(".pick");
     for (var i = 0; i < picks.length; i++) picks[i].addEventListener("click", function () { setTier(this.getAttribute("data-tier")); });
     var ivs = document.querySelectorAll("#bill-toggle button");
-    for (var j = 0; j < ivs.length; j++) ivs[j].addEventListener("click", function () { setInterval(this.getAttribute("data-interval")); });
+    for (var j = 0; j < ivs.length; j++) ivs[j].addEventListener("click", function () { setBillInterval(this.getAttribute("data-interval")); });
     setTier("standard");
   })();
   function tok() {
