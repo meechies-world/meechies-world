@@ -49,6 +49,10 @@ export async function onRequest(context) {
   } catch (_) {
     return bridgeDown();
   }
+  // A dead quick tunnel answers with Cloudflare's own 530/1033 error page,
+  // not a thrown error. Report every upstream 5xx as bridge_down (502) so the
+  // site falls back to the Cloudflare backend (2026-12-04 outage).
+  if (upstream.status >= 500) return bridgeDown();
 
   // Pass the upstream answer back unchanged (the station answers JSON).
   const out = new Headers();
