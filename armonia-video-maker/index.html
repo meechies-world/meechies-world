@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Armonia — Upload Your Photo, Become the Star of a Movie · Meechie's World Inc</title>
+<meta name="description" content="Upload your photo, write what should happen, and Armonia turns you into the star of a movie. Your own Runway key — nothing shared, nothing billed to us.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Armonia">
+<!--
+  LIVE 2026-12-03 — Armonia web app (final app name "Armonia", Dec 3, 2026).
+  Deploy path: meechiesworldinc.com/armonia-video-maker/
+  Demo video: R2 bucket meechies-media (public r2.dev) --
+  https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/armonia-app-demo-western.mp4
+  NOTE: the demo video FILE is not uploaded yet. The page references the
+  real public URL; the player will 404 until the file lands in R2.
+  Upload needs an R2 API token from the Cloudflare dashboard
+  (same known blocker as the photo move) or a browser upload.
+  PRICING: NOT SET. No Stripe here -- the page charges nothing.
+  Each user brings their OWN Runway Dev API key (dev.runway.com);
+  the key lives in THEIR browser localStorage only and is sent
+  straight to api.dev.runwayml.com, never to our server. See
+  ~/workspace/armonia-app/web/api-spec.md for the (unverified)
+  Worker-proxy fallback if the browser blocks direct calls (CORS).
+  BACKEND: shared core ~/workspace/armonia-app/core/armonia_video_core.py
+  (same contract, same cost table). Web path is client-side JS calling
+  POST https://api.dev.runwayml.com/v1/image_to_video with the user's
+  key, then polling GET /v1/tasks/{id}. Output URLs are temporary --
+  the page downloads the video the moment the task succeeds.
+  COST (Runway Dev, 1 credit = $0.01, Dec 3 2026): h3_max 480p $0.05/s,
+  768p $0.08/s (10s = $0.50 / $0.80, with sound); gen4_turbo 720p
+  $0.05/s (10s = $0.50, silent). Shown live before Generate.
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,80,.16),transparent 60%),#0b0a08;color:#f3ead2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:34px 20px 48px;min-height:100vh}
+  .logo{width:128px;height:128px;border-radius:30px;box-shadow:0 0 0 2px #8a6d1f,0 10px 40px rgba(240,207,120,.28);background:linear-gradient(180deg,#1d1608,#0b0a08);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto}
+  .logo .crown{font-size:34px;line-height:1;color:#f0cf78}
+  .logo .word{font:800 20px Georgia,serif;letter-spacing:.1em;color:#f0cf78;margin-top:4px}
+  h1{margin:18px 0 2px;font:700 30px Georgia,serif;letter-spacing:.04em;color:#f0cf78}
+  .sub{margin:0 0 8px;color:#cbb26a;letter-spacing:.28em;font-size:12px}
+  .tag{margin:0 auto 22px;max-width:560px;color:#d8d2c0;font-size:17px;line-height:1.55}
+  .tag b{color:#ffe08a}
+  .card{max-width:560px;margin:0 auto 18px;background:linear-gradient(180deg,#1d1608,#0b0a08);border:1px solid #8a6d1f;border-radius:18px;padding:22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.55);text-align:left}
+  .card h2{margin:0 0 10px;font:700 19px Georgia,serif;color:#f0cf78;text-align:center}
+  label{display:block;color:#cbb26a;font-weight:700;font-size:13.5px;letter-spacing:.06em;margin:14px 0 6px}
+  input[type=file]{width:100%;color:#f3ead2}
+  textarea,input[type=text],input[type=password]{width:100%;background:#120f09;color:#f3ead2;border:1px solid #8a6d1f;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+  textarea{min-height:96px;resize:vertical;line-height:1.5}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:150px}
+  select{width:100%;background:#120f09;color:#f3ead2;border:1px solid #8a6d1f;border-radius:10px;padding:10px;font-size:15px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .presets button{background:#120f09;color:#cbb26a;border:1px solid #8a6d1f;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer}
+  .presets button.sel{background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;border-color:#f0cf78}
+  .fine{color:#a79c7e;font-size:13px;line-height:1.5;margin:8px 0 0}
+  .cost{margin:14px 0 0;text-align:center;font:700 22px Georgia,serif;color:#ffe08a}
+  .cost small{display:block;font:600 12.5px system-ui,sans-serif;color:#a79c7e;margin-top:3px}
+  .go{display:block;width:100%;background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;font-weight:800;letter-spacing:.04em;font-size:19px;padding:16px 32px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 6px 22px rgba(240,207,120,.3);margin-top:18px}
+  .go:disabled{opacity:.6;cursor:wait}
+  #preview{width:100%;max-width:280px;border-radius:14px;border:1px solid #8a6d1f;display:none;margin:10px auto 0}
+  #status{text-align:center;color:#cbb26a;font-weight:700;margin-top:12px;min-height:20px}
+  #result{display:none;text-align:center}
+  #result video{width:100%;max-width:280px;border-radius:14px;border:1px solid #8a6d1f}
+  .dl{display:inline-block;background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;font-weight:800;font-size:16px;padding:12px 24px;border-radius:12px;border:0;cursor:pointer;margin:12px 6px 0;text-decoration:none}
+  .ghost{display:inline-block;background:#120f09;color:#f0cf78;border:1px solid #8a6d1f;font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px;cursor:pointer;margin:12px 6px 0}
+  .demo video{width:100%;max-width:280px;border-radius:14px;border:1px solid #8a6d1f}
+  .demo p{color:#a79c7e;font-size:13.5px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="logo"><div class="crown">&#9733;</div><div class="word">ARMONIA</div></div>
+<h1>Armonia</h1>
+<p class="sub">UPLOAD YOUR PHOTO &middot; BECOME THE STAR OF A MOVIE</p>
+<p class="tag">Upload your photo, write what should happen, and <b>Armonia turns you into the star of a movie</b>. Your own Runway key &mdash; nothing shared, nothing billed to us.</p>
+
+<div class="card">
+  <h2>Make your movie</h2>
+  <label for="photo">1 &middot; YOUR PHOTO (9:16 vertical, like a phone photo)</label>
+  <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+  <img id="preview" alt="Your photo preview">
+  <p class="fine" id="photoNote">The video follows your photo's shape, so crop it to 9:16 first (720&times;1280 works). The app will tell you if it is not vertical.</p>
+
+  <label for="prompt">2 &middot; WHAT HAPPENS? (your prompt)</label>
+  <textarea id="prompt" maxlength="6000" placeholder="Cinematic western: the woman from the photo strides out of a dusty saloon into a sunlit street, draws her revolver and aims at the camera, wind in her hair, dramatic light."></textarea>
+  <div class="presets" id="presets">
+    <button type="button" data-p="Cinematic western: the person from the photo strides out of a dusty saloon into a sunlit street, draws a revolver and aims at the camera, wind in their hair, dramatic light.">Western gunslinger</button>
+    <button type="button" data-p="The person from the photo sits in a diner booth as the waiter leans in; they stand up, the table shakes, a playful standoff, both laughing at the end.">Diner standoff</button>
+    <button type="button" data-p="Red carpet premiere: the person from the photo walks the red carpet in a black-and-gold outfit, cameras flashing, waving to the crowd, confident smile.">Red carpet</button>
+    <button type="button" data-p="Golden-hour beach: the person from the photo walks along the shore as waves roll in, hair in the sea breeze, turning to smile at the camera.">Beach sunset</button>
+  </div>
+  <p class="fine">Presets are starting points &mdash; rewrite them in your own words. Keep it to one scene, one speaker.</p>
+
+  <div class="row">
+    <div>
+      <label for="duration">3 &middot; LENGTH</label>
+      <select id="duration"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option></select>
+    </div>
+    <div>
+      <label for="model">4 &middot; STYLE</label>
+      <select id="model">
+        <option value="h3_max" selected>Movie (with sound)</option>
+        <option value="gen4_turbo">Budget (no sound)</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="key">5 &middot; YOUR RUNWAY KEY (free to paste, yours alone)</label>
+  <input type="password" id="key" placeholder="Your Runway Dev API key from dev.runway.com" autocomplete="off">
+  <p class="fine">Get a key at <b>dev.runway.com</b> (create an account, add credits, copy the key). It stays in <b>your browser only</b> &mdash; it is never sent to our server and never stored by us. No key, no video. Each video is charged to your own credits, never to ours.</p>
+
+  <p class="cost" id="cost">10 seconds &middot; $0.80<small>Movie style, 768p, with sound &mdash; your credits, your price.</small></p>
+  <button class="go" id="go">Make my movie</button>
+  <p id="status"></p>
+  <div id="result">
+    <video id="resultVideo" controls playsinline loop></video><br>
+    <a class="dl" id="download" download="armonia-video.mp4">Download video</a>
+    <button class="ghost" id="shareBtn">Share</button>
+  </div>
+</div>
+
+<div class="card demo">
+  <h2>See what it does</h2>
+  <p style="text-align:center"><video src="https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/armonia-app-demo-western.mp4" controls playsinline loop preload="metadata"></video></p>
+  <p>Armonia's photo + one prompt &rarr; a Western movie star. That is the whole app: your photo, your scene, your movie. Made with the same engine this page runs on.</p>
+</div>
+
+<script>
+"use strict";
+/* App name: "Armonia" (final, Dec 3, 2026). */
+const APP_NAME = "Armonia";
+const API_BASE = "https://api.dev.runwayml.com";
+const API_VERSION = "2024-11-06";
+/* Cost table, Runway Dev, 1 credit = $0.01 (Dec 3, 2026). */
+const COST = { h3_max: { "480p": 5, "768p": 8 }, gen4_turbo: { "720p": 5 } };
+const RES = { h3_max: "768p", gen4_turbo: "720p" };
+const KEY_STORE = "armonia_video_maker_key"; /* browser localStorage only */
+
+const $ = id => document.getElementById(id);
+const photoInput = $("photo"), preview = $("preview"), photoNote = $("photoNote"),
+      promptEl = $("prompt"), durationEl = $("duration"), modelEl = $("model"),
+      keyEl = $("key"), costEl = $("cost"), goBtn = $("go"), statusEl = $("status"),
+      resultBox = $("result"), resultVideo = $("resultVideo"),
+      downloadLink = $("download"), shareBtn = $("shareBtn");
+
+let photoDataUri = "", photoW = 0, photoH = 0;
+
+keyEl.value = localStorage.getItem(KEY_STORE) || "";
+keyEl.addEventListener("change", () => {
+  const k = keyEl.value.trim();
+  if (k) localStorage.setItem(KEY_STORE, k); else localStorage.removeItem(KEY_STORE);
+});
+
+function updateCost() {
+  const model = modelEl.value, dur = +durationEl.value;
+  const rate = COST[model][RES[model]];
+  const usd = (rate * dur * 0.01).toFixed(2);
+  const sound = model === "h3_max" ? "with sound" : "no sound";
+  costEl.innerHTML = dur + " seconds &middot; $" + usd +
+    "<small>" + (model === "h3_max" ? "Movie style, 768p" : "Budget style, 720p") +
+    ", " + sound + " &mdash; your credits, your price.</small>";
+}
+durationEl.addEventListener("change", updateCost);
+modelEl.addEventListener("change", updateCost);
+updateCost();
+
+document.querySelectorAll("#presets button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    promptEl.value = btn.dataset.p;
+    document.querySelectorAll("#presets button").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+  });
+});
+
+photoInput.addEventListener("change", () => {
+  const file = photoInput.files[0];
+  if (!file) return;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    photoNote.textContent = "That file is not a JPEG, PNG or WebP photo.";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    photoDataUri = e.target.result;
+    const img = new Image();
+    img.onload = () => {
+      photoW = img.naturalWidth; photoH = img.naturalHeight;
+      preview.src = photoDataUri; preview.style.display = "block";
+      const ratio = photoW / photoH;
+      if (photoW < 256 || photoH < 256) {
+        photoNote.textContent = "Photo is " + photoW + "x" + photoH + " -- each side must be at least 256 px.";
+      } else if (ratio < 0.5 || ratio > 2) {
+        photoNote.textContent = "Photo is " + photoW + "x" + photoH + " -- too wide or too tall. Crop it to 9:16.";
+      } else if (Math.abs(ratio - 9 / 16) > 0.01) {
+        photoNote.textContent = "Photo is " + photoW + "x" + photoH + " (not 9:16). Crop it to 9:16 (720x1280) or the video will come out the wrong shape.";
+      } else {
+        photoNote.textContent = "Photo looks good: " + photoW + "x" + photoH + ", 9:16 vertical.";
+      }
+    };
+    img.src = photoDataUri;
+  };
+  reader.readAsDataURL(file);
+});
+
+async function api(path, method, body) {
+  const res = await fetch(API_BASE + path, {
+    method,
+    headers: {
+      "Authorization": "Bearer " + keyEl.value.trim(),
+      "X-Runway-Version": API_VERSION,
+      "Content-Type": "application/json"
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error("Runway said " + res.status + ": " + text.slice(0, 200));
+  return JSON.parse(text);
+}
+
+goBtn.addEventListener("click", async () => {
+  const prompt = promptEl.value.trim();
+  const key = keyEl.value.trim();
+  if (!photoDataUri) { statusEl.textContent = "Add your photo first."; return; }
+  if (photoW < 256 || photoH < 256) { statusEl.textContent = "Your photo is too small -- each side needs 256 px."; return; }
+  const ratio = photoW / photoH;
+  if (ratio < 0.5 || ratio > 2 || Math.abs(ratio - 9 / 16) > 0.01) {
+    statusEl.textContent = "Crop your photo to 9:16 vertical (720x1280) first."; return;
+  }
+  if (!prompt) { statusEl.textContent = "Write what should happen in the video."; return; }
+  if (/pause|breath|timing/i.test(prompt)) { statusEl.textContent = "Take the pause / breath / timing words out of the prompt."; return; }
+  if (!key) { statusEl.textContent = "Paste your Runway Dev API key first -- it stays in your browser only."; return; }
+  const model = modelEl.value, dur = +durationEl.value;
+  const rate = COST[model][RES[model]];
+  if (!confirm("This will charge " + (rate * dur) + " credits ($" + (rate * dur * 0.01).toFixed(2) + ") to YOUR Runway account. Make the movie?")) return;
+  goBtn.disabled = true; resultBox.style.display = "none";
+  try {
+    statusEl.textContent = "Sending your photo + prompt to Runway...";
+    const task = await api("/v1/image_to_video", "POST", {
+      model, promptImage: photoDataUri, promptText: prompt,
+      resolution: RES[model], duration: dur, promptExpansionMode: "disabled"
+    });
+    const id = task.id;
+    statusEl.textContent = "Making your movie (task " + id.slice(0, 8) + "...)...";
+    let done = null;
+    for (let i = 0; i < 45; i++) {
+      await new Promise(r => setTimeout(r, 20000));
+      const t = await api("/v1/tasks/" + id, "GET");
+      if (t.status === "SUCCEEDED") { done = t; break; }
+      if (t.status === "FAILED" || t.status === "CANCELLED") {
+        throw new Error("Runway could not make it: " + JSON.stringify(t.failure || t).slice(0, 300));
+      }
+      statusEl.textContent = "Still making it... (" + t.status + ")";
+    }
+    if (!done) throw new Error("Still running after 15 minutes -- check your Runway dashboard for task " + id + ".");
+    const url = Array.isArray(done.output) ? done.output[0] : done.output && done.output.url;
+    if (!url) throw new Error("Runway finished but gave no video link.");
+    const blob = await (await fetch(url)).blob();
+    const localUrl = URL.createObjectURL(blob);
+    resultVideo.src = localUrl; downloadLink.href = localUrl;
+    downloadLink.download = "armonia-video-" + id.slice(0, 8) + ".mp4";
+    resultBox.style.display = "block";
+    statusEl.textContent = "Your movie is ready. Download it or share it -- it is yours.";
+  } catch (err) {
+    statusEl.textContent = "It did not work: " + err.message;
+  } finally {
+    goBtn.disabled = false;
+  }
+});
+
+shareBtn.addEventListener("click", async () => {
+  const url = resultVideo.src;
+  if (navigator.share) {
+    try { await navigator.share({ title: APP_NAME, text: "I made this with " + APP_NAME, url }); } catch (e) { /* user cancelled */ }
+  } else if (navigator.clipboard) {
+    await navigator.clipboard.writeText(location.href);
+    statusEl.textContent = "Sharing copies the page link -- download the video and post it yourself.";
+  }
+});
+</script>
+<script>
+/* Armonia PWA: register the service worker (app-shell cache only). */
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
+</script>
+</body>
+</html>
