@@ -1,4 +1,10 @@
-# Meechie's World
+# Meechie's World Inc. — Grant Boy Records
+
+> **HEAVEN ON EARTH — The time is now.**
+> Malik the Don • Security first • Love • Social Development
+> **More than clothing — it's a movement.**
+> 🌐 https://meechiesworldinc.com • 📺 MWTV all day • 🎤 Grant Boy Records
+> #MeechiesWorld #HeavenOnEarth #MWTV #BlackAndGold #MoreThanClothing #ItsAMovement
 
 The official site and community platform of **Meechie's World Inc** — services, community feed,
 radio, Virtual World, Gold Rush Arena, Creators hub, ad board, and promotion.

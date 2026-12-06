@@ -375,7 +375,7 @@ async function aiDjPass(deps, S, now) {
      keep off the air. The web pool carries the station while the switch
      is on. A commanded Hands stock (deps.force) still runs: Malik's
      direct word outranks the standing override. */
-  if (RADIO_WEB_ONLY && !(deps && deps.force)) return { changed: false, events: [], note: "web-only" };
+  if ((RADIO_WEB_ONLY || RADIO_MALIK_ONLY) && !(deps && deps.force)) return { changed: false, events: [], note: RADIO_MALIK_ONLY ? "malik-only" : "web-only" };
   const prevAt = +S.aiDjAt || 0;
   S.aiDjAt = now; // stamped on every attempt, so a dead relay is not retried on the next 12s ping
   let changed = true;
@@ -496,7 +496,9 @@ const WEB_CAP_WINDOW = 3600e3;
    thematic dayparts). ONE-LINE RESTORE: set this back to false
    and his music returns to the rotation exactly as before --
    no other edit needed. */
-const RADIO_WEB_ONLY = true;
+const RADIO_WEB_ONLY = false;
+/* MALIK-ONLY (owner 2026-12-06: only my songs on my radio): web pool, archive pool and AI seed stock OFF; rotation tail draws his bag/dayparts only. */
+const RADIO_MALIK_ONLY = true;
 /* CATEGORY PACKS SWITCH (owner, 2026-11-11: "Thats all i want it
    to play" -- Deen Squad, ASAP Preach and everyone who makes music
    with them, nothing else, on the live station). false = artist
@@ -6976,6 +6978,7 @@ export async function onRequestGet({ request, env }) {
        AND the full list AND the Archive pool all yield nothing
        in the same draw. */
     if (RADIO_WEB_ONLY) webWorld = true;
+    if (RADIO_MALIK_ONLY) webWorld = false;
     if (webWorld) {
       /* Category share (owner, 2026-11-09): every WEB_CAT_EVERY-th
          web-only slot is offered to the owner-seed category lane
@@ -6991,7 +6994,7 @@ export async function onRequestGet({ request, env }) {
          Archive lane sitting between the web draws and the bag is what
          let non-web audio on air under the override. With the switch
          off this line is exactly as before. */
-      if (!RADIO_WEB_ONLY) { const pi = await poolItem(); if (pi) return pi; }
+      if (!RADIO_WEB_ONLY && !RADIO_MALIK_ONLY) { const pi = await poolItem(); if (pi) return pi; }
     }
     const t = await bagPick(avoidSrc);
     return { src: srcOf(t), title: t.title || "", cover: t.cover || "", dur: +t.duration || 0 };
