@@ -63,15 +63,10 @@
 
   /* ---------- channel definitions (lanes from the daypart grid) ---------- */
   function chanDefs() {
+    // Owner order 2026-12-06: only Malik's songs on his radio station.
+    // Other-artist genre channels removed; LIVE is Meechie's own station.
     return [
-      { id: "live", num: 1, name: "LIVE — MWR 24/7", tag: "The live station: Meechie's booth & Auto-DJ — the same thing everybody hears" },
-      { id: "traplove", num: 2, name: "TRAP LOVE", tag: "The trap love-making lane — trap first, sexy R&B woven in", seeds: ["trap love songs mix", "trap music mix", "female rappers mix", "sexy r&b slow jams", "r&b love songs mix"] },
-      { id: "weed", num: 3, name: "WEED WAKE-UP", tag: "Weed-smoking wake-up music — wake & bake, chill and lifted", seeds: ["weed smoking music mix", "wake and bake music mix", "stoner music mix", "chill hip hop mix"] },
-      { id: "oldschool", num: 4, name: "OLD SCHOOL", tag: "Old school hip hop and the classics", seeds: ["old school hip hop mix", "old school hip hop classics", "90s hip hop mix"] },
-      { id: "pop", num: 5, name: "POP", tag: "Pop hits, all day", seeds: ["pop hits mix", "pop hits 2025 mix", "top pop songs mix"] },
-      { id: "country", num: 6, name: "COUNTRY", tag: "Country hits and modern country", seeds: ["country music hits", "top country songs", "country hits 2025", "modern country mix", "country hits mix"] },
-      { id: "rock", num: 7, name: "ROCK", tag: "Rock hits and classic rock", seeds: ["rock hits mix", "classic rock mix", "rock music mix"] },
-      { id: "edm", num: 8, name: "EDM", tag: "EDM and dance — festival energy", seeds: ["edm mix", "edm festival mix", "dance music mix"] },
+      { id: "live", num: 1, name: "LIVE — MWR 24/7", tag: "The live station: Meechie's booth & Auto-DJ — Malik's songs only, all day" },
     ];
   }
   const DEFS = chanDefs();
