@@ -192,7 +192,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   // skeleton caches are pruned only when the meta record says which
   // generations are current; unknown skeleton state fails safe and keeps them
   await Promise.all(keys.filter((k) => !keep.has(k) && (metaKnown || k.indexOf(SKEL_PREFIX) !== 0)).map((k) => caches.delete(k)));
-  await self.clients.claim();
+  await self.clients.claim(); try{const cs=await self.clients.matchAll({type:"window",includeUncontrolled:true}); cs.forEach(c=>{try{c.postMessage({type:"MW_NEW_BUILD"})}catch(_){}});}catch(_){}
 })()));
 
 function rangeResponse(blob, range) {
