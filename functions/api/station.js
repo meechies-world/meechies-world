@@ -508,8 +508,19 @@ const MALIK_ONLY_NAMES = ["malik","meechie","armonia","angel","seraphina","chamu
 const malikOnlyNorm = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 function malikOnlyNameOk(v) { const t = " " + malikOnlyNorm(v) + " "; return MALIK_ONLY_NAMES.some((n) => t.includes(" " + n + " ") || t.includes(" " + n + " s ")); }
 function malikOnlyArtistOk(a) { const t = malikOnlyNorm(a); return !!t && MALIK_ONLY_NAMES.some((n) => t === n || t.startsWith(n + " ") || t.endsWith(" " + n)); }
+/* RADIO HOLD (owner 2026-12-06: "Im Done" audio quality trashy/skipping
+   on his station -- out of rotation until the remake lands). Matched by
+   asset id / src / title at every lane, including already-queued items
+   and the library bag, so a copy saved in the station doc cannot play.
+   Restore only when the remake replaces it: remove this hold. */
+function radioHoldItem(it) {
+  if (!it) return false;
+  const hay = [it.id, it.assetId, it.src, it.url, it.title].map((v) => String(v || "").toLowerCase()).join(" ");
+  return hay.includes("rn3369121723ugvr") || hay.includes("sp2-05-im-done") || hay.includes("im done feat malik the don") || hay.includes("morgan hartge");
+}
 function malikOnlyItemOk(it) {
   if (!it) return false;
+  if (radioHoldItem(it)) return false;
   if (malikOnlyArtistOk(it.artist) || malikOnlyNameOk(it.title)) return true;
   const src = String(it.src || it.url || "");
   if (src.includes("/lifeline/audio/")) return true; // Malik's own lifeline MP3s in repo
@@ -6423,6 +6434,7 @@ async function loadLib(env, now) {
   const { results } = await env.DB.prepare("select data from docs where coll = 'tracks'").all();
   let lib = (results || []).map((r) => { try { return JSON.parse(r.data); } catch (_) { return null; } })
     .filter((t) => t && t.assetId && +t.duration > 3 && !String(t.assetId).includes("supabase"));
+  lib = lib.filter((t) => !radioHoldItem(t));
   if (RADIO_MALIK_ONLY) { const own = lib.filter((t) => malikOnlyArtistOk(t.artist) || malikOnlyNameOk(t.title)); if (own.length) lib = own; }
   libMemo.at = now; libMemo.lib = lib; libMemo.byAsset = new Map(lib.map((t) => [t.assetId, t])); libMemo.ver = ver;
   return libMemo;
@@ -6565,7 +6577,7 @@ export async function onRequestGet({ request, env }) {
     for (const k of ["aiQ", "webBag", "pool", "rqBag"]) if (Array.isArray(S[k]) && S[k].length) { S[k] = []; purged = true; }
     if (S.webBagV) { S.webBagV = 0; purged = true; }
     for (const k of ["queue", "schedQ"]) if (Array.isArray(S[k]) && S[k].length) { const keep = S[k].filter((it) => malikOnlyItemOk(it) || String((it && it.src) || "").includes("/m/assets/")); if (keep.length !== S[k].length) { S[k] = keep; purged = true; } }
-    for (const k of ["A", "B", "C", "D"]) { const dk = S[k]; if (dk && dk.playing && (dk.yt || dk.scUrl || dk.kind === "sc" || /archive\.org|supabase/i.test(String(dk.src || ""))) && !malikOnlyNameOk(dk.title)) { dk.playing = false; dk.pos = 0; purged = true; } }
+    for (const k of ["A", "B", "C", "D"]) { const dk = S[k]; if (dk && dk.playing && (radioHoldItem(dk) || ((dk.yt || dk.scUrl || dk.kind === "sc" || /archive\.org|supabase/i.test(String(dk.src || ""))) && !malikOnlyNameOk(dk.title)))) { dk.playing = false; dk.pos = 0; purged = true; } }
     if (purged) { S.updatedAt = now; S.by = "keeper"; await writeDoc(env, "radio/dj", "radio", S); }
   }
 
