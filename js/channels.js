@@ -212,7 +212,7 @@
    * advance). No current feed produces file picks — relay and pool
    * picks are both YouTube videos — but the door stays wired so the
    * state machine keeps one shape for every kind of pick. */
-  let filePlayer = null, fileErrN = 0;
+  let filePlayer = null, fileErrN = 0, preloadEl = null; // single player + one reused preload element (no stacked players)
   function ensureFilePlayer() {
     if (filePlayer) return filePlayer;
     const fp = new Audio();
@@ -317,7 +317,7 @@
       const fp = ensureFilePlayer();
       try { fp.src = item.src; const p = fp.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
       paint();
-      ensureQueue(def, 4);
+      ensureQueue(def, 4).then((qq)=>{try{const nx=qq.list.find((x)=>x&&x.src);if(nx){if(!preloadEl){preloadEl=new Audio();preloadEl.preload="auto";}if(preloadEl.src!==nx.src)preloadEl.src=nx.src;}}catch(_){}});
       return;
     }
     if (filePlayer) { try { filePlayer.pause(); } catch (_) {} }
