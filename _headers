@@ -8,11 +8,11 @@
   X-Permitted-Cross-Domain-Policies: none
 
 /
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400, stale-if-error=604800
+  Cache-Control: no-cache, must-revalidate
 /index.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400, stale-if-error=604800
+  Cache-Control: no-cache, must-revalidate
 /*.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400, stale-if-error=604800
+  Cache-Control: no-cache, must-revalidate
 /version.json
   Cache-Control: no-store
 /sw.js
