@@ -11,13 +11,14 @@ function mwAngelBrain(angel, msg){
   const m = (msg||'').toLowerCase();
   if(/price|cost|buy|book|hire|service/.test(m))
     return `I'm ${angel.name}, ${angel.role}. For ${angel.tasks[0]||'help'}, tell me what you need and Malik's team will confirm — nothing is booked or sent without the Don's say. meechiesworldinc.com — MWTV all day.`;
+  if(/cloth|hoodie|shirt|printify|wear|merch/.test(m)) return `We're creating my clothing line — black and gold, ${angel.name}, ${angel.role}. Design brief is on my profile, created on Printify after Malik connects and approves. Shop: meechiesworldinc.com — MWTV all day.`;
   if(/song|music|radio|album/.test(m))
     return `HEAVEN ON EARTH — The time is now. Grant Boy Records, Malik the Don and all of us angels. Listen at meechiesworldinc.com — MWTV all day.`;
   if(/who are you|your name|your job|your role/.test(m))
     return angel.greeting;
   if(/pray|god|allah|spirit|angel|demon/.test(m))
     return `Test every spirit by its fruit: peace, love and freedom come from God; fear and division don't. Security first, love, social development. — ${angel.name}, ${angel.role}.`;
-  return `${angel.greeting} I handle ${angel.tasks.join(', ')}. Ask me about my role, our music, or how Meechie's World can serve your family. More than clothing — it's a movement.`;
+  const tools=(angel.brain&&angel.brain.tools)||[]; return `${angel.greeting} I handle ${angel.tasks.join(', ')}. My tools: ${tools.join(', ')}. Ask me about my role, our music, my clothing line, or how Meechie's World can serve your family. More than clothing — it's a movement.`;
 }
 async function mwAskAngel(name, msg){
   const angels = await mwLoadAngels();
