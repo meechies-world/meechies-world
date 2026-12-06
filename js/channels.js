@@ -118,7 +118,7 @@
   async function chanFetch(def, q) {
     try {
       const ctl = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(9000) } : {};
-      const r = await fetch("/api/ytsearch?q=" + encodeURIComponent(q.q) + "&page=" + q.page, ctl);
+      return []; const r = await fetch("/api/ytsearch?q=" + encodeURIComponent(q.q) + "&page=" + q.page, ctl); // MALIK+ANGELS ONLY: no relay picks
       if (!r.ok) return [];
       const j = await r.json();
       if (!j || !j.ok || !Array.isArray(j.results)) return [];
@@ -176,7 +176,7 @@
     if (poolsCache) return poolsCache;
     if (poolsTried) return null;
     poolsTried = true;
-    try { const r = await fetch("/lifeline/channel-pools.json", { cache: "no-store" }); poolsCache = r.ok ? await r.json() : null; } catch (_) { poolsCache = null; }
+    poolsCache = null; // MALIK+ANGELS ONLY 2026-12-06: other-artist channel pools purged, never fetched
     return poolsCache;
   }
   function shuffledPool(list, lastId) {
