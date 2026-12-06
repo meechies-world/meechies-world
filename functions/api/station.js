@@ -499,6 +499,23 @@ const WEB_CAP_WINDOW = 3600e3;
 const RADIO_WEB_ONLY = false;
 /* MALIK-ONLY (owner 2026-12-06: only my songs on my radio): web pool, archive pool and AI seed stock OFF; rotation tail draws his bag/dayparts only. */
 const RADIO_MALIK_ONLY = true;
+/* MALIK + ANGELS ONLY (owner 2026-12-06, clarified same day: "me and my
+   angels only, everyone else off"). Allowlist enforced at EVERY lane that
+   can put music on air: listener picks, schedule, booth queue, AI stock,
+   saved requests, web/archive pools, library bag, and decks already
+   queued/on air. Anything not Malik / an angel / Armonia never plays. */
+const MALIK_ONLY_NAMES = ["malik","meechie","armonia","angel","seraphina","chamuel","ariel","jophiel","haniel","sophia","anael","lailah","muriel","cassiel","raguel","remiel","talia","gabrielle","my empire","heaven on earth","grant boy","mw tv","mwtv"];
+const malikOnlyNorm = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function malikOnlyNameOk(v) { const t = " " + malikOnlyNorm(v) + " "; return MALIK_ONLY_NAMES.some((n) => t.includes(" " + n + " ") || t.includes(" " + n + " s ")); }
+function malikOnlyArtistOk(a) { const t = malikOnlyNorm(a); return !!t && MALIK_ONLY_NAMES.some((n) => t === n || t.startsWith(n + " ") || t.endsWith(" " + n)); }
+function malikOnlyItemOk(it) {
+  if (!it) return false;
+  if (malikOnlyArtistOk(it.artist) || malikOnlyNameOk(it.title)) return true;
+  const src = String(it.src || it.url || "");
+  if (src.includes("/lifeline/audio/")) return true; // Malik's own lifeline MP3s in repo
+  if (src.includes("/media/")) return true; // house spots/shows hosted on his site
+  return false; // yt / sc / archive / unknown file = someone else until proven his
+}
 /* CATEGORY PACKS SWITCH (owner, 2026-11-11: "Thats all i want it
    to play" -- Deen Squad, ASAP Preach and everyone who makes music
    with them, nothing else, on the live station). false = artist
@@ -6404,8 +6421,9 @@ async function loadLib(env, now) {
   try { const vr = await env.DB.prepare("select data from docs where path = ?").bind("site/tracks-version").first(); ver = (vr && JSON.parse(vr.data || "{}").v) || 0; } catch (_) { ver = 0; }
   if (libMemo.lib && ver === libMemo.ver) { libMemo.at = now; return libMemo; }
   const { results } = await env.DB.prepare("select data from docs where coll = 'tracks'").all();
-  const lib = (results || []).map((r) => { try { return JSON.parse(r.data); } catch (_) { return null; } })
+  let lib = (results || []).map((r) => { try { return JSON.parse(r.data); } catch (_) { return null; } })
     .filter((t) => t && t.assetId && +t.duration > 3 && !String(t.assetId).includes("supabase"));
+  if (RADIO_MALIK_ONLY) { const own = lib.filter((t) => malikOnlyArtistOk(t.artist) || malikOnlyNameOk(t.title)); if (own.length) lib = own; }
   libMemo.at = now; libMemo.lib = lib; libMemo.byAsset = new Map(lib.map((t) => [t.assetId, t])); libMemo.ver = ver;
   return libMemo;
 }
@@ -6541,6 +6559,15 @@ export async function onRequestGet({ request, env }) {
      value changes; the booth's own saves carry the field once seen, and
      the keeper re-stamps it if a stale save ever wipes it. */
   if (S.webOnly !== RADIO_WEB_ONLY) { S.webOnly = RADIO_WEB_ONLY; S.updatedAt = now; S.by = "keeper"; await writeDoc(env, "radio/dj", "radio", S); }
+  if (RADIO_MALIK_ONLY) {
+    let purged = false;
+    if (S.malikOnly !== true) { S.malikOnly = true; purged = true; }
+    for (const k of ["aiQ", "webBag", "pool", "rqBag"]) if (Array.isArray(S[k]) && S[k].length) { S[k] = []; purged = true; }
+    if (S.webBagV) { S.webBagV = 0; purged = true; }
+    for (const k of ["queue", "schedQ"]) if (Array.isArray(S[k]) && S[k].length) { const keep = S[k].filter((it) => malikOnlyItemOk(it) || String((it && it.src) || "").includes("/m/assets/")); if (keep.length !== S[k].length) { S[k] = keep; purged = true; } }
+    for (const k of ["A", "B", "C", "D"]) { const dk = S[k]; if (dk && dk.playing && (dk.yt || dk.scUrl || dk.kind === "sc" || /archive\.org|supabase/i.test(String(dk.src || ""))) && !malikOnlyNameOk(dk.title)) { dk.playing = false; dk.pos = 0; purged = true; } }
+    if (purged) { S.updatedAt = now; S.by = "keeper"; await writeDoc(env, "radio/dj", "radio", S); }
+  }
 
   // GHOST-SHARE HOLD (mwGhostShare, reworked by the SHARE-STOP FIX,
   // 2026-11-01): this keeper NEVER ends a share. The old switch cleared
@@ -6872,9 +6899,8 @@ export async function onRequestGet({ request, env }) {
      stock while the switch is on (aiDjPass), and the booth client's
      Auto-DJ reads S.webOnly and draws the web pool too. */
   const nextItem = async (avoidSrc) => {
-    const pk = await takePick();
-    if (pk) return pk;
-    if (Array.isArray(S.schedQ) && S.schedQ.length) return S.schedQ.shift();
+    if (!RADIO_MALIK_ONLY) { const pk = await takePick(); if (pk) return pk; }
+    if (Array.isArray(S.schedQ) && S.schedQ.length) { while (S.schedQ.length) { const it = S.schedQ.shift(); if (!RADIO_MALIK_ONLY || malikOnlyItemOk(it) || String((it && it.src) || "").includes("/m/assets/")) return it; } }
     /* the DJ's own queue (owner, 2026-10-27: "make my dj session continue even
        if im not on"): the booth mirrors its UP NEXT queue into S.queue, so when
        the booth closes the keeper plays HIS set through in order before falling
@@ -6890,11 +6916,11 @@ export async function onRequestGet({ request, env }) {
         const it = S.queue.splice(Math.floor(Math.random() * S.queue.length), 1)[0]; changed = true;
         if (!it) continue;
         const title = String(it.title || "").slice(0, 120), cover = String(it.cover || "").slice(0, 300);
-        if (it.yt) { if (+it.dur > 0) return { src: "", yt: String(it.yt), title, cover, dur: +it.dur }; continue; }
+        if (it.yt) { if (RADIO_MALIK_ONLY && !malikOnlyNameOk(title)) continue; if (+it.dur > 0) return { src: "", yt: String(it.yt), title, cover, dur: +it.dur }; continue; }
         /* SoundCloud queue items (2026-10-31): the same known-length rule as video — an unknown-length track must never stall the unattended station; the booth widget fills the length in when it loads. */
-        if (it.kind === "sc" && it.scUrl) { if (+it.dur > 0) return { src: "", yt: "", kind: "sc", scUrl: String(it.scUrl), scId: +it.scId || 0, title, cover, dur: +it.dur }; continue; }
+        if (it.kind === "sc" && it.scUrl) { if (RADIO_MALIK_ONLY && !malikOnlyNameOk(title)) continue; if (+it.dur > 0) return { src: "", yt: "", kind: "sc", scUrl: String(it.scUrl), scId: +it.scId || 0, title, cover, dur: +it.dur }; continue; }
         const src = String(it.src || "");
-        if (src && !src.includes("supabase.co")) return { src, title, cover, dur: +it.dur || 0 };
+        if (src && !src.includes("supabase.co") && (!RADIO_MALIK_ONLY || malikOnlyItemOk(it) || src.includes("/m/assets/"))) return { src, title, cover, dur: +it.dur || 0 };
       }
     }
     /* AI DJ stock (PR-C1): Meechie AI picks, stocked by aiDjPass from
@@ -6905,7 +6931,7 @@ export async function onRequestGet({ request, env }) {
        arrive pre-filtered (playable, known duration, deduped), and the
        draw re-checks the same known-duration rule the queue branch
        enforces, so an AI video can never stall the unattended station. */
-    if (Array.isArray(S.aiQ) && S.aiQ.length) {
+    if (!RADIO_MALIK_ONLY && Array.isArray(S.aiQ) && S.aiQ.length) {
       while (S.aiQ.length) {
         const it = S.aiQ.shift(); changed = true;
         if (!it) continue;
@@ -6952,7 +6978,7 @@ export async function onRequestGet({ request, env }) {
     // pool/bag alternation exactly as before, and the pool/bag order
     // between themselves never changes (mixAlt flips independently).
     S.rqTail = (S.rqTail | 0) + 1;
-    if (S.rqTail % 3 === 0) { const rqItem = await rqLaneItem(); if (rqItem) return rqItem; }
+    if (!RADIO_MALIK_ONLY && S.rqTail % 3 === 0) { const rqItem = await rqLaneItem(); if (rqItem) return rqItem; }
     S.mixAlt = !S.mixAlt; // alternate: one of Meechie's, one from the world
     /* WEB MIX (owner, 2026-11-08, cadence revised the same day):
        the "world" slot belongs to the collaboration web first,

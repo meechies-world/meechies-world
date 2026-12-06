@@ -119,7 +119,7 @@ async function skelSeedGeneration() {
 // and the web pool are served stale-while-revalidate, the pack manifest
 // itself is network-first (the manager's diff must never chase a stale
 // copy), and media the pack holds is served pack-first (fetch handler).
-const PACK_JSONS_SWR = ["/lifeline/tv-lineup.json", "/lifeline/radio-dayparts.json", "/lifeline/radio-web-pool.json"];
+const PACK_JSONS_SWR = ["/lifeline/tv-lineup.json", "/lifeline/radio-dayparts.json"];
 const PACK_JSON_NETFIRST = "/lifeline/offline-pack.json";
 async function precachePackJsons() {
   try {
