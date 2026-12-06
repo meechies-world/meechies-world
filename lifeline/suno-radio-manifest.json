@@ -1,0 +1,716 @@
+{
+  "station": "Meechie's World Radio",
+  "label": "Grant Boy Records / Meechie's World Inc.",
+  "total_suno_titles": 120,
+  "playable_titles": 15,
+  "pending_titles": 105,
+  "pending_until": "2027-01-05",
+  "note": "Every Suno song queued for radio. Playable = MP3 local/in rotation. Pending = Suno library-only, downloads refill 2027-01-05; add MP3 then flip status. No outside artists.",
+  "songs": [
+    {
+      "title": "WAKE UP YOUR BRAIN",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "WE BUILD YOUR WORLD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "I RUN THIS HOUSE",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "BURNING ONES",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "HE WHO SEES GOD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "LION OF GOD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "BEAUTY OF GOD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "GRACE OF GOD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "WISDOM HERSELF",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "HARMONY OF HEAVEN",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "ANGEL OF THE NIGHT",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "PERFUME OF GOD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "KEEPER OF TIME",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "FRIEND OF GOD",
+      "pack": "originals",
+      "status": "playable"
+    },
+    {
+      "title": "THUNDER OF GOD",
+      "pack": "originals",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "DEW OF GOD",
+      "pack": "originals",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GOD IS MY STRENGTH",
+      "pack": "originals",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WAKE UP YOUR BRAIN (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WE BUILD YOUR WORLD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I RUN THIS HOUSE (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "BURNING ONES (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "HE WHO SEES GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LION OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "BEAUTY OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GRACE OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WISDOM HERSELF (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "HARMONY OF HEAVEN (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "ANGEL OF THE NIGHT (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "PERFUME OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "KEEPER OF TIME (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "FRIEND OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "THUNDER OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "DEW OF GOD (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GOD IS MY STRENGTH (REMIX)",
+      "pack": "remixes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LOVE SAW ME FIRST",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "ROOTS IN THE CONCRETE",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "MIDNIGHT ON THE DIAL",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "RIVER TOOK MY SORROW",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "JOY IN MY FEET",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "FIRE AT THE GATE",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GOLD ON THE GROOVE",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "CLAVE OF HEAVEN",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "THUNDER ON THE DANCEFLOOR",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LANTERN ON THE ROAD",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "SCALES DON'T LIE",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WISDOM IN THE STRINGS",
+      "pack": "genres",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WIRE IT RIGHT",
+      "pack": "brain",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "SLEEP ON IT",
+      "pack": "brain",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "THE DAILY PROTOCOL",
+      "pack": "brain",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "01 \u2014 La Armon\u00eda Que Levanta / The Harmony That Lifts",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "02 \u2014 La Beaut\u00e9 de Dieu / The Beauty of God",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "03 \u2014 \u0646\u0648\u0631 \u0627\u0644\u0644\u064a\u0644 / Light of the Night",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "04 \u2014 Alegria do C\u00e9u (Joy From Heaven)",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "05 \u2014 \u092a\u094d\u0930\u0947\u092e \u0915\u093e \u092a\u094d\u0930\u0915\u093e\u0936 (Prem Ka Prakash / Light of Love)",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "06 \u2014 \u667a\u6167\u4e4b\u5149 (Zhihui Zhi Guang / Light of Wisdom)",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "07 \u2014 \u300c\u9ec4\u91d1\u306e\u8abf\u548c\u300d Golden Harmony",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "08 \u2014 \u300c\ud558\ub098\ub2d8\uc758 \uc0ac\uc790\u300d Lion of God",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "09 \u2014 \u201eFeuerwache aus Gold\" Golden Fire Watch",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "10 \u2014 Profumo di Dio (Muriel, Healing Angel)",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "11 \u2014 Umande wa Mungu (Talia, Kids & Family Angel)",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "12 \u2014 \u1eccl\u1ecd\u0301run ni Agb\u00e1ra Mi (Gabrielle, Guardian Angel)",
+      "pack": "languages",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "TRIPLET HEAVEN",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LOVE FAST, JOY LOUD",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GOLD IN THE GROOVE (FAST)",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "NIGHT SHIFT RAPID",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "SCALES AND THUNDER",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LITTLE SEEDS, BIG SPEED",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "FIRE WALL FAST",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "HEALING AT HIGH SPEED",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "TEACH 'EM FAST",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "ALL ANGELS RAPID FINALE",
+      "pack": "fastrap",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "THE DON DON'T DEAL",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "HARMONY IN BLACK AND GOLD",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I RUN THE BOARD",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "FIRST WALL",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LOVE WITH A LOCKED GATE",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "BUILD THE BLOCK BACK",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GOLD ON THE MIRROR",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "JOY IN THE STREETS",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LEDGER OF GOLD",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "HARMONY IS THE HUSTLE",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "NIGHT SHIFT DON",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "PERFUME OVER POISON",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "CLOCK DON'T LIE",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "SCALES OF THE STREET",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "THUNDER OVER THE FUTURE",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "AT THE DOOR",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "LITTLE SEEDS SAFE",
+      "pack": "gangster",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "Twinkle Twinkle Little Star (Talia & Angel)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "Old MacDonald Had a Farm (Talia & Chamuel)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "Baa Baa Black Sheep (Talia & Haniel)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "Row Row Row Your Boat (Talia & Ariel)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "Mary Had a Little Lamb (Talia & Gabrielle)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "Hickory Dickory Dock (Talia & Muriel)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "HUMPTY DUMPTY (KINDNESS FIXES)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "JACK AND JILL (UP THE HILL TOGETHER)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "ITSY BITSY SPIDER (TRY, TRY AGAIN)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "ALPHABET SONG (READ AND SHINE)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "BINGO (HELP A FRIEND)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "FRERE JACQUES / ARE YOU SLEEPING (STARS ARE WATCHING)",
+      "pack": "kids",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GOLD HEART",
+      "pack": "armonia",
+      "status": "playable"
+    },
+    {
+      "title": "THE DON IS HOME",
+      "pack": "malik",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "FROM THE PROJECTS (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I'D BE THE MAN IF I SOLD DOPE (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "YOU KNOW WHERE I COME FROM (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "CLEAN UP THE STREETS (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I'M LIVING LIFE DIFFERENT (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WHEN I PULL UP I'M LIKE YEA (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "BROTHERHOOD (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "MAFIA (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "IMAM MALIK (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I DON'T KNOW IF I DO IT COULD HURT YOU (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "AIN'T NOBODY GONE BE THERE FOR YOU (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I SEEK A BETTER DAY (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I DREAM BIG (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "I GIVE EM WHAT I WANT (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "THEY KEEP ASKING ME HOW'D I GET LIKE THIS (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "WORLD GONE BE WHAT (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "GROW (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    },
+    {
+      "title": "BISMILLAH NO LIMIT (REMAKE)",
+      "pack": "reverbnation-remakes",
+      "status": "pending_download",
+      "pending_until": "2027-01-05"
+    }
+  ]
+}
