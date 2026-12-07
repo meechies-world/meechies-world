@@ -2,7 +2,7 @@
    one slim rotating merch banner for the standalone app pages (the App Store at
    /apps/ and the per-section install pages), which are separate pages that the
    in-site house-ads script never reaches. Same products as the site ads
-   (Printify /api/store + Shopify /api/shopify), same 12-second rotation, and
+   (Printify /api/store), same 12-second rotation, and
    the same dismissal as the site: closing any ad hides them all for 24 hours
    (shared localStorage stamp with house-ads.js — a "session" inside an
    installed app can last for weeks, so a session-long hide starved the apps
@@ -83,12 +83,11 @@
   }
 
   function start() {
-    var got = { printify: [], shopify: [] };
+    var got = { printify: [] };
     var n = 0, step = function () {
-      if (++n !== 2) return;
+      if (++n !== 1) return;
       var pf = got.printify.map(function (p) { return { title: p.title, img: p.img, price: p.price, url: p.url, src: "Printify" }; });
-      var sh = got.shopify.filter(function (p) { return /^https:\/\//.test(p.url || ""); }).map(function (p) { return { title: p.title, img: p.img, price: p.price, url: (p.digital && p.buy) ? p.buy : p.url, src: "Shopify" }; });
-      products = shuffle(pf.concat(sh));
+      products = shuffle(pf);
       if (!products.length) { slots.concat(rails).forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); }); slots = []; rails = []; return; }
       slots.forEach(fill);
       rails.forEach(function (r) { r.className = "mw-ad-rail"; products.slice(0, 10).forEach(function (p) { r.appendChild(card(p)); }); r.style.minHeight = ""; });
@@ -96,12 +95,11 @@
     };
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem("mw-catalog-v1") || "null"); } catch (e) {}
-    if (cached && Array.isArray(cached.store) && Array.isArray(cached.shopify) && (Date.now() - (cached.at || 0) < 15 * 60 * 1000)) {
-      got.printify = cached.store; got.shopify = cached.shopify; step(); step();
+    if (cached && Array.isArray(cached.store) && (Date.now() - (cached.at || 0) < 15 * 60 * 1000)) {
+      got.printify = cached.store; step();
     } else {
-      var fresh = { at: Date.now(), store: [], shopify: [], sUp: 0, hUp: 0 };
-      fetch("/api/store").then(function (r) { return r.json(); }).then(function (j) { got.printify = (j && j.products) || []; fresh.store = got.printify; fresh.sUp = (j && j.updated) || 0; }).catch(function () {}).then(step);
-      fetch("/api/shopify").then(function (r) { return r.json(); }).then(function (j) { got.shopify = (j && j.products) || []; fresh.shopify = got.shopify; fresh.hUp = (j && j.updated) || 0; }).catch(function () {}).then(function () { try { var cur = JSON.parse(localStorage.getItem("mw-catalog-v1") || "null"); if ((!cur || (cur.at || 0) <= fresh.at) && (fresh.store.length || fresh.shopify.length)) localStorage.setItem("mw-catalog-v1", JSON.stringify(fresh)); } catch (e) {} }).then(step);
+      var fresh = { at: Date.now(), store: [], sUp: 0 };
+      fetch("/api/store").then(function (r) { return r.json(); }).then(function (j) { got.printify = (j && j.products) || []; fresh.store = got.printify; fresh.sUp = (j && j.updated) || 0; }).catch(function () {}).then(function () { try { var cur = JSON.parse(localStorage.getItem("mw-catalog-v1") || "null"); if ((!cur || (cur.at || 0) <= fresh.at) && fresh.store.length) localStorage.setItem("mw-catalog-v1", JSON.stringify(fresh)); } catch (e) {} }).then(step);
     }
   }
 
