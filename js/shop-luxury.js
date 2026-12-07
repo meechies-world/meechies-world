@@ -1,5 +1,5 @@
 /* Meechie's World Inc. luxury shop — black & gold, every design, Printify buy links.
-   Catalog: js/shop-catalog-data.js (299 live products, designs 01-21 + AOP).
+   Catalog: js/shop-catalog-data.js (328 live products, designs 01-21 + AOP + Winter Luxury/MW Camo).
    Product photos are matched live from /api/store by product id; cards render
    instantly from the catalog so the shop is never blank. */
 (function () {
