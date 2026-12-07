@@ -59,7 +59,9 @@ audio.addEventListener("ended",function(){if(playing&&cur&&cur.kind==="mp3")next
 audio.addEventListener("error",function(){if(playing&&cur&&cur.kind==="mp3")skipSoon();});
 audio.addEventListener("playing",function(){errStreak=0;});
 /* YouTube IFrame API: our radio starts/advances these itself. */
-window.onYouTubeIframeAPIReady=function(){
+/* Chain the global hook (dj.js, channels.js, vod.js share it) and start at once
+   if the API is already loaded, else the rotation stalls on the first YouTube song. */
+function ldInitYT(){if(yt)return;
   yt=new YT.Player("ld-yt",{width:"100%",height:"240",
     playerVars:{playsinline:1,rel:0,controls:1},
     events:{onReady:function(){ytReady=true;
@@ -68,9 +70,12 @@ window.onYouTubeIframeAPIReady=function(){
       onStateChange:function(e){
         if(e.data===YT.PlayerState.PLAYING)errStreak=0;
         if(e.data===YT.PlayerState.ENDED&&playing&&cur&&cur.kind==="youtube")next();},
-      onError:function(){if(playing&&cur&&cur.kind==="youtube")skipSoon();}}});};
-(function(){var s=document.createElement("script");
-  s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);})();
+      onError:function(){if(playing&&cur&&cur.kind==="youtube")skipSoon();}}});}
+if(window.YT&&YT.Player)ldInitYT();
+else{var ldPrevYT=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=function(){try{if(ldPrevYT)ldPrevYT();}catch(_){}ldInitYT();};
+  var s=document.createElement("script");
+  s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);}
 root.querySelector("#ld-next").addEventListener("click",function(){
   playing=true;tog.textContent="⏸ Pause 24/7";next();});
 tog.addEventListener("click",function(){
