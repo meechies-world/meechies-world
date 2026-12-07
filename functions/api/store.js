@@ -40,7 +40,7 @@ async function storeProducts(store) {
     const r = await fetch(store + "/sitemap.xml", UA);
     if (r.ok) {
       const ids = [...new Set([...(await r.text()).matchAll(/\/product\/(\d+)/g)].map((m) => m[1]))];
-      const missing = ids.filter((id) => !byId.has(store + "/" + id));
+      const missing = ids.filter((id) => !byId.has(store + "/" + id)).sort((a,b)=>Number(b)-Number(a)).slice(0, 18); // cap subrequests: newest first, catalog page carries the full line
       for (let i = 0; i < missing.length; i += 6) {
         const batch = await Promise.all(missing.slice(i, i + 6).map(async (id) => {
           try {
@@ -57,7 +57,7 @@ async function storeProducts(store) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const key = new Request(new URL("/api/store?v=4", request.url).toString());
+  const key = new Request(new URL("/api/store?v=5", request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 
