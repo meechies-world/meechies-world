@@ -14,23 +14,22 @@
   const OWNER = () => typeof isOwner !== "undefined" && isOwner;
   const DB = () => (typeof db !== "undefined" ? db : null);
   const okImg = (u) => /^(https:\/\/[^\s"'<>()]+|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+|img\/books\/[a-z0-9-]+\.(jpg|png|webp))$/.test(u || "");
-  /* Paid eBooks sold through the Meechie's World Shopify store: the card opens a buy panel instead of the reader. */
-  const okBuy = (u) => /^https:\/\/meechiesworldinc\.myshopify\.com\/[^\s"'<>]*$/.test(u || "");
+  /* Paid eBooks sell through our own Stripe checkout; no external store links. */
   function buyPanel(b) {
     // paid books whose pages live on the site sell through our own Stripe checkout;
-    // a paid book with no pages file yet and no buy link is coming soon (no Shopify)
+    // a paid book with no pages file yet is coming soon
     const stripe = b.free === false && !!b.src && !!b.price;
-    const coming = b.free === false && !b.src && !b.buy;
+    const coming = b.free === false && !b.src;
     const buy = stripe
       ? `<button class="btn" type="button" data-buybook="${E(b.id)}">Buy with Stripe · ${E(b.price || "")}</button>`
       : coming
       ? `<button class="btn" type="button" disabled>Coming soon · ${E(b.price || "")}</button>`
-      : `<a class="btn" href="${E(b.buy)}" target="_blank" rel="noopener">Buy &amp; download · ${E(b.price || "")}</a>${okBuy(b.url) ? ` <a class="btn ghost" href="${E(b.url)}" target="_blank" rel="noopener">Details</a>` : ""}`;
+      : `<button class="btn" type="button" disabled>Coming soon · ${E(b.price || "")}</button>`;
     const note = stripe
       ? "Secure checkout by Stripe \u2014 card, Apple Pay, Google Pay or Cash App Pay. Your copy unlocks right after you pay."
       : coming
       ? "This book is moving to our own checkout — check back soon."
-      : "Secure checkout by Shopify. Your download link appears right after you pay and is emailed to you.";
+      : "This book is moving to our own checkout — check back soon.";
     root.innerHTML = `<div class="bk-buy"><button class="btn ghost sm" type="button" data-shelf="1">\u2190 Books</button>
       <div class="bk-buy-in"><div class="bk-cover" style="${okImg(b.cover) ? `background-image:url('${E(b.cover)}')` : ""}">${okImg(b.cover) ? "" : E(b.title)}</div>
       <div><p class="eyebrow">eBook · ${b.pages || 0} pages · PDF</p><h3>${E(b.title)}</h3><p class="muted">${E(b.blurb || "")}</p>

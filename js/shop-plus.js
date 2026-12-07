@@ -1,6 +1,6 @@
 /* Shop sells more (owner, 2026-11-07 "Shop sells more").
  * - One search box + category chips (Books, Clothes, Home, Beauty, Kids & Pets, Accessories, Under $20) that filter both
- *   the merch grid and the Shopify grid. Chips only appear when they have products.
+ *   the merch grid. Chips only appear when they have products.
  * - Phones: products two to a row (was one big card per row, 100+ screens of scrolling), the gold "Shop now" is a
  *   full-width button, and the tall t-shirt banner moves below the first set of products so people see items first.
  * Works on top of the grids app-core.js paints; re-applies whenever they repaint. */
@@ -9,7 +9,7 @@
   if (window.MW_SHOP_PLUS) return; window.MW_SHOP_PLUS = true;
   const D = document, $ = (s, r) => (r || D).querySelector(s);
   const view = $("#v-shop"); if (!view) return;
-  const grids = ["#shop-grid", "#shopify-grid"].map((s) => $(s)).filter(Boolean);
+  const grids = ["#shop-grid"].map((s) => $(s)).filter(Boolean);
   if (!grids.length) return;
 
   const CATS = [
