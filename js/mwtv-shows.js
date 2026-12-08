@@ -1,6 +1,6 @@
 /* MWTV SHOWS (Malik 2026-12-07): TV plays Malik's own cartoons, TV shows,
    short dramas + commercials on a 24/7 schedule — not movies, not a poster.
-   Master screen autoplay MUTED (Suno radio is the sound) unless TV sound on.
+   Master screen autoplay MUTED (Grant Boy Records radio is the sound) unless TV sound on.
    Guide lists now/next + full lineup; tap a playable title to watch it now. */
 (function(){"use strict";
 var S=[
@@ -44,7 +44,7 @@ function paintGuide(cur){
  now.innerHTML="▶ <b>NOW:</b> "+a.t+" <small>("+a.k+")</small>";
  n1.innerHTML="⏭ <b>NEXT:</b> "+b.t;
  n2.innerHTML="⏭ <b>THEN:</b> "+c.t;
- if(note)note.innerHTML="MWTV 24/7 — Malik's cartoons, shows, short dramas & commercials. Suno radio is the sound; tap TV SOUND for show audio.<br>"+
+ if(note)note.innerHTML="MWTV 24/7 — Malik's cartoons, shows, short dramas & commercials. Grant Boy Records radio is the sound; tap TV SOUND for show audio.<br>"+
   S.map(function(x,i){return '<a href="#" data-mwshow="'+i+'" style="color:#f5c451">'+(i===cur?"▶ ":"")+x.t+"</a>";}).join(" · ");
 }
 function play(i,off){
@@ -55,7 +55,7 @@ function play(i,off){
  var seek=function(){try{if(off&&off>2&&v.duration&&off<v.duration-2)v.currentTime=off;}catch(e){}};
  if(v.readyState>=1)seek();else v.addEventListener("loadedmetadata",seek,{once:true});
  var st=document.getElementById("mn-tv-status");
- if(st)st.textContent="▶ MW TV — "+x.t+" · Suno radio is the sound";
+ if(st)st.textContent="▶ MW TV — "+x.t+" · Grant Boy Records radio is the sound";
  var bar=document.querySelector(".mn-bar span");
  if(bar)bar.textContent="MW TV — "+x.t;
  paintGuide(i);
