@@ -41,17 +41,16 @@ function mount(item){
   dockShow();
   frame=document.createElement("iframe");
   frame.title="Grant Boy Records player";
-  frame.src="https://suno.com/embed/"+item.id+"?autoplay=true";
-  frame.setAttribute("allow","autoplay; encrypted-media");
+  frame.setAttribute("allow","autoplay; encrypted-media; fullscreen");frame.setAttribute("allowfullscreen","");frame.setAttribute("referrerpolicy","no-referrer-when-downgrade");frame.width=760;frame.height=240;
   frame.setAttribute("loading","eager");
-  frame.style.cssText="position:absolute;right:0;bottom:0;width:320px;max-width:100%;height:150px;border:0;display:block;background:#000;opacity:1;pointer-events:none;clip-path:inset(74px 0 0 0);z-index:0";
+  frame.style.cssText="position:absolute;right:0;bottom:0;width:760px;height:240px;border:0;display:block;background:#000;opacity:1;pointer-events:auto;transform:scale(.625);transform-origin:bottom right;z-index:0";
   frame.onload=function(){
     if(!wantPlay||cur!==item)return;
     loadFails=0;loading=false;playing=true;paint();
     clearTimeout(timer);
     timer=setTimeout(function(){if(wantPlay)next();},(Math.max(30,item.dur||180)+10)*1000);
   };
-  holder.insertBefore(frame,cover);
+  holder.insertBefore(frame,cover);frame.src="https://suno.com/embed/"+item.id+"?autoplay=true";
   loadTimer=setTimeout(function(){
     if(!wantPlay||cur!==item||playing)return;
     loadFails++;
