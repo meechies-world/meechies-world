@@ -28,6 +28,7 @@ var S=[
 {t:"HEAVEN ON EARTH — Angels (coming to MWTV)",k:"TV Show",u:"/media/mw-brand-promo.mp4",d:30},
 {t:"Hagerstown — Malik's Show (coming to MWTV)",k:"TV Show",u:"/media/spot-bandz.mp4",d:60},
 {t:"Friday Remake — Meechie's World (coming to MWTV)",k:"Short Drama",u:"/media/my-empire-commercial-v2.mp4",d:60},
+{t:"HOOD SCREAM — Malik Original Parody (coming to MWTV)",k:"Cartoon",u:"/media/spot-trump-grillz.mp4",d:60},
 {t:"South Park in Meechie's World — E5–E9 (uploading to MWTV)",k:"Cartoon",u:"/media/the-world-gone-be.mp4",d:120}
 ];
 var total=S.reduce(function(a,x){return a+x.d;},0);
