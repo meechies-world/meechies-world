@@ -32,6 +32,9 @@ var audio=root.querySelector("#ld-audio"), now=root.querySelector("#ld-now"),
     sunoWrap=root.querySelector("#ld-suno-wrap"), sunoBox=root.querySelector("#ld-suno");
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newBag(avoid){bag=shuffle(CAT.map(function(_,i){return i;}));
+  /* entry: first song heard is Suno, then full 129 shuffle */
+  var si=bag.findIndex(function(i){return CAT[i].kind==="suno";});
+  if(si>0){var t0=bag[0];bag[0]=bag[si];bag[si]=t0;}
   if(avoid!=null&&bag.length>1&&bag[0]===avoid){var t=bag[0];bag[0]=bag[1];bag[1]=t;}pos=-1;save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({bag:bag,pos:pos}));}catch(_){}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
@@ -108,5 +111,21 @@ tog.addEventListener("click",function(){
   }else{playing=false;tog.textContent="▶ START 24/7 — ONE TAP";
     clearSuno();
     audio.pause();if(ytReady&&yt&&yt.pauseVideo)try{yt.pauseVideo();}catch(_){}}});
+function startRadio(){if(playing)return;playing=true;tog.textContent="⏸ Pause 24/7";
+  barBtn.textContent="⏸ Pause radio";barTxt.textContent="🎧 Live on the Decks playing — Malik & The Angels";
+  if(!cur){next();return;}
+  if(cur.kind==="mp3")playAudio();else if(cur.kind==="suno")show(cur);
+  else if(ytReady&&yt)yt.playVideo();else ytPending=cur.id;}
+var bar=document.createElement("div");bar.id="mw-entry-radio";
+bar.style.cssText="position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99990;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,#1d1407,#050403);color:#f4d98a;box-shadow:0 10px 34px rgba(0,0,0,.7),0 0 24px rgba(212,175,55,.35);font:700 14px system-ui,sans-serif";
+bar.innerHTML='<button type="button" id="mw-entry-play" style="flex:none;background:linear-gradient(135deg,#fff3c4,#d4af37);color:#000;border:0;border-radius:999px;padding:13px 18px;font-weight:900;font-size:15px">▶ PLAY RADIO</button><span id="mw-entry-txt" style="min-width:0">Tap anywhere — Malik &amp; The Angels Suno radio starts inside the site</span>';
+document.body.appendChild(bar);
+var barBtn=bar.querySelector("#mw-entry-play"),barTxt=bar.querySelector("#mw-entry-txt");
+barBtn.addEventListener("click",function(e){e.stopPropagation();if(playing){tog.click();barBtn.textContent="▶ PLAY RADIO";barTxt.textContent="Radio paused — tap play";}else startRadio();});
+/* Browsers block sound autoplay before interaction: first tap/click/key anywhere is the lawful start. */
+function firstTap(){document.removeEventListener("pointerdown",firstTap,true);document.removeEventListener("keydown",firstTap,true);startRadio();}
+document.addEventListener("pointerdown",firstTap,true);
+document.addEventListener("keydown",firstTap,true);
+window.MW_LIVE_DECKS={start:startRadio,isPlaying:function(){return playing;},count:CAT.length,suno:SUNO.length};
 load();
 })();
