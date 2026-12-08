@@ -40,7 +40,7 @@ async function storeProducts(store) {
     const r = await fetch(store + "/sitemap.xml", UA);
     if (r.ok) {
       const ids = [...new Set([...(await r.text()).matchAll(/\/product\/(\d+)/g)].map((m) => m[1]))];
-      const missing = ids.filter((id) => !byId.has(store + "/" + id));
+      const missing = ids.filter((id) => !byId.has(store + "/" + id)).sort((a,b)=>Number(b)-Number(a)).slice(0, 18); // cap subrequests: newest first, catalog page carries the full line
       for (let i = 0; i < missing.length; i += 6) {
         const batch = await Promise.all(missing.slice(i, i + 6).map(async (id) => {
           try {
@@ -57,7 +57,7 @@ async function storeProducts(store) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const key = new Request(new URL("/api/store?v=4", request.url).toString());
+  const key = new Request(new URL("/api/store?v=5", request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 
@@ -78,7 +78,7 @@ export async function onRequestGet({ request }) {
     for (const it of mine) earlierTitles.add(it.title.trim().toLowerCase());
   }
   const body = JSON.stringify({ store: STORES[0], stores: STORES, products, updated: Date.now() });
-  const res = new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=120, s-maxage=120" } });
+  const res = new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=600, s-maxage=900" } });
   if (products.length) await cache.put(key, res.clone());
   return res;
 }

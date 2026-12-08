@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MwTiklivebot — Your TikTok LIVE AI Co-Host · Meechie's World Inc</title>
+<meta name="description" content="MwTiklivebot is the TikTok LIVE AI co-host you buy once: your chat types, your character talks back out loud, sells your products at your exact prices, and remembers your viewers. One-time purchase, no subscription.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MwTiklivebot">
+<meta property="og:title" content="MwTiklivebot — Your TikTok LIVE AI Co-Host">
+<meta property="og:description" content="Your chat types. Your character talks back out loud. Sells your products at your exact prices. Pay once, no subscription.">
+<meta property="og:image" content="https://meechiesworldinc.com/img/icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,80,.16),transparent 60%),#0b0a08;color:#f3ead2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:34px 20px 48px;min-height:100vh}
+  .logo{width:128px;height:128px;border-radius:30px;box-shadow:0 0 0 2px #8a6d1f,0 10px 40px rgba(240,207,120,.28)}
+  h1{margin:18px 0 2px;font:700 30px Georgia,serif;letter-spacing:.04em;color:#f0cf78}
+  .sub{margin:0 0 8px;color:#cbb26a;letter-spacing:.28em;font-size:12px}
+  .tag{margin:0 auto 22px;max-width:560px;color:#d8d2c0;font-size:17px;line-height:1.55}
+  .tag b{color:#ffe08a}
+  .badge{display:inline-block;margin:0 0 16px;background:#171307;border:1.5px solid #8a6d1f;color:#f0cf78;font-weight:700;font-size:13px;letter-spacing:.14em;padding:7px 14px;border-radius:999px}
+  .price-card{max-width:520px;margin:0 auto 26px;background:linear-gradient(180deg,#1d1608,#0b0a08);border:1px solid #8a6d1f;border-radius:18px;padding:22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  .price-card.full{border-color:#f0cf78;box-shadow:0 12px 34px rgba(240,207,120,.22)}
+  .price-card.full b{color:#ffe08a}
+  .price-card .was{color:#a79c7e;font-size:16px}
+  .price-card .was s{color:#8a8268}
+  .price-card .now{font:700 52px Georgia,serif;color:#f0cf78;line-height:1.1;margin:4px 0 2px}
+  .price-card .per{color:#cbb26a;font-size:14px;letter-spacing:.08em}
+  .price-card .fine{color:#a79c7e;font-size:13.5px;line-height:1.5;margin:12px 0 0}
+  .buy{display:inline-block;background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;font-weight:800;letter-spacing:.04em;font-size:19px;padding:16px 32px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 6px 22px rgba(240,207,120,.3);margin-top:16px}
+  .buy:disabled{opacity:.6;cursor:wait}
+  .buy.ghost{background:#2c2413;color:#f0cf78;border:1px solid #8a6d1f;box-shadow:none;font-size:15px;padding:11px 22px}
+  .msg{min-height:22px;margin:12px auto 0;max-width:520px;color:#ffe08a;font-size:15px;line-height:1.5}
+  .msg a{color:#f0cf78}
+  .thanks{max-width:520px;margin:0 auto 22px;background:#12200f;border:1px solid #4a7a35;border-radius:14px;padding:14px 16px;color:#cfe8b8;font-size:15.5px;line-height:1.55}
+  .keybox{margin-top:12px;text-align:left;background:#0b0a08;border:1px solid #8a6d1f;border-radius:10px;padding:12px 14px}
+  .keybox .lbl{color:#a79c7e;font-size:13px;letter-spacing:.08em}
+  .keybox .key{font:700 19px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#ffe08a;word-break:break-all}
+  .keybox .copy{margin-top:8px;background:#2c2413;color:#f0cf78;border:1px solid #8a6d1f;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
+  .keybox .dl{margin-top:10px;font-size:14.5px;line-height:1.5;color:#cfe8b8}
+  .keybox .dl a{color:#f0cf78}
+  .sec{max-width:560px;margin:34px auto 0;text-align:left}
+  .sec h2{margin:0 0 6px;font:700 22px Georgia,serif;color:#f0cf78;letter-spacing:.04em;text-align:center}
+  .sec p.lead{text-align:center;color:#cfc6ad;font-size:15px;line-height:1.55;margin:0 0 14px}
+  ul{list-style:none;padding:0;margin:0 auto 8px;max-width:560px;text-align:left}
+  li{padding:10px 2px 10px 30px;border-bottom:1px solid #241d10;font-size:15.5px;line-height:1.5;position:relative}
+  li::before{content:"";position:absolute;left:6px;top:17px;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#fff4c2,#d49a2c);box-shadow:0 0 8px rgba(255,200,90,.6)}
+  li b{color:#ffe08a}
+  .steps{display:grid;gap:10px;max-width:560px;margin:0 auto;text-align:left}
+  .step{display:flex;gap:14px;align-items:flex-start;background:#120f09;border:1px solid #2c2413;border-radius:14px;padding:14px 16px}
+  .step .n{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f0cf78,#c39a2e);color:#191204;font:800 17px/34px system-ui,sans-serif;text-align:center}
+  .step b{display:block;color:#ffe08a;font-size:15.5px;margin-bottom:2px}
+  .step span{color:#cfc6ad;font-size:14.5px;line-height:1.5}
+  .how{max-width:560px;margin:22px auto 0;color:#a79c7e;font-size:14.5px;line-height:1.6;background:#120f09;border:1px solid #2c2413;border-radius:14px;padding:12px 14px;text-align:left}
+  .how b{color:#e9d9a6}
+  .more{margin-top:28px;font-size:14px;color:#a79c7e} .more a{color:#d9b65c}
+  .back{display:inline-block;margin-top:14px;color:#8a8268;font-size:13.5px}
+  .armonia-hero{max-width:560px;margin:0 auto 26px;background:linear-gradient(180deg,#1d1608,#0b0a08);border:1px solid #8a6d1f;border-radius:18px;padding:22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  .armonia-hero .ah-avatar{width:128px;height:128px;object-fit:cover;border-radius:24px;box-shadow:0 0 0 2px #8a6d1f,0 10px 40px rgba(240,207,120,.28)}
+  .armonia-hero .ah-eyebrow{margin:14px 0 6px;color:#f0cf78;font-weight:700;font-size:12px;letter-spacing:.2em}
+  .armonia-hero .ah-tag{margin:0 auto 12px;max-width:480px;color:#d8d2c0;font-size:16px;line-height:1.55}
+  .armonia-hero .ah-ctas{margin:0 0 16px;font-size:15px}
+  .armonia-hero .ah-ctas a{color:#f0cf78;font-weight:700}
+  .armonia-hero .ah-stage{width:100%;height:auto;border-radius:14px;border:1px solid #8a6d1f}
+
+  .demo{max-width:560px;margin:0 auto 26px;background:#0b0a08;border:1px solid #8a6d1f;border-radius:18px;padding:22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  .demo-eyebrow{margin:0 0 6px;color:#f0cf78;font-weight:700;font-size:12px;letter-spacing:.2em}
+  .demo-title{margin:0 0 14px;font-size:26px;color:#f5e9c8}
+  .demo-video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #8a6d1f;background:#000}
+  .demo-cap{margin:12px 0 6px;color:#d8d2c0;font-size:15px;line-height:1.55}
+  .demo-note{margin:0 0 10px;color:#8a8268;font-size:12.5px;line-height:1.5}
+  .demo-included{margin:0;color:#f0cf78;font-size:14px;line-height:1.6}
+
+</style>
+</head>
+<body>
+  <section class="armonia-hero" aria-label="Starring Armonia">
+    <img class="ah-avatar" src="/img/armonia/avatar.webp?v=1796158807" alt="Armonia — your AI co-host" width="1600" height="1600">
+    <p class="ah-eyebrow">★ STARRING ARMONIA — YOUR AI CO-HOST</p>
+    <p class="ah-tag">She greets your viewers by name, hosts your TikTok LIVE, runs the TV, DJ and games — live from her own black-and-gold studio.</p>
+    <p class="ah-ctas"><a href="#armonia-card">Add Armonia — $20/month ↓</a> &nbsp;·&nbsp; <a href="/armonia-world/">Step into Armonia World →</a></p>
+    <p class="ah-ctas">Follow Armonia: <a href="https://www.tiktok.com/@mwarmonia" target="_blank" rel="noopener">TikTok @mwarmonia</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/profile.php?id=61596809052934" target="_blank" rel="noopener">Facebook</a></p>
+    <img class="ah-stage" src="/img/armonia/stage.png?v=1796158807" alt="Armonia's black-and-gold live studio" loading="lazy">
+  </section>
+  <img class="logo" src="/img/icon-192.png" alt="MwTiklivebot" width="128" height="128">
+  <h1>MWTIKLIVEBOT</h1>
+  <p class="sub">T I K T O K &nbsp; L I V E &nbsp; A I &nbsp; C O - H O S T</p>
+  <p class="tag">Your chat types. <b>Your character talks back out loud.</b> It sells your products at your exact prices and remembers your viewers — while you run the show.</p>
+  <span class="badge">★ EARLY ACCESS — LAUNCH PRICE</span>
+  <div class="thanks" id="thanks" hidden><b>Thanks — your purchase is confirmed.</b><br><span id="thanks-sub">Your license key is being prepared — it shows here in a moment, and it's also on its way to your email. One key works on 2 devices.</span><div class="keybox" id="key-box" hidden><div class="lbl">YOUR LICENSE KEY</div><div class="key" id="key-text"></div><button class="copy" id="copy-key" type="button">Copy key</button><div class="dl" id="dl-box"></div></div></div>
+  <section class="demo" aria-label="See the program in action">
+    <p class="demo-eyebrow">★ SEE IT IN ACTION</p>
+    <h2 class="demo-title">Watch Armonia run the show</h2>
+    <video class="demo-video" controls preload="metadata" poster="/img/armonia/stage.png?v=1796158807" src="/img/armonia/program-demo.mp4?v=1796158807"></video>
+    <p class="demo-cap">Her stage, her dashboard, her games and TV — Armonia live on the program, talking to her people.</p>
+    <p class="demo-note">Staged preview — clips and renders from the actual program, not a live recording. The dashboard shown is the staged luxury build (v5); the live program matches it.</p>
+    <p class="demo-included">What&rsquo;s included: <b>base $19.99</b> launch &middot; <b>FULL $300</b> one-time, Armonia included &middot; <b>Armonia $20/month</b> on base.</p>
+  </section>
+
+  <div class="price-card">
+    <div class="was">Regular price <s>$25.00</s></div>
+    <div class="now">$19.99</div>
+    <div class="per">USD · ONE-TIME · LAUNCH PRICE</div>
+    <p class="fine">Pay once. No subscription, no monthly AI bill — your AI runs on your own PC. The price goes up to $25 when launch ends.</p>
+    <button class="buy" id="buy-btn" type="button">Buy MwTiklivebot — $19.99</button>
+    <p class="msg" id="buy-msg"></p>
+    <p class="fine">Secure checkout by Stripe — card, Apple Pay, Google Pay or Cash App Pay.<br>14-day refund. One license key works on 2 devices.</p>
+  </div>
+
+  <div class="price-card full">
+    <div class="was">FULL UNLOCK — EVERYTHING SWITCHED ON</div>
+    <div class="now">$300</div>
+    <div class="per">USD · ONE-TIME · FULL CAPABILITIES</div>
+    <p class="fine">One key unlocks the whole program: a <b>browser</b> that looks things up and reads pages live, <b>hands</b> that work on your own PC, a <b>brain</b> with long-term memory and multi-step planning, a <b>soul and a heart</b>, <b>emotion AI</b> that reads the room and responds with feeling, the <b>SpaceX module</b>, <b>growth autonomy</b> that works the room for followers on its own, <b>auto-battle</b>, the <b>best-of-breed Tier 1</b> upgrades, and <b>coding</b> — Meechie writes code from what you say, saves it on your PC, and explains it. <b>Armonia included</b> — the AI co-host, no $20/month. Already own the base program? This is your upgrade — same program, everything switched on.</p>
+    <button class="buy" id="buy-full-btn" type="button">Unlock FULL — $300</button>
+    <p class="msg" id="buy-full-msg"></p>
+    <p class="fine">Secure checkout by Stripe — card, Apple Pay, Google Pay or Cash App Pay.<br>14-day refund. One license key works on 2 devices.</p>
+  </div>
+
+  <div class="price-card" id="armonia-card">
+    <div class="was">ADD-ON — YOUR AI CO-HOST</div>
+    <div class="now">$20<span style="font-size:26px">/month</span></div>
+    <div class="per">USD · MONTHLY SUBSCRIPTION · ON TOP OF THE PROGRAM</div>
+    <p class="fine">Add <b>Armonia</b> to your show — the AI co-host in black and gold who greets your viewers by name, runs the welcome loop, hosts solo or beside Meechie, works the TV, DJ and games, and hears battle opponents. She runs on your MwTiklivebot program, so you need the program first ($19.99 launch). FULL ($300) owners get her included — no subscription needed. Cancel anytime — she switches off when the subscription ends, and your program keeps working.</p>
+    <button class="buy" id="buy-armonia-btn" type="button">Add Armonia — $20/month</button>
+    <button class="buy ghost" id="manage-armonia-btn" type="button" hidden>Manage subscription</button>
+    <p class="msg" id="buy-armonia-msg"></p>
+    <p class="fine">Secure checkout by Stripe — card, Apple Pay, Google Pay or Cash App Pay.<br>Cancel anytime from this page. Armonia stays on while your subscription is active.</p>
+  </div>
+
+  <div class="sec">
+    <h2>What it does</h2>
+    <p class="lead">Everything TokBot does — plus the parts TokBot can't do at all.</p>
+    <ul>
+      <li><b>Your chat types, your character talks back.</b> A comment goes in, a spoken answer comes out on your stream, and the conversation keeps going.</li>
+      <li><b>Make your character from a picture.</b> Put a photo in — portrait, voice and personality come out. No drawing skill needed.</li>
+      <li><b>Link your own store and it sells for you.</b> TikTok Shop, Printify or your own site — your character pitches <b>your</b> products at your exact prices. Never a range, never a rounded-down price.</li>
+      <li><b>It remembers your viewers.</b> Greets returning chatters by name and recalls what they talked about.</li>
+      <li><b>PK battle hype.</b> Calls the score and pushes gifts while you battle.</li>
+      <li><b>DJ mode.</b> Viewers request songs from <b>your</b> approved playlist — Spotify or your own MP3s. Your character answers, then the track plays.</li>
+      <li><b>Co-host mode.</b> Talk with your AI co-host on the mic — push-to-talk, trade jokes, bring chat into it.</li>
+      <li><b>A cast of up to 4 characters.</b> Podcast-style, each with their own personality and voice.</li>
+      <li><b>Camera-free.</b> No face camera needed — your character is the face of the show.</li>
+      <li><b>Gift, follow and share shout-outs by name.</b> “Thanks for the star, Mia!”</li>
+      <li><b>Pause whenever you want.</b> Pause or F8 stops the chat forwarding; your show, your control.</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span><b>Buy once.</b> Pay $19.99 here for the base program — or $300 once for the FULL unlock. Your license key and Windows download link show up right here — and arrive by email too.</span></div>
+      <div class="step"><span class="n">2</span><span><b>Make your character.</b> Put a picture in, pick a voice, write a personality, link your store.</span></div>
+      <div class="step"><span class="n">3</span><span><b>Go LIVE on TikTok.</b> Connect your live, and your character talks to chat out loud while you run the show.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>What you need</h2>
+    <p class="how"><b>Windows 10 or 11</b> · a <b>TikTok account with LIVE access</b> · <b>internet</b> · a mic and speakers, or a broadcast setup (OBS / TikTok Live Studio) to carry the voice to your stream.<br><br><b>Your AI runs on your PC</b> — no paid AI plan, no per-message charges. A setup checklist checks your connection before you go live, and a troubleshooting guide is built in.</p>
+  </div>
+
+  <p class="more">Questions? <a href="/">Back to the full Meechie's World site</a> · Built by Meechie's World Inc</p>
+  <a class="back" href="/#shop">← Back to the Shop</a>
+
+<script>
+/* MwTiklivebot buy buttons — same checkout pattern as the site's books and
+ * cheap deals: the server opens a Stripe Checkout session (inline price,
+ * $19.99 base / $300 FULL) and hands us its URL; we send the buyer
+ * straight to Stripe. Sign-in is the site's own session (localStorage
+ * "mw-cf-session", the same key the site shell reads) — a buyer signs in
+ * on the main site first. */
+(function () {
+  "use strict";
+  var btn = document.getElementById("buy-btn");
+  var msg = document.getElementById("buy-msg");
+  var fullBtn = document.getElementById("buy-full-btn");
+  var fullMsg = document.getElementById("buy-full-msg");
+  /* Armonia add-on states (from GET mwtiklivebot: j.armonia):
+   * not signed in — leave the default button (buy() asks to sign in);
+   * FULL owner — "Armonia included" (j.armonia.includedVia is
+   * "full": no button, no subscription, no Manage button);
+   * non-owner — "Buy the program first"; owner without a subscription
+   * — the subscribe button; active subscriber — "Armonia active" +
+   * Manage button (Stripe Billing Portal); cancelled / past-due —
+   * "Resubscribe". Bot prices never change on this card. */
+  var armoniaBtn = document.getElementById("buy-armonia-btn");
+  var armoniaMsg = document.getElementById("buy-armonia-msg");
+  var manageBtn = document.getElementById("manage-armonia-btn");
+  function sayA(t) { armoniaMsg.textContent = t; }
+  function renderArmonia(j) {
+    if (!j) return;
+    var a = j.armonia || { active: false, status: "none" };
+    manageBtn.hidden = true;
+    if (a.active && a.includedVia === "full") {
+      armoniaBtn.disabled = true; armoniaBtn.textContent = "Armonia included";
+      sayA("Armonia is included with your FULL unlock — she'll co-host your show. No subscription needed.");
+    } else if (a.active) {
+      armoniaBtn.disabled = true; armoniaBtn.textContent = "Armonia active";
+      manageBtn.hidden = false;
+      sayA("Armonia is active on your account — she'll co-host your show. Manage or cancel below.");
+    } else if (a.status === "canceled" || a.status === "past_due") {
+      armoniaBtn.disabled = false; armoniaBtn.textContent = "Resubscribe — Armonia $20/month";
+      sayA(a.status === "past_due"
+        ? "Your Armonia subscription is past due — resubscribe to turn her back on."
+        : "Your Armonia subscription is cancelled — resubscribe to turn her back on.");
+    } else if (j.owned) {
+      armoniaBtn.disabled = false; armoniaBtn.textContent = "Add Armonia — $20/month";
+    } else {
+      armoniaBtn.disabled = true; armoniaBtn.textContent = "Buy the program first";
+      sayA("Armonia is an add-on for owners of MwTiklivebot — buy the program above first, then add her for $20/month.");
+    }
+  }
+  function tok() {
+    try { if (window.MW && MW.session && MW.session()) return MW.session().access_token || ""; } catch (_) {}
+    try { var s = JSON.parse(localStorage.getItem("mw-cf-session") || "null"); return (s && s.access_token) || ""; } catch (_) { return ""; }
+  }
+  function say(t) { msg.textContent = t; }
+  /* ownership + delivery: the server hands back the buyer's own license
+   * key and download link (signed-in, scoped to their account) so the
+   * key shows here even if the email is slow. */
+  async function owned() {
+    if (!tok()) return null;
+    try {
+      var r = await fetch("/api/coins/mwtiklivebot", { headers: { authorization: "Bearer " + tok() } });
+      if (!r.ok) return null;
+      return await r.json().catch(function () { return null; });
+    } catch (_) { return null; }
+  }
+  function showKey(j) {
+    if (!j || !j.key) return false;
+    document.getElementById("key-text").textContent = j.key;
+    var lbl = document.querySelector("#key-box .lbl");
+    if (lbl) lbl.textContent = (j.key.indexOf("MWTL-F") === 0) ? "YOUR FULL LICENSE KEY" : "YOUR LICENSE KEY";
+    var dl = document.getElementById("dl-box");
+    dl.innerHTML = j.downloadUrl ? 'Download for Windows: <a href="' + String(j.downloadUrl).replace(/"/g, "%22") + '">MwTiklivebot-Setup-1.0.0.exe</a>' : "Download link coming — it's being posted on this page. Your key above already works.";
+    document.getElementById("key-box").hidden = false;
+    document.getElementById("thanks-sub").textContent = "Your license key is below" + (j.emailSent ? " — and it's on its way to your email too." : " — it's also on its way to your email.") + " One key works on 2 devices.";
+    return true;
+  }
+  document.getElementById("copy-key").addEventListener("click", function () {
+    var t = document.getElementById("key-text").textContent;
+    try { if (navigator.clipboard) { navigator.clipboard.writeText(t); this.textContent = "Copied!"; } } catch (_) {}
+  });
+  /* One buy flow for both buttons — endpoint + label are the only
+   * difference. A base owner can still buy FULL (the upgrade); a FULL
+   * owner gets {owned:true} from either endpoint instead of a second
+   * checkout. */
+  async function buy(btnEl, msgEl, endpoint, label) {
+    function say2(t) { msgEl.textContent = t; }
+    if (!tok()) {
+      msgEl.innerHTML = 'Sign in first — open the <a href="/#home">main site</a>, sign in, then come back here to buy.';
+      return;
+    }
+    btnEl.disabled = true; btnEl.textContent = "Opening secure checkout…";
+    try {
+      var r = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok() }, body: "{}" });
+      var j = await r.json().catch(function () { return {}; });
+      if (j.owned) {
+        btnEl.disabled = true;
+        if (endpoint.indexOf("armonia") >= 0) {
+          btnEl.textContent = "Armonia active";
+          say2("Armonia is already active on your account — she'll co-host your show.");
+        } else {
+          btnEl.textContent = "You already own it";
+          say2(endpoint.indexOf("full") >= 0
+            ? "You already own the FULL unlock — your license key and download link were emailed to you when you bought it."
+            : "You already own MwTiklivebot — your license key and download link were emailed to you when you bought it.");
+        }
+        return;
+      }
+      if (j.error === "need_base") {
+        say2(j.message || "Buy MwTiklivebot first — Armonia is an add-on for owners of the program.");
+        return;
+      }
+      if (j.url) { window.location.href = j.url; return; }
+      say2(j.error || "Checkout didn't open. Try again.");
+    } catch (_) { say2("Checkout didn't open. Check your connection and try again."); }
+    btnEl.disabled = false; btnEl.textContent = label;
+  }
+  btn.addEventListener("click", function () { buy(btn, msg, "/api/coins/mwtiklivebot-checkout", "Buy MwTiklivebot — $19.99"); });
+  fullBtn.addEventListener("click", function () { buy(fullBtn, fullMsg, "/api/coins/mwtiklivebot-full-checkout", "Unlock FULL — $300"); });
+  armoniaBtn.addEventListener("click", function () { buy(armoniaBtn, armoniaMsg, "/api/coins/mwtiklivebot-armonia-checkout", "Add Armonia — $20/month"); });
+  manageBtn.addEventListener("click", async function () {
+    if (!tok()) { sayA("Sign in first — open the main site, sign in, then come back here."); return; }
+    manageBtn.disabled = true; manageBtn.textContent = "Opening…";
+    try {
+      var r = await fetch("/api/coins/mwtiklivebot-armonia-portal", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok() }, body: "{}" });
+      var j = await r.json().catch(function () { return {}; });
+      if (j.url) { window.location.href = j.url; return; }
+      sayA(j.error || "The subscription page didn't open. Try again.");
+    } catch (_) { sayA("The subscription page didn't open. Check your connection and try again."); }
+    manageBtn.disabled = false; manageBtn.textContent = "Manage subscription";
+  });
+  // back from Stripe after paying? say thanks, and keep asking for the key
+  // until the webhook has fulfilled the order (usually a few seconds).
+  var q = new URLSearchParams(location.search);
+  if (q.get("paid") === "1") {
+    document.getElementById("thanks").hidden = false;
+    try { history.replaceState(null, "", location.pathname); } catch (_) {}
+    var tries = 0;
+    if (q.get("armonia") === "1") {
+      // Back from an Armonia subscription checkout: no new key — the
+      // program and license are unchanged. Poll until the subscription
+      // shows active, then the card flips to "Armonia active".
+      document.getElementById("thanks-sub").textContent = "Armonia is being added to your account — give it a few seconds, then she'll be live on your show. Your program and license key are unchanged.";
+      var pollA = setInterval(function () {
+        tries++;
+        owned().then(function (j) { renderArmonia(j); if ((j && j.armonia && j.armonia.active) || tries >= 12) clearInterval(pollA); });
+      }, 5000);
+    } else {
+      var poll = setInterval(function () {
+        tries++;
+        owned().then(function (j) { if (showKey(j) || tries >= 12) clearInterval(poll); });
+      }, 5000);
+    }
+  }
+  owned().then(function (j) {
+    renderArmonia(j);
+    if (j && j.ownsFull) {
+      btn.disabled = true; btn.textContent = "You already own it";
+      fullBtn.disabled = true; fullBtn.textContent = "You own FULL";
+      say("You own the FULL unlock — your license key and download link were emailed to you when you bought it.");
+      if (j.key) { document.getElementById("thanks").hidden = false; showKey(j); }
+    } else if (j && j.owned) {
+      btn.disabled = true; btn.textContent = "You already own it";
+      say("You already own the base program — your license key and download link were emailed to you when you bought it. Unlock FULL below for $300 to switch everything on.");
+      if (j.key) { document.getElementById("thanks").hidden = false; showKey(j); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

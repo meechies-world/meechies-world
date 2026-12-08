@@ -1,0 +1,448 @@
+{
+  "station": "Meechie's World Radio",
+  "tagline": "You are now tuned into the Don, Malik",
+  "label": "Grant Boy Records / Meechie's World Inc.",
+  "count": 73,
+  "total_runtime": "4h 27m 34s",
+  "note": "Malik-only radio rotation. Lifeline audio already in repo: lifeline/audio/*.mp3 (48). Angel/Armonia MP3s upload via /upload owner uploader, then add to radio-dayparts mixed.",
+  "songs": [
+    {
+      "title": "Harmony Of Heaven (V1)",
+      "artist": "Anael",
+      "duration": "4:03",
+      "src": "audio/10-ANAEL-HARMONY-OF-HEAVEN-V1.mp3"
+    },
+    {
+      "title": "I Run This House (V1)",
+      "artist": "Angel",
+      "duration": "3:05",
+      "src": "audio/03-ANGEL-I-RUN-THIS-HOUSE-V1.mp3"
+    },
+    {
+      "title": "I Run This House (V2)",
+      "artist": "Angel",
+      "duration": "3:02",
+      "src": "audio/03-ANGEL-I-RUN-THIS-HOUSE-V2.mp3"
+    },
+    {
+      "title": "Lion Of God (V1)",
+      "artist": "Ariel",
+      "duration": "3:16",
+      "src": "audio/06-ARIEL-LION-OF-GOD-V1.mp3"
+    },
+    {
+      "title": "Gold Heart (V1)",
+      "artist": "Armonia",
+      "duration": "2:45",
+      "src": "audio/ARMONIA_GOLD_HEART_V1_245.mp3"
+    },
+    {
+      "title": "Gold Heart (V2)",
+      "artist": "Armonia",
+      "duration": "2:17",
+      "src": "audio/ARMONIA_GOLD_HEART_V2_217.mp3"
+    },
+    {
+      "title": "Wake Up Your Brain (V1)",
+      "artist": "Armonia",
+      "duration": "3:40",
+      "src": "audio/01-ARMONIA-WAKE-UP-YOUR-BRAIN-V1.mp3"
+    },
+    {
+      "title": "Wake Up Your Brain (V2)",
+      "artist": "Armonia",
+      "duration": "3:14",
+      "src": "audio/01-ARMONIA-WAKE-UP-YOUR-BRAIN-V2.mp3"
+    },
+    {
+      "title": "We Build Your World (V1)",
+      "artist": "Armonia",
+      "duration": "3:14",
+      "src": "audio/02-ARMONIA-WE-BUILD-YOUR-WORLD-V1.mp3"
+    },
+    {
+      "title": "We Build Your World (V2)",
+      "artist": "Armonia",
+      "duration": "3:13",
+      "src": "audio/02-ARMONIA-WE-BUILD-YOUR-WORLD-V2.mp3"
+    },
+    {
+      "title": "Keeper Of Time (V1)",
+      "artist": "Cassiel",
+      "duration": "3:27",
+      "src": "audio/13-CASSIEL-KEEPER-OF-TIME-V1.mp3"
+    },
+    {
+      "title": "He Who Sees God (V1)",
+      "artist": "Chamuel",
+      "duration": "3:52",
+      "src": "audio/05-CHAMUEL-HE-WHO-SEES-GOD-V1.mp3"
+    },
+    {
+      "title": "Grace Of God (V1)",
+      "artist": "Haniel",
+      "duration": "4:03",
+      "src": "audio/08-HANIEL-GRACE-OF-GOD-V1.mp3"
+    },
+    {
+      "title": "Beauty Of God (V1)",
+      "artist": "Jophiel",
+      "duration": "4:02",
+      "src": "audio/07-JOPHIEL-BEAUTY-OF-GOD-V1.mp3"
+    },
+    {
+      "title": "Angel Of The Night (V1)",
+      "artist": "Lailah",
+      "duration": "4:21",
+      "src": "audio/11-LAILAH-ANGEL-OF-THE-NIGHT-V1.mp3"
+    },
+    {
+      "title": "Aint No Body Gone B There For U",
+      "artist": "Malik",
+      "duration": "4:34",
+      "src": "audio/scene20-aint-no-body-gone-b-there-for-u.mp3"
+    },
+    {
+      "title": "Allah Gave Me This",
+      "artist": "Malik",
+      "duration": "4:39",
+      "src": "audio/scene29-allah-gave-me-this.mp3"
+    },
+    {
+      "title": "Angel 1 Time",
+      "artist": "Malik",
+      "duration": "2:39",
+      "src": "audio/sp2-08-angel-1-time.mp3"
+    },
+    {
+      "title": "Bismila No Limit",
+      "artist": "Malik",
+      "duration": "5:15",
+      "src": "audio/scene15-bismila-no-limit.mp3"
+    },
+    {
+      "title": "Brotherhood",
+      "artist": "Malik",
+      "duration": "4:44",
+      "src": "audio/scene12-brotherhood.mp3"
+    },
+    {
+      "title": "Clean Up The Streets The Mixtape Vol 1",
+      "artist": "Malik",
+      "duration": "4:04",
+      "src": "audio/scene07-clean-up-the-streets-the-mixtape-vol-1.mp3"
+    },
+    {
+      "title": "Diner I Wana Play Wit Yo Body",
+      "artist": "Malik",
+      "duration": "2:30",
+      "src": "audio/sp2-19-diner-i-wana-play-wit-yo-body.mp3"
+    },
+    {
+      "title": "Dj Setup Nan One Yall",
+      "artist": "Malik",
+      "duration": "2:36",
+      "src": "audio/scene34-dj-setup-nan-one-yall.mp3"
+    },
+    {
+      "title": "Dream Big Im A Dreamer Baby",
+      "artist": "Malik",
+      "duration": "2:43",
+      "src": "audio/scene35-dream-big-im-a-dreamer-baby.mp3"
+    },
+    {
+      "title": "Earl If U Aint Bowin On Your Knees",
+      "artist": "Malik",
+      "duration": "2:37",
+      "src": "audio/sp2-11-earl-if-u-aint-bowin-on-your-knees.mp3"
+    },
+    {
+      "title": "Faith Allahu Akbar",
+      "artist": "Malik",
+      "duration": "3:39",
+      "src": "audio/scene30-faith-allahu-akbar.mp3"
+    },
+    {
+      "title": "Feed Streets Smack N Crack Is Wack",
+      "artist": "Malik",
+      "duration": "3:29",
+      "src": "audio/scene31-feed-streets-smack-n-crack-is-wack.mp3"
+    },
+    {
+      "title": "Follow Me To Jenna",
+      "artist": "Malik",
+      "duration": "5:17",
+      "src": "audio/scene21-follow-me-to-jenna.mp3"
+    },
+    {
+      "title": "Free The Streets",
+      "artist": "Malik",
+      "duration": "3:38",
+      "src": "audio/scene22-free-the-streets.mp3"
+    },
+    {
+      "title": "From The Projects",
+      "artist": "Malik",
+      "duration": "2:58",
+      "src": "audio/scene01-from-the-projects.mp3"
+    },
+    {
+      "title": "Grow",
+      "artist": "Malik",
+      "duration": "4:21",
+      "src": "audio/scene14-grow.mp3"
+    },
+    {
+      "title": "I Dont Know If I Do It Could Hurt You",
+      "artist": "Malik",
+      "duration": "4:05",
+      "src": "audio/scene18-i-dont-know-if-i-do-it-could-hurt-you.mp3"
+    },
+    {
+      "title": "I Dream Big",
+      "artist": "Malik",
+      "duration": "4:33",
+      "src": "audio/scene05-i-dream-big.mp3"
+    },
+    {
+      "title": "I Gave You My Heart",
+      "artist": "Malik",
+      "duration": "2:04",
+      "src": "audio/scene25-i-gave-you-my-heart.mp3"
+    },
+    {
+      "title": "I Give Em Wat I Want",
+      "artist": "Malik",
+      "duration": "4:07",
+      "src": "audio/scene06-i-give-em-wat-i-want.mp3"
+    },
+    {
+      "title": "I Got Them Panties Droppin",
+      "artist": "Malik",
+      "duration": "1:57",
+      "src": "audio/sp2-15-i-got-them-panties-droppin.mp3"
+    },
+    {
+      "title": "I Keep Them Killas Round Me",
+      "artist": "Malik",
+      "duration": "3:05",
+      "src": "audio/sp2-01-i-keep-them-killas-round-me.mp3"
+    },
+    {
+      "title": "I Made It Out The Streets",
+      "artist": "Malik",
+      "duration": "2:40",
+      "src": "audio/scene28-i-made-it-out-the-streets.mp3"
+    },
+    {
+      "title": "I Seek A Better Day",
+      "artist": "Malik",
+      "duration": "4:05",
+      "src": "audio/scene03-i-seek-a-better-day.mp3"
+    },
+    {
+      "title": "Id Be The Man If I Sold Dope",
+      "artist": "Malik",
+      "duration": "4:10",
+      "src": "audio/scene02-id-be-the-man-if-i-sold-dope.mp3"
+    },
+    {
+      "title": "Im Gang Bangin My Chain Hanging 2013",
+      "artist": "Malik",
+      "duration": "4:37",
+      "src": "audio/scene24-im-gang-bangin-my-chain-hanging-2013.mp3"
+    },
+    {
+      "title": "Im Living Life Different",
+      "artist": "Malik",
+      "duration": "4:07",
+      "src": "audio/scene08-im-living-life-different.mp3"
+    },
+    {
+      "title": "Im Type Nigga Take You Out",
+      "artist": "Malik",
+      "duration": "3:20",
+      "src": "audio/sp2-17-im-type-nigga-take-you-out.mp3"
+    },
+    {
+      "title": "Imam Malik",
+      "artist": "Malik",
+      "duration": "8:47",
+      "src": "audio/scene19-imam-malik.mp3"
+    },
+    {
+      "title": "Jay Dee Pull Up On Me",
+      "artist": "Malik",
+      "duration": "2:28",
+      "src": "audio/sp2-10-jay-dee-pull-up-on-me.mp3"
+    },
+    {
+      "title": "Mafia",
+      "artist": "Malik",
+      "duration": "5:49",
+      "src": "audio/scene13-mafia.mp3"
+    },
+    {
+      "title": "Malik Don Im From Back Block",
+      "artist": "Malik",
+      "duration": "3:43",
+      "src": "audio/sp2-03-malik-don-im-from-back-block.mp3"
+    },
+    {
+      "title": "Meechie 1K Beat The Block Down",
+      "artist": "Malik",
+      "duration": "2:07",
+      "src": "audio/sp2-12-meechie-1k-beat-the-block-down.mp3"
+    },
+    {
+      "title": "Mr Earl Og",
+      "artist": "Malik",
+      "duration": "4:44",
+      "src": "audio/scene32-mr-earl-og.mp3"
+    },
+    {
+      "title": "My Hellicopter",
+      "artist": "Malik",
+      "duration": "3:41",
+      "src": "audio/scene26-my-hellicopter.mp3"
+    },
+    {
+      "title": "Nadia Chicken Leg",
+      "artist": "Malik",
+      "duration": "2:32",
+      "src": "audio/sp2-09-nadia-chicken-leg.mp3"
+    },
+    {
+      "title": "Now Watch Me Clean The Streets",
+      "artist": "Malik",
+      "duration": "4:22",
+      "src": "audio/scene23-now-watch-me-clean-the-streets.mp3"
+    },
+    {
+      "title": "Point Them Niggas Out That Dont Wana Join My Team",
+      "artist": "Malik",
+      "duration": "4:02",
+      "src": "audio/scene16-point-them-niggas-out-that-dont-wana-join-my-team.mp3"
+    },
+    {
+      "title": "Promoter 223 Remix Feat Don Malik",
+      "artist": "Malik",
+      "duration": "4:08",
+      "src": "audio/sp2-07-promoter-223-remix-feat-don-malik.mp3"
+    },
+    {
+      "title": "She Left Her Soul On The Matress",
+      "artist": "Malik",
+      "duration": "2:18",
+      "src": "audio/scene36-she-left-her-soul-on-the-matress.mp3"
+    },
+    {
+      "title": "Smokey Da Bandit  Malik Don I Wana",
+      "artist": "Malik",
+      "duration": "3:04",
+      "src": "audio/sp2-13-smokey-da-bandit--malik-don-i-wana.mp3"
+    },
+    {
+      "title": "Syke Remy My Queen",
+      "artist": "Malik",
+      "duration": "2:12",
+      "src": "audio/scene33-syke-remy-my-queen.mp3"
+    },
+    {
+      "title": "Thank Allah",
+      "artist": "Malik",
+      "duration": "2:48",
+      "src": "audio/scene17-thank-allah.mp3"
+    },
+    {
+      "title": "The Picture",
+      "artist": "Malik",
+      "duration": "5:05",
+      "src": "audio/sp2-02-the-picture.mp3"
+    },
+    {
+      "title": "They Been Waiting",
+      "artist": "Malik",
+      "duration": "2:40",
+      "src": "audio/scene27-they-been-waiting.mp3"
+    },
+    {
+      "title": "They Keep Asking Me Howd I Get Llike This",
+      "artist": "Malik",
+      "duration": "6:45",
+      "src": "audio/scene09-they-keep-asking-me-howd-i-get-llike-this.mp3"
+    },
+    {
+      "title": "They Want Me To Take A Pic",
+      "artist": "Malik",
+      "duration": "4:05",
+      "src": "audio/sp2-18-they-want-me-to-take-a-pic.mp3"
+    },
+    {
+      "title": "Wajiha",
+      "artist": "Malik",
+      "duration": "3:45",
+      "src": "audio/sp2-16-wajiha.mp3"
+    },
+    {
+      "title": "We Can Do All Night Long",
+      "artist": "Malik",
+      "duration": "2:47",
+      "src": "audio/sp2-06-we-can-do-all-night-long.mp3"
+    },
+    {
+      "title": "What Is You Saying Worshipping",
+      "artist": "Malik",
+      "duration": "3:48",
+      "src": "audio/sp2-04-what-is-you-saying-worshipping.mp3"
+    },
+    {
+      "title": "When I Pull Up Im Like Yea",
+      "artist": "Malik",
+      "duration": "2:09",
+      "src": "audio/scene11-when-i-pull-up-im-like-yea.mp3"
+    },
+    {
+      "title": "World Gone Be What",
+      "artist": "Malik",
+      "duration": "4:25",
+      "src": "audio/scene10-world-gone-be-what.mp3"
+    },
+    {
+      "title": "Ya Body Remix Freestyle",
+      "artist": "Malik",
+      "duration": "4:17",
+      "src": "audio/sp2-14-ya-body-remix-freestyle.mp3"
+    },
+    {
+      "title": "You Know Where I Come From",
+      "artist": "Malik",
+      "duration": "2:16",
+      "src": "audio/scene04-you-know-where-i-come-from.mp3"
+    },
+    {
+      "title": "Perfume Of God (V1)",
+      "artist": "Muriel",
+      "duration": "4:21",
+      "src": "audio/12-MURIEL-PERFUME-OF-GOD-V1.mp3"
+    },
+    {
+      "title": "Friend Of God (V1)",
+      "artist": "Raguel",
+      "duration": "3:30",
+      "src": "audio/14-RAGUEL-FRIEND-OF-GOD-V1.mp3"
+    },
+    {
+      "title": "Burning Ones (V1)",
+      "artist": "Seraphina",
+      "duration": "3:05",
+      "src": "audio/04-SERAPHINA-BURNING-ONES-V1.mp3"
+    },
+    {
+      "title": "Wisdom Herself (V1)",
+      "artist": "Sophia",
+      "duration": "3:12",
+      "src": "audio/09-SOPHIA-WISDOM-HERSELF-V1.mp3"
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fax Machine — Run Your Own Fax Service · Meechie's World Inc</title>
+<meta name="description" content="Fax Machine is your own fax service in the browser: send and receive faxes with no fax machine and no phone line, take on your own customers, and bill them monthly. Your own Telnyx number and key — nothing shared.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fax Machine">
+<meta property="og:title" content="Fax Machine — Run Your Own Fax Service">
+<meta property="og:description" content="Send and receive faxes from your browser. Take on your own customers and bill them monthly. Your own Telnyx line — nothing shared.">
+<meta property="og:image" content="https://meechiesworldinc.com/img/icon-192.png">
+<!--
+  LIVE 2026-12-02 — Fax Machine sale page.
+  PRICE SET 2026-12-02 (Malik: start at $5, multiple scaling tiers):
+  Starter $5/mo (50 pages/mo incl.), Standard $10/mo (200 pages/mo incl.),
+  Business $25/mo (1,000 pages/mo incl.), Lifetime $150 one-time
+  (500 pages/mo forever). Yearly = 2 months free on monthly plans
+  (Starter $50/yr, Standard $100/yr, Business $250/yr).
+  BACKEND BUILT 2026-12-02 (Cloudflare Pages Function
+  functions/api/coins/[[path]].js, same pattern as MwTiklivebot):
+  POST /api/coins/fax-machine-checkout opens the Stripe Checkout
+  session (inline price_data, never a Stripe Price ID); GET
+  /api/coins/fax-machine returns { owned, accessUrl } for the signed-in
+  buyer; POST /api/coins/fax-machine-portal opens the Stripe Billing
+  Portal for subscribers. The webhook records the order, lands the sale
+  in Meechie's purse, and emails the buyer their private download link.
+  FULFILMENT: the buyer downloads their OWN copy (Fax-Machine.zip on
+  Drive — app + standalone Node server + buyer README); nothing of
+  Malik's ships in any buyer copy. Download link (anyone-with-link,
+  revealed only to entitled buyers):
+  https://drive.google.com/uc?id=10Ahps1egDdvHD997rwpUYVuuDbXTItrI&export=download
+  REFUND POLICY: 14 days, no questions asked — same as MwTiklivebot.
+  (Malik has not confirmed a separate fax refund policy; flag it if he
+  wants it changed.)
+  TOP-UP PACKS 2026-12-02: when the plan's included monthly pages run
+  out, the buyer buys extra pages here — 100 / 200 / 500 pages, priced
+  at the buyer's tier overage rate (Starter/Standard/Lifetime $0.05 a
+  page: $5/$10/$25; Business $0.03 a page: $3/$6/$15). One-time Stripe
+  Checkout (POST /api/coins/fax-machine-topup-checkout {pack}); the
+  webhook credits the pages to the buyer's balance and emails their
+  top-up code. The app reads its balance + reports usage with that
+  code (GET /api/coins/fax-machine-balance, POST
+  /api/coins/fax-machine-usage). The signed-in GET above also returns
+  {topupBalance, topupCode} for the buyer only. Pack sizes + rates
+  live in one place: FAX_TOPUP_PACKS / FAX_TOPUP_RATE_CENTS next to
+  FAX_TIERS in functions/api/coins/[[path]].js.
+  LOGO: no image asset is in this text-only repo checkout. The page uses a
+  gold text wordmark; the real gold FAX MACHINE logo can be added later
+  as /img/fax-machine-logo.png if Malik wants it.
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,80,.16),transparent 60%),#0b0a08;color:#f3ead2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:34px 20px 48px;min-height:100vh}
+  .logo{width:128px;height:128px;border-radius:30px;box-shadow:0 0 0 2px #8a6d1f,0 10px 40px rgba(240,207,120,.28);background:linear-gradient(180deg,#1d1608,#0b0a08);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto}
+  .logo .crown{font-size:34px;line-height:1;color:#f0cf78}
+  .logo .word{font:800 22px Georgia,serif;letter-spacing:.14em;color:#f0cf78;margin-top:4px}
+  .logo .word small{display:block;font:700 10px system-ui,sans-serif;letter-spacing:.34em;color:#cbb26a;margin-top:2px}
+  h1{margin:18px 0 2px;font:700 30px Georgia,serif;letter-spacing:.04em;color:#f0cf78}
+  .sub{margin:0 0 8px;color:#cbb26a;letter-spacing:.28em;font-size:12px}
+  .tag{margin:0 auto 22px;max-width:560px;color:#d8d2c0;font-size:17px;line-height:1.55}
+  .tag b{color:#ffe08a}
+  .badge{display:inline-block;margin:0 0 16px;background:#171307;border:1.5px solid #8a6d1f;color:#f0cf78;font-weight:700;font-size:13px;letter-spacing:.14em;padding:7px 14px;border-radius:999px}
+  .price-card{max-width:520px;margin:0 auto 26px;background:linear-gradient(180deg,#1d1608,#0b0a08);border:1px solid #8a6d1f;border-radius:18px;padding:22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  .price-card .was{color:#a79c7e;font-size:16px}
+  .price-card .now{font:700 52px Georgia,serif;color:#f0cf78;line-height:1.1;margin:4px 0 2px}
+  .price-card .per{color:#cbb26a;font-size:14px;letter-spacing:.08em}
+  .price-card .fine{color:#a79c7e;font-size:13.5px;line-height:1.5;margin:12px 0 0}
+  .bill-toggle{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+  .bill-toggle button{flex:1;max-width:170px;background:#120f09;color:#cbb26a;border:1px solid #8a6d1f;border-radius:10px;padding:9px 6px;font-weight:700;font-size:14.5px;cursor:pointer}
+  .bill-toggle button.sel{background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;border-color:#f0cf78}
+  .bill-toggle button small{display:block;font-weight:600;font-size:11.5px;opacity:.85;margin-top:1px}
+  .manage{display:none;margin-top:12px;background:#120f09;color:#f0cf78;border:1px solid #8a6d1f;border-radius:10px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer}
+  .buy{display:inline-block;background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;font-weight:800;letter-spacing:.04em;font-size:19px;padding:16px 32px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 6px 22px rgba(240,207,120,.3);margin-top:16px}
+  .buy:disabled{opacity:.6;cursor:wait}
+  .tiers{display:grid;gap:14px;max-width:560px;margin:0 auto 26px}
+  .tier{background:linear-gradient(180deg,#1d1608,#0b0a08);border:1px solid #8a6d1f;border-radius:18px;padding:20px;box-shadow:0 12px 34px rgba(0,0,0,.55);text-align:left}
+  .tier.pop{border-color:#f0cf78;box-shadow:0 0 0 1px #f0cf78,0 12px 34px rgba(240,207,120,.18)}
+  .tier .name{font:700 20px Georgia,serif;color:#f0cf78;letter-spacing:.04em}
+  .tier .amt{font:700 40px Georgia,serif;color:#f0cf78;line-height:1.1;margin:4px 0 2px}
+  .tier .amt small{font:700 16px Georgia,serif;color:#cbb26a}
+  .tier .per{color:#cbb26a;font-size:13.5px;letter-spacing:.08em}
+  .tier .desc{color:#d8d2c0;font-size:15px;line-height:1.5;margin:10px 0 0}
+  .tier .desc b{color:#ffe08a}
+  .tier .tag-pop{display:inline-block;background:#f0cf78;color:#191204;font-weight:800;font-size:12px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .tier .pick{margin-top:14px;width:100%;background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;font-weight:800;font-size:16px;padding:13px;border-radius:12px;border:0;cursor:pointer}
+  .tier .pick.sel{background:linear-gradient(180deg,#ffe08a,#d49a2c)}
+  .msg{min-height:22px;margin:12px auto 0;max-width:520px;color:#ffe08a;font-size:15px;line-height:1.5}
+  .msg a{color:#f0cf78}
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:0 auto}
+  .pack{background:linear-gradient(180deg,#1d1608,#0b0a08);border:1px solid #8a6d1f;border-radius:14px;padding:16px 10px}
+  .pack .pg{font:700 26px Georgia,serif;color:#f0cf78;line-height:1.1}
+  .pack .pg small{font-size:14px;color:#cbb26a}
+  .pack .pr{color:#ffe08a;font-weight:800;font-size:17px;margin-top:4px}
+  .pack .rt{color:#a79c7e;font-size:12.5px;margin-top:2px}
+  .pack button{margin-top:10px;width:100%;background:linear-gradient(180deg,#f0cf78,#c39a2e);color:#191204;font-weight:800;font-size:14.5px;padding:10px 6px;border-radius:10px;border:0;cursor:pointer}
+  .pack button:disabled{opacity:.6;cursor:wait}
+  .topup-bal{max-width:560px;margin:0 auto 14px;background:#12200f;border:1px solid #4a7a35;border-radius:14px;padding:12px 16px;color:#cfe8b8;font-size:15.5px;line-height:1.55}
+  .topup-bal b{color:#ffe08a}
+  @media (max-width:520px){.packs{grid-template-columns:1fr}}
+  .thanks{max-width:520px;margin:0 auto 22px;background:#12200f;border:1px solid #4a7a35;border-radius:14px;padding:14px 16px;color:#cfe8b8;font-size:15.5px;line-height:1.55}
+  .keybox{margin-top:12px;text-align:left;background:#0b0a08;border:1px solid #8a6d1f;border-radius:10px;padding:12px 14px}
+  .keybox .lbl{color:#a79c7e;font-size:13px;letter-spacing:.08em}
+  .keybox .key{font:700 19px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#ffe08a;word-break:break-all}
+  .keybox .copy{margin-top:8px;background:#2c2413;color:#f0cf78;border:1px solid #8a6d1f;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
+  .keybox .dl{margin-top:10px;font-size:14.5px;line-height:1.5;color:#cfe8b8}
+  .keybox .dl a{color:#f0cf78}
+  .sec{max-width:560px;margin:34px auto 0;text-align:left}
+  .sec h2{margin:0 0 6px;font:700 22px Georgia,serif;color:#f0cf78;letter-spacing:.04em;text-align:center}
+  .sec p.lead{text-align:center;color:#cfc6ad;font-size:15px;line-height:1.55;margin:0 0 14px}
+  ul{list-style:none;padding:0;margin:0 auto 8px;max-width:560px;text-align:left}
+  li{padding:10px 2px 10px 30px;border-bottom:1px solid #241d10;font-size:15.5px;line-height:1.5;position:relative}
+  li::before{content:"";position:absolute;left:6px;top:17px;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#fff4c2,#d49a2c);box-shadow:0 0 8px rgba(255,200,90,.6)}
+  li b{color:#ffe08a}
+  .steps{display:grid;gap:10px;max-width:560px;margin:0 auto;text-align:left}
+  .step{display:flex;gap:14px;align-items:flex-start;background:#120f09;border:1px solid #2c2413;border-radius:14px;padding:14px 16px}
+  .step .n{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f0cf78,#c39a2e);color:#191204;font:800 17px/34px system-ui,sans-serif;text-align:center}
+  .step b{display:block;color:#ffe08a;font-size:15.5px;margin-bottom:2px}
+  .step span{color:#cfc6ad;font-size:14.5px;line-height:1.5}
+  .how{max-width:560px;margin:22px auto 0;color:#a79c7e;font-size:14.5px;line-height:1.6;background:#120f09;border:1px solid #2c2413;border-radius:14px;padding:12px 14px;text-align:left}
+  .how b{color:#e9d9a6}
+  .more{margin-top:28px;font-size:14px;color:#a79c7e} .more a{color:#d9b65c}
+  .back{display:inline-block;margin-top:14px;color:#8a8268;font-size:13.5px}
+</style>
+</head>
+<body>
+  <div class="logo" aria-label="Fax Machine"><span class="crown">&#9819;</span><span class="word">FAX<small>MACHINE</small></span></div>
+  <h1>FAX MACHINE</h1>
+  <p class="sub">R U N &nbsp; Y O U R &nbsp; O W N &nbsp; F A X &nbsp; S E R V I C E</p>
+  <p class="tag">Send and receive faxes from your browser — <b>no fax machine, no phone line.</b> Take on your own customers and bill them monthly, at the prices you set.</p>
+  <span class="badge">&#9733; NEW &mdash; YOUR OWN FAX BUSINESS</span>
+  <div class="thanks" id="thanks" hidden><b>Thanks &mdash; your purchase is confirmed.</b><br><span id="thanks-sub">Your private download is being prepared &mdash; it shows here in a moment, and it&rsquo;s also on its way to your email.</span><div class="keybox" id="key-box" hidden><div class="lbl">YOUR FAX MACHINE</div><div class="key" id="key-text"></div><button class="copy" id="copy-key" type="button">Copy link</button><div class="dl" id="dl-box"></div></div></div>
+
+  <div class="tiers" id="tiers">
+    <div class="tier" data-tier="starter">
+      <div class="name">STARTER</div>
+      <div class="amt">$5<small>/month</small></div>
+      <div class="per">USD &middot; MONTHLY &middot; CANCEL ANY TIME</div>
+      <p class="desc">Send and receive faxes — <b>50 pages a month included</b>, then $0.05 a page. Your own Telnyx number, basic history. The easy way in.</p>
+      <button class="pick" type="button" data-tier="starter">Choose Starter — $5/mo</button>
+    </div>
+    <div class="tier pop" data-tier="standard">
+      <div class="name">STANDARD <span class="tag-pop">MOST POPULAR</span></div>
+      <div class="amt">$10<small>/month</small></div>
+      <div class="per">USD &middot; MONTHLY &middot; CANCEL ANY TIME</div>
+      <p class="desc">Everything in Starter — <b>200 pages a month included</b>, then $0.05 a page — plus your own customers, monthly billing, and cover sheets.</p>
+      <button class="pick" type="button" data-tier="standard">Choose Standard — $10/mo</button>
+    </div>
+    <div class="tier" data-tier="business">
+      <div class="name">BUSINESS</div>
+      <div class="amt">$25<small>/month</small></div>
+      <div class="per">USD &middot; MONTHLY &middot; CANCEL ANY TIME</div>
+      <p class="desc">Everything in Standard — <b>1,000 pages a month included</b>, then $0.03 a page — plus up to 3 fax numbers and priority support.</p>
+      <button class="pick" type="button" data-tier="business">Choose Business — $25/mo</button>
+    </div>
+    <div class="tier" data-tier="lifetime">
+      <div class="name">LIFETIME</div>
+      <div class="amt">$150<small> one-time</small></div>
+      <div class="per">USD &middot; PAY ONCE &middot; YOURS FOREVER</div>
+      <p class="desc">All features — <b>500 pages a month forever</b>, no monthly bill. Pay once and it&rsquo;s yours.</p>
+      <button class="pick" type="button" data-tier="lifetime">Choose Lifetime — $150</button>
+    </div>
+  </div>
+
+  <div class="price-card">
+    <div class="bill-toggle" id="bill-toggle">
+      <button type="button" data-interval="monthly" class="sel">Monthly</button>
+      <button type="button" data-interval="yearly">Yearly<small>2 months free</small></button>
+    </div>
+    <div class="now" id="chosen-plan">Standard — $10/month</div>
+    <div class="per">USD &middot; MONTHLY &middot; CANCEL ANY TIME</div>
+    <p class="fine">Your Telnyx number and pages are separate — about $1/month for the number, paid to Telnyx at their rates.</p>
+    <button class="buy" id="buy-btn" type="button">Buy Standard — $10/mo</button>
+    <button class="manage" id="manage-btn" type="button">Manage your plan</button>
+    <p class="msg" id="buy-msg"></p>
+    <p class="fine">Secure checkout by Stripe &mdash; card, Apple Pay, Google Pay or Cash App Pay.<br>Your own copy to download and run on your computer &mdash; unzip, double-click start, and it opens in your browser.<br>14-day refund, no questions asked &mdash; reply to your order email.<br>Pay yearly and get 2 months free on any monthly plan.</p>
+  </div>
+
+  <div class="sec" id="topup">
+    <h2>Need more pages?</h2>
+    <p class="lead">When your plan&rsquo;s included pages for the month run out, top up here &mdash; extra pages at your plan&rsquo;s per-page rate. Your Fax Machine app draws from them automatically.</p>
+    <div class="topup-bal" id="topup-bal" hidden>Your top-up balance: <b id="topup-bal-n">0 pages</b><span id="topup-code-wrap" hidden><br>Your top-up code: <b id="topup-code-text" style="font-family:ui-monospace,Menlo,Consolas,monospace"></b> &mdash; paste it in your app under Settings, then hit Check my balance.</span></div>
+    <div class="packs" id="packs">
+      <div class="pack" data-pack="100">
+        <div class="pg">100<small> pages</small></div>
+        <div class="pr" data-price>$5</div>
+        <div class="rt">$0.05 a page</div>
+        <button type="button" data-pack="100">Buy 100 pages</button>
+      </div>
+      <div class="pack" data-pack="200">
+        <div class="pg">200<small> pages</small></div>
+        <div class="pr" data-price>$10</div>
+        <div class="rt">$0.05 a page</div>
+        <button type="button" data-pack="200">Buy 200 pages</button>
+      </div>
+      <div class="pack" data-pack="500">
+        <div class="pg">500<small> pages</small></div>
+        <div class="pr" data-price>$25</div>
+        <div class="rt">$0.05 a page</div>
+        <button type="button" data-pack="500">Buy 500 pages</button>
+      </div>
+    </div>
+    <p class="msg" id="topup-msg"></p>
+    <p class="how" style="margin-top:14px">Business plan? Your rate is <b>$0.03 a page</b> &mdash; the same packs cost <b>$3 / $6 / $15</b> for you, and the prices above update once you&rsquo;re signed in. Top-ups are one-time purchases (no subscription) for plan owners only &mdash; pick a plan above first if you haven&rsquo;t bought one yet. After you pay, your code shows here and arrives by email too.</p>
+  </div>
+
+  <div class="sec">
+    <h2>What it does</h2>
+    <p class="lead">A fax machine that lives in your browser &mdash; and a small fax business in a box.</p>
+    <ul>
+      <li><b>Send faxes from your browser.</b> Type it in, send it out. Faxes queue if anything&rsquo;s busy &mdash; nothing gets lost.</li>
+      <li><b>Receive faxes in your inbox.</b> Incoming faxes land in the app, logged and waiting for you.</li>
+      <li><b>Your own customers.</b> Add subscribers, give each one their own fax number, and bill them monthly &mdash; the dashboard works out every bill for you.</li>
+      <li><b>Your pricing, your rules.</b> The base subscription, the per-page rate, and the own-number add-on are all changeable in Settings. It starts at <b>$10/month base, $0.05 a page, $5/month for a customer&rsquo;s own number</b> &mdash; that&rsquo;s what your customers pay you.</li>
+      <li><b>Your line is yours.</b> Your own Telnyx account, your own number, your own API key. Nothing pre-filled, nothing shared with anyone.</li>
+      <li><b>Disconnect any time.</b> Clear your key and number and the app goes back to Not connected until you set it up again.</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span><b>Choose your plan.</b> Pay and your private download link is prepared &mdash; it shows up right here, and arrives by email too. Download it, unzip it, double-click start.</span></div>
+      <div class="step"><span class="n">2</span><span><b>Set up your own Telnyx line.</b> First run walks you through it: create your own Telnyx account, buy your own number (about $1/month from Telnyx), paste your own API key in Settings. Your key is stored server-side &mdash; only its last 4 characters ever show on screen.</span></div>
+      <div class="step"><span class="n">3</span><span><b>Send, receive, and bill.</b> Send faxes, receive them in your inbox, add customers and bill them monthly at the prices you set.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>What you need</h2>
+    <p class="how"><b>A Telnyx account</b> (free to create) &middot; <b>a Telnyx number</b> (about $1/month, paid to Telnyx) &middot; <b>your Telnyx API key</b> &middot; <b>Node.js</b> (free, from nodejs.org) to run your copy &middot; a <b>browser and internet</b>. No fax machine, no phone line.<br><br><b>Telnyx is the carrier, not us.</b> You pay Telnyx separately for the number and for each page at Telnyx&rsquo;s own rates &mdash; that money never goes through Meechie&rsquo;s World. The app itself is yours on your plan — monthly plans bill until you cancel, Lifetime is yours forever.</p>
+  </div>
+
+  <p class="more">Questions? <a href="/">Back to the full Meechie&rsquo;s World site</a> &middot; Built by Meechie&rsquo;s World Inc</p>
+  <a class="back" href="/#shop">&larr; Back to the Shop</a>
+
+<script>
+/* Fax Machine buy button — same checkout pattern as MwTiklivebot: the
+ * server opens a Stripe Checkout session and hands us its URL; we send
+ * the buyer straight to Stripe. Sign-in is the site's own session
+ * (localStorage "mw-cf-session", the same key the site shell reads) — a
+ * buyer signs in on the main site first.
+ *
+ * BACKEND BUILT 2026-12-02 (Cloudflare Pages Function
+ * functions/api/coins/[[path]].js): POST /api/coins/fax-machine-checkout
+ * (opens the Stripe Checkout session for the plan) and GET
+ * /api/coins/fax-machine (returns { owned, accessUrl } for the signed-in
+ * buyer after payment), plus POST /api/coins/fax-machine-portal (Stripe
+ * Billing Portal for subscribers). Fulfilment provisions the buyer their
+ * OWN copy of the app (a downloadable zip) — the fax app is single-owner
+ * (one Telnyx key, one customer list, one inbox), so a shared link can
+ * never serve many buyers. */
+(function () {
+  "use strict";
+  var btn = document.getElementById("buy-btn");
+  var manageBtn = document.getElementById("manage-btn");
+  var msg = document.getElementById("buy-msg");
+  /* plan picker — four tiers, Standard selected by default; the buy
+   * button label and the checkout body follow the pick. Monthly plans
+   * can bill monthly or yearly (yearly = 2 months free); Lifetime is
+   * one-time and ignores the toggle. */
+  var selectedTier = "standard";
+  var selectedInterval = "monthly";
+  var planNames = {
+    starter: { monthly: "Starter — $5/mo", yearly: "Starter — $50/yr" },
+    standard: { monthly: "Standard — $10/mo", yearly: "Standard — $100/yr" },
+    business: { monthly: "Business — $25/mo", yearly: "Business — $250/yr" },
+    lifetime: { monthly: "Lifetime — $150 one-time", yearly: "Lifetime — $150 one-time" }
+  };
+  var planLabels = {
+    starter: { monthly: "Starter — $5/month", yearly: "Starter — $50/year" },
+    standard: { monthly: "Standard — $10/month", yearly: "Standard — $100/year" },
+    business: { monthly: "Business — $25/month", yearly: "Business — $250/year" },
+    lifetime: { monthly: "Lifetime — $150 one-time", yearly: "Lifetime — $150 one-time" }
+  };
+  function planPer() {
+    if (selectedTier === "lifetime") return "USD · PAY ONCE · YOURS FOREVER";
+    return selectedInterval === "yearly" ? "USD · YEARLY · 2 MONTHS FREE · CANCEL ANY TIME" : "USD · MONTHLY · CANCEL ANY TIME";
+  }
+  function setTier(t) {
+    selectedTier = t;
+    document.getElementById("chosen-plan").textContent = planLabels[t][selectedTier === "lifetime" ? "monthly" : selectedInterval];
+    document.querySelector(".price-card .per").textContent = planPer();
+    btn.textContent = "Buy " + planNames[t][selectedTier === "lifetime" ? "monthly" : selectedInterval];
+    var picks = document.querySelectorAll(".pick");
+    for (var i = 0; i < picks.length; i++) picks[i].classList.toggle("sel", picks[i].getAttribute("data-tier") === t);
+  }
+  function setBillInterval(iv) {
+    selectedInterval = iv;
+    var btns = document.querySelectorAll("#bill-toggle button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("sel", btns[i].getAttribute("data-interval") === iv);
+    setTier(selectedTier);
+  }
+  (function () {
+    var picks = document.querySelectorAll(".pick");
+    for (var i = 0; i < picks.length; i++) picks[i].addEventListener("click", function () { setTier(this.getAttribute("data-tier")); });
+    var ivs = document.querySelectorAll("#bill-toggle button");
+    for (var j = 0; j < ivs.length; j++) ivs[j].addEventListener("click", function () { setBillInterval(this.getAttribute("data-interval")); });
+    setTier("standard");
+  })();
+  function tok() {
+    try { if (window.MW && MW.session && MW.session()) return MW.session().access_token || ""; } catch (_) {}
+    try { var s = JSON.parse(localStorage.getItem("mw-cf-session") || "null"); return (s && s.access_token) || ""; } catch (_) { return ""; }
+  }
+  function say(t) { msg.textContent = t; }
+  /* ownership + delivery: the server hands back the buyer's own private
+   * download link (signed-in, scoped to their account) so it shows here
+   * even if the email is slow. */
+  async function owned() {
+    if (!tok()) return null;
+    try {
+      var r = await fetch("/api/coins/fax-machine", { headers: { authorization: "Bearer " + tok() } });
+      if (!r.ok) return null;
+      return await r.json().catch(function () { return null; });
+    } catch (_) { return null; }
+  }
+  function showAccess(j) {
+    if (!j || !j.accessUrl) return false;
+    document.getElementById("key-text").textContent = j.accessUrl;
+    var lbl = document.querySelector("#key-box .lbl");
+    if (lbl) lbl.textContent = "YOUR FAX MACHINE — PRIVATE DOWNLOAD";
+    var dl = document.getElementById("dl-box");
+    dl.innerHTML = 'Download the zip, unzip it, and double-click start — the setup guide is inside (README.md). Then run the first-time Telnyx setup with your own account, your own number, your own key.';
+    document.getElementById("key-box").hidden = false;
+    document.getElementById("thanks-sub").textContent = "Your private download is below" + (j.emailSent ? " — and it's on its way to your email too." : " — it's also on its way to your email.") + " Keep it private — it's your copy of the app.";
+    return true;
+  }
+  document.getElementById("copy-key").addEventListener("click", function () {
+    var t = document.getElementById("key-text").textContent;
+    try { if (navigator.clipboard) { navigator.clipboard.writeText(t); this.textContent = "Copied!"; } } catch (_) {}
+  });
+  async function buy() {
+    if (!tok()) {
+      msg.innerHTML = 'Sign in first — open the <a href="/#home">main site</a>, sign in, then come back here to buy.';
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Opening secure checkout…";
+    try {
+      var r = await fetch("/api/coins/fax-machine-checkout", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok() }, body: JSON.stringify({ tier: selectedTier, interval: selectedTier === "lifetime" ? "once" : selectedInterval }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (j.owned) {
+        btn.disabled = true; btn.textContent = "You already own it";
+        say("You already own Fax Machine — your private download link was emailed to you when you bought it.");
+        return;
+      }
+      if (j.url) { window.location.href = j.url; return; }
+      say(j.error || "Checkout didn't open. Try again.");
+    } catch (_) { say("Checkout didn't open. Check your connection and try again."); }
+    btn.disabled = false; btn.textContent = "Buy " + planNames[selectedTier][selectedTier === "lifetime" ? "monthly" : selectedInterval];
+  }
+  btn.addEventListener("click", buy);
+  manageBtn.addEventListener("click", async function () {
+    if (!tok()) return;
+    manageBtn.disabled = true; manageBtn.textContent = "Opening…";
+    try {
+      var r = await fetch("/api/coins/fax-machine-portal", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok() }, body: "{}" });
+      var j = await r.json().catch(function () { return {}; });
+      if (j.url) { window.location.href = j.url; return; }
+      say(j.error || "Couldn't open plan management. Try again.");
+    } catch (_) { say("Couldn't open plan management. Check your connection and try again."); }
+    manageBtn.disabled = false; manageBtn.textContent = "Manage your plan";
+  });
+  /* top-ups: extra pages at the buyer's tier rate. The prices on the
+   * pack cards start at the $0.05 rate ($5/$10/$25); a signed-in
+   * Business buyer sees their $0.03 rate ($3/$6/$15) once the server
+   * hands back their tier. Balance + code show only for their owner. */
+  var topupMsg = document.getElementById("topup-msg");
+  function topupSay(t) { if (topupMsg) topupMsg.textContent = t; }
+  var packPrices = { "100": { std: "$5", biz: "$3" }, "200": { std: "$10", biz: "$6" }, "500": { std: "$25", biz: "$15" } };
+  function showTopup(j) {
+    if (!j) return false;
+    if (j.tier === "business") {
+      var packs = document.querySelectorAll("#packs .pack");
+      for (var i = 0; i < packs.length; i++) {
+        var p = packs[i].getAttribute("data-pack");
+        var pr = packs[i].querySelector("[data-price]");
+        var rt = packs[i].querySelector(".rt");
+        if (pr) pr.textContent = packPrices[p].biz;
+        if (rt) rt.textContent = "$0.03 a page";
+      }
+    }
+    var has = (j.topupBalance || 0) > 0 || !!j.topupCode;
+    if (has) {
+      document.getElementById("topup-bal").hidden = false;
+      document.getElementById("topup-bal-n").textContent = (j.topupBalance || 0) + " pages";
+      if (j.topupCode) {
+        document.getElementById("topup-code-wrap").hidden = false;
+        document.getElementById("topup-code-text").textContent = j.topupCode;
+      }
+    }
+    return !!j.topupCode;
+  }
+  function showTopupCode(j) {
+    if (!j || !j.topupCode) return false;
+    document.getElementById("key-text").textContent = j.topupCode;
+    var lbl = document.querySelector("#key-box .lbl");
+    if (lbl) lbl.textContent = "YOUR TOP-UP CODE — PASTE IT IN YOUR APP";
+    var dl = document.getElementById("dl-box");
+    dl.innerHTML = 'Your top-up balance is ' + (j.topupBalance || 0) + ' pages. Paste this code in your Fax Machine app under Settings, then hit Check my balance — the app draws from these pages when your plan&rsquo;s included pages run out. The code is also on its way to your email.';
+    document.getElementById("key-box").hidden = false;
+    document.getElementById("thanks-sub").textContent = "Your top-up is confirmed — your code is below" + (j.topupCode ? " — and it's on its way to your email too." : ".");
+    return true;
+  }
+  async function buyTopup(pack) {
+    if (!tok()) {
+      topupSay("Sign in first — open the main site, sign in, then come back here to top up.");
+      return;
+    }
+    var b = document.querySelector('#packs .pack[data-pack="' + pack + '"] button');
+    if (b) { b.disabled = true; b.textContent = "Opening secure checkout…"; }
+    try {
+      var r = await fetch("/api/coins/fax-machine-topup-checkout", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok() }, body: JSON.stringify({ pack: pack }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (j.url) { window.location.href = j.url; return; }
+      topupSay(j.error || "Checkout didn't open. Try again.");
+    } catch (_) { topupSay("Checkout didn't open. Check your connection and try again."); }
+    if (b) { b.disabled = false; b.textContent = "Buy " + pack + " pages"; }
+  }
+  (function () {
+    var tb = document.querySelectorAll("#packs .pack button");
+    for (var i = 0; i < tb.length; i++) tb[i].addEventListener("click", function () { buyTopup(this.getAttribute("data-pack")); });
+  })();
+  // back from Stripe after paying? say thanks, and keep asking for the
+  // download link until fulfilment has provisioned it (usually seconds).
+  var q = new URLSearchParams(location.search);
+  if (q.get("paid") === "topup") {
+    document.getElementById("thanks").hidden = false;
+    document.getElementById("thanks-sub").textContent = "Your top-up is confirmed — your code shows here in a moment, and it’s also on its way to your email.";
+    try { history.replaceState(null, "", location.pathname); } catch (_) {}
+    var ttries = 0;
+    var topoll = setInterval(function () {
+      ttries++;
+      owned().then(function (j) { if (showTopupCode(j) || ttries >= 12) clearInterval(topoll); });
+    }, 5000);
+  }
+  if (q.get("paid") === "1") {
+    document.getElementById("thanks").hidden = false;
+    try { history.replaceState(null, "", location.pathname); } catch (_) {}
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries++;
+      owned().then(function (j) { if (showAccess(j) || tries >= 12) clearInterval(poll); });
+    }, 5000);
+  }
+  owned().then(function (j) {
+    if (j) showTopup(j);
+    if (j && j.owned) {
+      btn.disabled = true; btn.textContent = "You already own it";
+      say("You already own Fax Machine — your private download link was emailed to you when you bought it.");
+      if (j.subscription && j.subscription.active) manageBtn.style.display = "inline-block";
+      if (j.accessUrl) { document.getElementById("thanks").hidden = false; showAccess(j); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
