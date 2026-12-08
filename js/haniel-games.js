@@ -124,7 +124,7 @@
         document.getElementById('haniel-pic').src = window.__ANGEL_PIC.haniel; return;
       }
       var s = document.createElement('script');
-      s.src = 'angels-img-data/haniel.js?v=1800100000';
+      s.src = 'angels-img-data/haniel.js?v=1800200000';
       s.onload = function () {
         if (window.__ANGEL_PIC.haniel) document.getElementById('haniel-pic').src = window.__ANGEL_PIC.haniel;
       };
