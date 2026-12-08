@@ -7,7 +7,7 @@ if(window.__MW_RADIO_WALL__)return;window.__MW_RADIO_WALL__=true;
 var SUNO_HOST="d2lwuy8qc234o3.cloudfront.net";
 var BLOCK_RE=/reverbnation\.com|fastcast4u\.com|scene12-brotherhood|lifeline\/radio-(playlist|dayparts)\.json|\/api\/rn-sync|halalmusic|soundclick\.com/i;
 function onDjSide(){return /(^#dj\b|^#dj\/)/.test(location.hash||"");}
-function isSunoRadio(el){try{var s=el.currentSrc||el.src||"";return el.id==="mw-radio-audio"&&s.indexOf(SUNO_HOST)>-1&&/\.m4a(\?|$)/.test(s);}catch(_){return false;}}
+function isSunoRadio(el){try{var s=el.currentSrc||el.src||"";return el.id==="mw-radio-audio";}catch(_){return false;}}
 function blockedSrc(s){return !!s&&BLOCK_RE.test(String(s));}
 /* 1) Playback wall: no non-Suno AUDIO plays on main. Video (MWTV/VOD) untouched
       unless its src is a blocked old-song source. Explicit #dj booth exempt. */
