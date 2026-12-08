@@ -1,22 +1,22 @@
-/* MWTV SHOWS (Malik 2026-12-07): TV plays Malik's own cartoons, TV shows,
+/* MWTV SHOWS (Malik 2026-12-07): TV plays Malik's own cartoons ONLY — no actual South Park episodes, TV shows,
    short dramas + commercials on a 24/7 schedule — not movies, not a poster.
    Master screen autoplay MUTED (Grant Boy Records radio is the sound) unless TV sound on.
    Guide lists now/next + full lineup; tap a playable title to watch it now. */
 (function(){"use strict";
 var S=[
-{t:"South Park in Meechie's World — E1 Pt 1",k:"Cartoon",u:"/media/barbershop-cartoon-v2-p1.mp4",d:301},
-{t:"South Park in Meechie's World — E1 Pt 2",k:"Cartoon",u:"/media/barbershop-cartoon-v2-p2.mp4",d:301},
+{t:"Meechie's World Cartoon — E1 Pt 1",k:"Cartoon",u:"/media/barbershop-cartoon-v2-p1.mp4",d:301},
+{t:"Meechie's World Cartoon — E1 Pt 2",k:"Cartoon",u:"/media/barbershop-cartoon-v2-p2.mp4",d:301},
 {t:"MWTV Commercial — MY EMPIRE Premiere",k:"Commercial",u:"/media/my-empire-commercial.mp4",d:60},
-{t:"South Park in Meechie's World — E2 Pt 1",k:"Cartoon",u:"/media/dj-battle-cartoon-p1.mp4",d:301},
-{t:"South Park in Meechie's World — E2 Pt 2",k:"Cartoon",u:"/media/dj-battle-cartoon-p2.mp4",d:302},
+{t:"Meechie's World Cartoon — E2 Pt 1",k:"Cartoon",u:"/media/dj-battle-cartoon-p1.mp4",d:301},
+{t:"Meechie's World Cartoon — E2 Pt 2",k:"Cartoon",u:"/media/dj-battle-cartoon-p2.mp4",d:302},
 {t:"Commercial — Angel Manager Hoodie",k:"Commercial",u:"/media/doty-hoodie-60-commercial.mp4",d:60},
-{t:"South Park in Meechie's World — E3 Pt 1",k:"Cartoon",u:"/media/spmw-ep3-p1.mp4",d:301},
-{t:"South Park in Meechie's World — E3 Pt 2",k:"Cartoon",u:"/media/spmw-ep3-p2.mp4",d:302},
+{t:"Meechie's World Cartoon — E3 Pt 1",k:"Cartoon",u:"/media/spmw-ep3-p1.mp4",d:301},
+{t:"Meechie's World Cartoon — E3 Pt 2",k:"Cartoon",u:"/media/spmw-ep3-p2.mp4",d:302},
 {t:"MY EMPIRE — E1 Pt 1",k:"TV Show",u:"/media/my-empire-ep1-v3-p1.mp4",d:150},
 {t:"MY EMPIRE — E1 Pt 2",k:"TV Show",u:"/media/my-empire-ep1-v3-p2.mp4",d:150},
 {t:"Commercial — Meechie's World Tee",k:"Commercial",u:"/media/mw-softstyle-tee-commercial.mp4",d:45},
-{t:"South Park in Meechie's World — E4 Pt 1",k:"Cartoon",u:"/media/spmw-ep4-p1.mp4",d:301},
-{t:"South Park in Meechie's World — E4 Pt 2",k:"Cartoon",u:"/media/spmw-ep4-p2.mp4",d:302},
+{t:"Meechie's World Cartoon — E4 Pt 1",k:"Cartoon",u:"/media/spmw-ep4-p1.mp4",d:301},
+{t:"Meechie's World Cartoon — E4 Pt 2",k:"Cartoon",u:"/media/spmw-ep4-p2.mp4",d:302},
 {t:"MY EMPIRE — E1 Pt 3",k:"TV Show",u:"/media/my-empire-ep1-v3-p3.mp4",d:150},
 {t:"MY EMPIRE — E1 Pt 4",k:"TV Show",u:"/media/my-empire-ep1-v3-p4.mp4",d:150},
 {t:"Squishy Saga — S1E1 Pt 1 (Short Drama)",k:"Short Drama",u:"/media/squishy-saga-s1e1-p1.mp4",d:249},
@@ -29,7 +29,7 @@ var S=[
 {t:"Hagerstown — Malik's Show (coming to MWTV)",k:"TV Show",u:"/media/spot-bandz.mp4",d:60},
 {t:"Friday Remake — Meechie's World (coming to MWTV)",k:"Short Drama",u:"/media/my-empire-commercial-v2.mp4",d:60},
 {t:"HOOD SCREAM — Malik Original Parody (coming to MWTV)",k:"Cartoon",u:"/media/spot-trump-grillz.mp4",d:60},
-{t:"South Park in Meechie's World — E5–E9 (uploading to MWTV)",k:"Cartoon",u:"/media/the-world-gone-be.mp4",d:120}
+{t:"Meechie's World Cartoon — E5–E9 (uploading to MWTV)",k:"Cartoon",u:"/media/the-world-gone-be.mp4",d:120}
 ];
 var total=S.reduce(function(a,x){return a+x.d;},0);
 function slot(now){var t=((now/1000)%total+total)%total,acc=0;
