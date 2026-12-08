@@ -65,10 +65,10 @@
         (!q || p.title.toLowerCase().indexOf(q) >= 0);
     });
   }
-  function card(p) {
+  function card(p,idx) {
     var img = p.img || imgs[p.id];
     return '<a class="mwl-card" href="' + E(p.url) + '" target="_blank" rel="noopener">' +
-      '<span class="mwl-img">' + (img ? '<img src="' + E(img) + '" alt="' + E(p.title) + '" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;mwl-mono&quot;>MW</span>\'">' : '<span class="mwl-mono">MW</span>') + "</span>" +
+      '<span class="mwl-img">' + (img ? '<img src="' + E(img) + '" alt="' + E(p.title) + '" ' + (idx<12 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' onerror="this.outerHTML=\'<span class=&quot;mwl-mono&quot;>MW</span>\'">' : '<span class="mwl-mono">MW</span>') + "</span>" +
       '<span class="mwl-body"><span class="mwl-design">' + E(designOf(p.title)) + "</span>" +
       '<span class="mwl-title">' + E(p.title.split("—").slice(1).join("—").trim() || p.title) + "</span>" +
       '<span class="mwl-price">' + (p.from ? "From " : "") + "$" + Number(p.price).toFixed(2) + "</span>" +
