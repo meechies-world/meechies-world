@@ -8,25 +8,20 @@ root.innerHTML='<div class="card" style="margin:18px 0;border:1px solid rgba(216
 +'<h3 style="margin-top:0;color:#f4d98a">Malik &amp; The Angels — Suno Radio, All Day</h3>'
 +'<p class="muted">One tap starts it inside the site — all '+CAT.length+' Suno songs, shuffled, no repeats until the whole catalog cycles. No old music.</p>'
 +'<div id="ld-now" style="font-weight:800;color:#f4d98a;margin:10px 0;font-size:1.05rem">Tap PLAY RADIO — '+CAT.length+' Suno songs in auto rotation</div>'
-+'<audio id="ld-audio" controls preload="auto" playsinline style="width:100%"></audio>'
++'<div id="ld-embed" style="width:100%;min-height:180px;border-radius:14px;overflow:hidden;background:#000"></div>'
 +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px"><button class="btn gold" type="button" id="ld-toggle" style="font-size:1.15rem;font-weight:900;padding:16px 26px;border-radius:999px">▶ START 24/7 — ONE TAP</button><button class="btn ghost" type="button" id="ld-next" style="padding:14px 20px;border-radius:999px">Next ⏭</button><span class="muted" id="ld-count"></span></div>'
 +'<p class="muted" style="margin-top:12px">meechiesworldinc.com — MWTV all day</p></div>';
-var audio=root.querySelector("#ld-audio"),now=root.querySelector("#ld-now"),tog=root.querySelector("#ld-toggle"),cnt=root.querySelector("#ld-count");
-audio.volume=1;audio.muted=false;
+var embed=root.querySelector("#ld-embed"),now=root.querySelector("#ld-now"),tog=root.querySelector("#ld-toggle"),cnt=root.querySelector("#ld-count"),timer=null;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newBag(avoid){bag=shuffle(CAT.map(function(_,i){return i;}));if(avoid!=null&&bag.length>1&&bag[0]===avoid){var t=bag[0];bag[0]=bag[1];bag[1]=t;}pos=-1;save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({bag:bag,pos:pos}));}catch(_){}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.bag&&s.bag.length===CAT.length){bag=s.bag;pos=Math.min(s.pos||-1,bag.length-1);return;}}catch(_){}newBag(null);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-function show(item){cur=item;save();now.innerHTML="🎧 Now on the decks: "+esc(item.title)+" · Malik &amp; The Angels · Suno";cnt.textContent=(pos+1)+" / "+CAT.length+" this cycle";audio.src=item.src;audio.load();if(playing){audio.muted=false;audio.volume=1;var p=audio.play();if(p&&p.catch)p.catch(function(){skipSoon();});}
+function show(item){cur=item;save();now.innerHTML="🎧 Now on the decks: "+esc(item.title)+" · Malik &amp; The Angels · Suno";cnt.textContent=(pos+1)+" / "+CAT.length+" this cycle";clearTimeout(timer);embed.innerHTML=playing?'<iframe title="Suno player" src="https://suno.com/embed/'+item.id+'?autoplay=true" style="width:100%;height:220px;border:0" allow="autoplay; encrypted-media" loading="eager"></iframe>':'';if(playing){barTxt.textContent="🎧 Suno radio playing — "+item.title;timer=setTimeout(function(){if(playing)next();},Math.max(30,item.dur||180)*1000);}
  try{if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:item.title,artist:"Malik & The Angels",album:"Meechie's World Radio"});}catch(_){}}
 function next(){pos++;if(pos>=bag.length){var last=bag[bag.length-1];newBag(last);pos=0;}show(CAT[bag[pos]]);}
-function skipSoon(){if(!playing)return;errStreak++;if(errStreak>=20){playing=false;tog.textContent="▶ START 24/7 — ONE TAP";now.textContent="⚠️ Songs failed to load — check connection, tap Start.";return;}setTimeout(function(){if(playing)next();},700);}
-audio.addEventListener("ended",function(){if(playing)next();});
-audio.addEventListener("error",function(){if(playing)skipSoon();});
-audio.addEventListener("playing",function(){errStreak=0;barTxt.textContent="🎧 Suno radio playing — "+(cur?cur.title:"");});
-function startRadio(){if(playing)return;playing=true;tog.textContent="⏸ Pause 24/7";barBtn.textContent="⏸ Pause radio";audio.muted=false;audio.volume=1;if(!cur){next();return;}var p=audio.play();if(p&&p.catch)p.catch(function(){show(cur);});}
-function pauseRadio(){playing=false;tog.textContent="▶ START 24/7 — ONE TAP";barBtn.textContent="▶ PLAY RADIO";barTxt.textContent="Radio paused — tap play";audio.pause();}
+function startRadio(){if(playing)return;playing=true;tog.textContent="⏸ Pause 24/7";barBtn.textContent="⏸ Pause radio";if(!cur){next();return;}show(cur);}
+function pauseRadio(){playing=false;tog.textContent="▶ START 24/7 — ONE TAP";barBtn.textContent="▶ PLAY RADIO";barTxt.textContent="Radio paused — tap play";clearTimeout(timer);embed.innerHTML="";}
 tog.addEventListener("click",function(){playing?pauseRadio():startRadio();});
 root.querySelector("#ld-next").addEventListener("click",function(){playing=true;tog.textContent="⏸ Pause 24/7";barBtn.textContent="⏸ Pause radio";next();});
 var bar=document.createElement("div");bar.id="mw-entry-radio";bar.style.cssText="position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:100001;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,#1d1407,#050403);color:#f4d98a;box-shadow:0 10px 34px rgba(0,0,0,.7);font:700 14px system-ui,sans-serif";
@@ -39,6 +34,6 @@ var enGo=document.getElementById("en-go"),enMute=document.getElementById("en-mut
 function enterSite(sound){try{sessionStorage.setItem("mw_entered","1");}catch(_){}if(enterEl)enterEl.hidden=true;document.documentElement.style.overflow="";if(sound)startRadio();}
 if(enGo)enGo.addEventListener("click",function(e){e.stopPropagation();enterSite(true);});
 if(enMute)enMute.addEventListener("click",function(e){e.stopPropagation();document.removeEventListener("pointerdown",firstTap,true);enterSite(false);});
-window.MW_LIVE_DECKS={start:startRadio,isPlaying:function(){return playing;},count:CAT.length,suno:SUNO.length,source:"suno-only"};
+window.MW_LIVE_DECKS={start:startRadio,isPlaying:function(){return playing;},count:CAT.length,suno:SUNO.length,source:"suno-embed-444"};
 load();
 })();
