@@ -2,8 +2,8 @@
 <html lang="en" class="lux">
 <head>
 <meta charset="utf-8">
-<script src="js/media-cdn.js?v=1800100000"></script>
-<meta name="mw-build" content="1800100000">
+<script src="js/media-cdn.js?v=1800300000"></script>
+<meta name="mw-build" content="1800300000">
 <script>/* MW auto-update: poll build, purge stale caches, reload once */
 (function(){var cur=document.querySelector('meta[name="mw-build"]');cur=cur?cur.content:"";var busy=false;
 /* never reload mid-song: wait until the radio/TV/any unmuted player is quiet (re-checked every 60s) */
@@ -83,7 +83,7 @@ setTimeout(check,1500);setInterval(check,60000);document.addEventListener("visib
   },12000);
 }catch(_){} })();
 </script>
-<script src="js/report.js?v=1800100000" defer></script>
+<script src="js/report.js?v=1800300000" defer></script>
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:12px 18px;z-index:10000;font-weight:700;border-radius:0 0 12px 0}.skip-link:focus{left:8px;top:8px}
 html.appmode #fb-tabs,html.appmode #fb-left,html.appmode #fb-right,html.appmode .announce,html.appmode .apptab,html.appmode #mx-fab,html.appmode #mw-fab,html.appmode #ai-fab,html.appmode #vz-pill,html.appmode footer{display:none!important}
@@ -139,14 +139,14 @@ html.appmode #appbar{display:flex}
 }
 </script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/cinzel.woff2?v=1800100000" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel.woff2?v=1800300000" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cinzel-decorative-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://eu4.fastcast4u.com">
-<link rel="stylesheet" href="css/fonts.css?v=1800100000">
-<link rel="stylesheet" href="css/app.css?v=1800100000">
-<link rel="stylesheet" href="css/jarvis-widget.css?v=1800100000">
+<link rel="stylesheet" href="css/fonts.css?v=1800300000">
+<link rel="stylesheet" href="css/app.css?v=1800300000">
+<link rel="stylesheet" href="css/jarvis-widget.css?v=1800300000">
 <style>
 @media (max-width:640px){#radio-note{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 .toast{max-width:calc(100vw - 32px);z-index:100010!important}
@@ -154,62 +154,72 @@ html.appmode #appbar{display:flex}
 @media (max-width:640px){.tt-box{padding:12px}}
 </style>
 <style id="sec-themes">
-/* Section themes: every section has its own accent color and background so the site never looks the same page to page. Gold stays the brand color in the header, Home, and Contact. */
+/* Jophiel visual law: black-and-gold luxury on EVERY section. Sections differ by gold tone + pattern, never by hue. Haniel games included. */
 section.view[data-theme]{background:var(--sec-bg)}
 section.view[data-theme] .section-head h2{background:linear-gradient(175deg,#ffffff 0%,var(--gold-hi) 30%,var(--gold) 58%,var(--gold-hi) 78%,var(--gold-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 section.view[data-theme] .section-head h2::after{background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi),var(--gold-lo));width:96px}
 section.view[data-theme] .card,section.view[data-theme] .pr-card,section.view[data-theme] .mk-card,section.view[data-theme] .cn-card{border-color:var(--line)}
 body.themed nav.tabs a[aria-current=page]{background:var(--sec-accent,var(--gold));color:#0b0a08}
-#v-services{--gold:#d08a4c;--gold-hi:#f2b98a;--gold-lo:#7c4a20;--panel:#17120d;--line:#3d2c1c;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(208,138,76,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(208,138,76,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(208,138,76,0.045) 0 1px,transparent 1px 44px)}
-body[data-view=services]{--sec-accent:#d08a4c}
-#v-shop{--gold:#d4af37;--gold-hi:#ffe08a;--gold-lo:#8a6d1f;--panel:#14100a;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,175,55,0.18),transparent 70%),repeating-linear-gradient(45deg,rgba(212,175,55,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(212,175,55,0.045) 0 1px,transparent 1px 22px)}
-body[data-view=shop]{--sec-accent:#d4af37}
-#v-community{--gold:#fbbf24;--gold-hi:#fde68a;--gold-lo:#92650a;--panel:#17140b;--line:#3d3418;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(251,191,36,0.16),transparent 70%),radial-gradient(rgba(251,191,36,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+#v-services{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 44px)}
+body[data-view=services]{--sec-accent:#d4a843}
+#v-shop{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.18),transparent 70%),repeating-linear-gradient(45deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 22px)}
+body[data-view=shop]{--sec-accent:#d4a843}
+#v-community{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),radial-gradient(rgba(201,152,47,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
 #v-community .book-poster{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:3/2;object-fit:cover;background:radial-gradient(ellipse 80% 60% at 50% 0,rgba(251,191,36,.12),transparent 70%),#17140b;margin:0 auto 18px;border:1px solid var(--gold-lo);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-body[data-view=community]{--sec-accent:#fbbf24}
-#v-radio{--gold:#b77cff;--gold-hi:#dcc2ff;--gold-lo:#5f3a96;--panel:#15111c;--line:#352a4a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(183,124,255,0.16),transparent 70%),repeating-radial-gradient(circle at 50% -10%,rgba(183,124,255,0.07) 0 1px,transparent 1px 34px)}
-body[data-view=radio]{--sec-accent:#b77cff}
-#v-clips{--gold:#ff4fa3;--gold-hi:#ffb3d6;--gold-lo:#962a5d;--panel:#1a1015;--line:#47253a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,79,163,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(255,79,163,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(255,79,163,0.045) 0 1px,transparent 1px 22px)}
-body[data-view=clips]{--sec-accent:#ff4fa3}
-#v-studio{--gold:#2fe0c8;--gold-hi:#a6f5ea;--gold-lo:#127567;--panel:#0d1716;--line:#1e3c39;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(47,224,200,0.16),transparent 70%),repeating-linear-gradient(90deg,rgba(47,224,200,0.045) 0 6px,transparent 6px 18px)}
-body[data-view=studio]{--sec-accent:#2fe0c8}
-#v-books{--gold:#e0a96d;--gold-hi:#f6d6ae;--gold-lo:#7a1f2b;--panel:#1a1210;--line:#4a2a26;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(224,169,109,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(224,169,109,0.045) 0 1px,transparent 1px 30px),radial-gradient(ellipse at 50% 120%,rgba(122,31,43,0.18),transparent 60%)}
-body[data-view=books]{--sec-accent:#e0a96d}
-#v-friends{--gold:#ff9f43;--gold-hi:#ffd0a1;--gold-lo:#97561a;--panel:#19130d;--line:#45311d;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,159,67,0.16),transparent 70%),radial-gradient(rgba(255,159,67,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-body[data-view=friends]{--sec-accent:#ff9f43}
-#v-dating{--gold:#ff5d8f;--gold-hi:#ffb8cd;--gold-lo:#9b2a4c;--panel:#1b1014;--line:#4a2433;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,93,143,0.16),transparent 70%),radial-gradient(circle at 15% 30%,rgba(255,93,143,0.1),transparent 30%),radial-gradient(circle at 85% 60%,rgba(255,93,143,0.08),transparent 30%)}
-body[data-view=dating]{--sec-accent:#ff5d8f}
-#v-videos{--gold:#ff4d3d;--gold-hi:#ffb0a8;--gold-lo:#962419;--panel:#1a0f0e;--line:#4a2320;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,77,61,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(255,77,61,0.045) 0 2px,transparent 2px 6px)}
-body[data-view=videos]{--sec-accent:#ff4d3d}
-#v-preach{--gold:#8fc9ff;--gold-hi:#d3eaff;--gold-lo:#3a6c9e;--panel:#0f141b;--line:#24354a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(143,201,255,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(143,201,255,0.045) 0 4deg,transparent 4deg 14deg)}
-body[data-view=preach]{--sec-accent:#8fc9ff}
-#v-markets{--gold:#22c55e;--gold-hi:#86efac;--gold-lo:#14733a;--panel:#0d1611;--line:#1e3a28;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(34,197,94,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(34,197,94,0.07) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgba(34,197,94,0.045) 0 1px,transparent 1px 36px)}
-body[data-view=markets]{--sec-accent:#22c55e}
-#v-coin{--gold:#f5c542;--gold-hi:#ffe9a3;--gold-lo:#9a7414;--panel:#18140a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(245,197,66,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(245,197,66,0.045) 0 4deg,transparent 4deg 14deg)}
-body[data-view=coin]{--sec-accent:#f5c542}
-#v-world{--gold:#4cc9f0;--gold-hi:#b3ecfb;--gold-lo:#1e6d86;--panel:#0c141a;--line:#1f3946;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(76,201,240,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(76,201,240,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(76,201,240,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(255,255,255,0.35),transparent) 0 0/240px 240px}
-body[data-view=world]{--sec-accent:#4cc9f0}
-#v-games{--gold:#a3e635;--gold-hi:#d9f99d;--gold-lo:#527a14;--panel:#11160b;--line:#2e3d1a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(163,230,53,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(163,230,53,0.045) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(163,230,53,0.045) 0 2px,transparent 2px 16px)}
-body[data-view=games]{--sec-accent:#a3e635}
-#v-creators{--gold:#e879f9;--gold-hi:#f5c6fc;--gold-lo:#8a2a96;--panel:#18101a;--line:#43264a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,121,249,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(232,121,249,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(232,121,249,0.045) 0 1px,transparent 1px 22px)}
-body[data-view=creators]{--sec-accent:#e879f9}
-#v-chat{--gold:#38bdf8;--gold-hi:#bae6fd;--gold-lo:#16658a;--panel:#0d141a;--line:#1f3a4a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(56,189,248,0.16),transparent 70%),radial-gradient(rgba(56,189,248,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-body[data-view=chat]{--sec-accent:#38bdf8}
-#v-messages{--gold:#818cf8;--gold-hi:#c7cbfd;--gold-lo:#3d44a0;--panel:#11121c;--line:#2b2e4d;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(129,140,248,0.16),transparent 70%),radial-gradient(rgba(129,140,248,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-body[data-view=messages]{--sec-accent:#818cf8}
-#v-ads{--gold:#f59e0b;--gold-hi:#fcd38a;--gold-lo:#8f5a05;--panel:#18130a;--line:#45341a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(245,158,11,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(245,158,11,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(245,158,11,0.045) 0 1px,transparent 1px 44px)}
-body[data-view=ads]{--sec-accent:#f59e0b}
-#v-promote{--gold:#fb7185;--gold-hi:#fecdd3;--gold-lo:#9b2b3a;--panel:#1a1012;--line:#4a2429;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(251,113,133,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(251,113,133,0.045) 0 4deg,transparent 4deg 14deg)}
-body[data-view=promote]{--sec-accent:#fb7185}
-#v-live{--gold:#ff3b4f;--gold-hi:#ffadb6;--gold-lo:#9b1a28;--panel:#1b0e10;--line:#4d1f25;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,59,79,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(255,59,79,0.045) 0 2px,transparent 2px 6px)}
-body[data-view=live]{--sec-accent:#ff3b4f}
-#v-predict{--gold:#a78bfa;--gold-hi:#ddd6fe;--gold-lo:#5b3fb0;--panel:#13111c;--line:#30294d;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(167,139,250,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(167,139,250,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(167,139,250,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(255,255,255,0.35),transparent) 0 0/240px 240px}
-body[data-view=predict]{--sec-accent:#a78bfa}
-#v-jobs{--gold:#60a5fa;--gold-hi:#c3dcfd;--gold-lo:#245c9e;--panel:#0e131b;--line:#22334a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(96,165,250,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(96,165,250,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(96,165,250,0.045) 0 1px,transparent 1px 44px)}
-body[data-view=jobs]{--sec-accent:#60a5fa}
-#v-legal{--gold:#93b4ff;--gold-hi:#d6e2ff;--gold-lo:#3f5a9c;--panel:#0f131c;--line:#26324a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(147,180,255,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(147,180,255,.045) 0 1px,transparent 1px 30px)}
-body[data-view=legal]{--sec-accent:#93b4ff}
-body[data-view=mwtv]{--sec-accent:#ff3b4f}
+body[data-view=community]{--sec-accent:#d4a843}
+#v-radio{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),repeating-radial-gradient(circle at 50% -10%,rgba(240,207,120,0.07) 0 1px,transparent 1px 34px)}
+body[data-view=radio]{--sec-accent:#d4a843}
+#v-clips{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(184,137,46,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(184,137,46,0.045) 0 1px,transparent 1px 22px)}
+body[data-view=clips]{--sec-accent:#d4a843}
+#v-studio{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(90deg,rgba(212,168,67,0.045) 0 6px,transparent 6px 18px)}
+body[data-view=studio]{--sec-accent:#d4a843}
+#v-books{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 30px),radial-gradient(ellipse at 50% 120%,rgba(232,193,90,0.18),transparent 60%)}
+body[data-view=books]{--sec-accent:#d4a843}
+#v-friends{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),radial-gradient(rgba(201,152,47,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=friends]{--sec-accent:#d4a843}
+#v-dating{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),radial-gradient(circle at 15% 30%,rgba(240,207,120,0.1),transparent 30%),radial-gradient(circle at 85% 60%,rgba(240,207,120,0.08),transparent 30%)}
+body[data-view=dating]{--sec-accent:#d4a843}
+#v-videos{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(184,137,46,0.045) 0 2px,transparent 2px 6px)}
+body[data-view=videos]{--sec-accent:#d4a843}
+#v-preach{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(212,168,67,0.045) 0 4deg,transparent 4deg 14deg)}
+body[data-view=preach]{--sec-accent:#d4a843}
+#v-markets{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(232,193,90,0.07) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 36px)}
+body[data-view=markets]{--sec-accent:#d4a843}
+#v-coin{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(201,152,47,0.045) 0 4deg,transparent 4deg 14deg)}
+body[data-view=coin]{--sec-accent:#d4a843}
+#v-world{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(240,207,120,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(240,207,120,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(240,207,120,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(240,207,120,0.35),transparent) 0 0/240px 240px}
+body[data-view=world]{--sec-accent:#d4a843}
+#v-games{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(184,137,46,0.045) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(184,137,46,0.045) 0 2px,transparent 2px 16px)}
+body[data-view=games]{--sec-accent:#d4a843}
+#v-creators{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 22px)}
+body[data-view=creators]{--sec-accent:#d4a843}
+#v-chat{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),radial-gradient(rgba(232,193,90,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=chat]{--sec-accent:#d4a843}
+#v-messages{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),radial-gradient(rgba(201,152,47,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=messages]{--sec-accent:#d4a843}
+#v-ads{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(240,207,120,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(240,207,120,0.045) 0 1px,transparent 1px 44px)}
+body[data-view=ads]{--sec-accent:#d4a843}
+#v-promote{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(184,137,46,0.045) 0 4deg,transparent 4deg 14deg)}
+body[data-view=promote]{--sec-accent:#d4a843}
+#v-live{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(212,168,67,0.045) 0 2px,transparent 2px 6px)}
+body[data-view=live]{--sec-accent:#d4a843}
+#v-predict{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(232,193,90,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(232,193,90,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(232,193,90,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(232,193,90,0.35),transparent) 0 0/240px 240px}
+body[data-view=predict]{--sec-accent:#d4a843}
+#v-jobs{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(201,152,47,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(201,152,47,0.045) 0 1px,transparent 1px 44px)}
+body[data-view=jobs]{--sec-accent:#d4a843}
+#v-legal{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(240,207,120,.045) 0 1px,transparent 1px 30px)}
+body[data-view=legal]{--sec-accent:#d4a843}
+body[data-view=mwtv]{--sec-accent:#d4a843}
+
+/* Jophiel: pictures, type, finish */
+::selection{background:#d4a843;color:#0b0a08}
+img{max-width:100%;height:auto}
+section.view img{object-position:center 20%}
+:focus-visible{outline:2px solid #f0cf78;outline-offset:2px}
+.section-head h2,h1{font-family:var(--display);letter-spacing:.02em}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.home-card,.card{border-color:rgba(212,168,67,.28)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <style>
 /* Members-only gate */
@@ -270,8 +280,8 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
 @media(max-width:640px){#v-home .hero{padding:28px 16px;border-radius:20px}.mw-launchpad-head{display:block}.mw-launchpad-head>p{margin-top:10px}.mw-path-grid{grid-template-columns:1fr}.mw-path{display:grid;grid-template-columns:92px 1fr}.mw-path-art{height:100%;min-height:148px;border-bottom:0;border-right:1px solid rgba(216,180,90,.16)}.mw-path-art:before{width:50px;height:50px}.mw-path-art:after{width:34px;height:34px}.mw-path-copy{padding:14px}.mw-path-copy b{font-size:18px}#v-legal .lg-fee-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mw-path{transition:none}.mw-path:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="css/lux.css?v=1800100000">
-<link rel="stylesheet" href="css/lux-fx.css?v=1800100000">
+<link rel="stylesheet" href="css/lux.css?v=1800300000">
+<link rel="stylesheet" href="css/lux-fx.css?v=1800300000">
 <script>
 /* FIRST PAINT FOLLOWS THE LINK (instant-on, 2026-11-02): every view ships
  * hidden except the Book (community — the home page since the owner made
@@ -884,7 +894,7 @@ tryPlay();
       <div><p class="eyebrow">Meechie's World</p><h2>Meechie's Book</h2></div>
       <p class="muted">Post photos, share what you're working on, and talk with each other. Free for every member.</p>
     </div>
-    <img class="book-poster" src="/img/book-cover-1080.webp?v=1796323028" srcset="/img/book-cover-640.webp?v=1796323028 640w, /img/book-cover-1080.webp?v=1796323028 1080w" sizes="(max-width: 920px) 100vw, 880px" alt="Meechies World — The Book" loading="lazy" decoding="async" width="1536" height="1024">
+    <div class="book-poster" role="img" aria-label="Meechie's World — More than clothing, it's a movement" style="display:grid;place-items:center;text-align:center;padding:clamp(28px,6vw,54px);background:radial-gradient(70% 90% at 50% 0%,rgba(232,193,90,.28),transparent 70%),linear-gradient(180deg,#1c1105,#020100)"><div><div style="font-size:54px">👑</div><div style="font-family:'Cinzel Decorative',Cinzel,serif;font-size:clamp(28px,6vw,52px);color:#ffe9a8;text-transform:uppercase;line-height:1.05">Meechie's World</div><p style="color:#fff3cf;font-size:18px;margin:10px 0 0">More than clothing — it's a movement · MWTV all day</p></div></div>
     <div class="live-strip" id="live-strip" hidden></div>
     <!-- HOME HUB (owner, 2026-11-02): the Book is the home page now, so the
          home page's own front door lives here too — the Kids card and the
@@ -2184,49 +2194,49 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/config.js?v=1800100000"></script>
-<script src="js/outage.js?v=1800100000"></script>
-<script src="js/float-layout.js?v=1800100000"></script>
-<script src="js/cf-client.js?v=1800100000"></script>
-<script src="js/platform.js?v=1800100000"></script>
-<script src="js/app-core.js?v=1800100000"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/config.js?v=1800300000"></script>
+<script src="js/outage.js?v=1800300000"></script>
+<script src="js/float-layout.js?v=1800300000"></script>
+<script src="js/cf-client.js?v=1800300000"></script>
+<script src="js/platform.js?v=1800300000"></script>
+<script src="js/app-core.js?v=1800300000"></script>
 <script>
 /* FIRST PAINT FOLLOWS THE LINK, part 2: go() ran inside app-core and set
  * the real hidden flags for the linked view, so the head pin has done
  * its job — remove it and hand the page back to the router's own state. */
 (function(){ try{ var st=document.getElementById("mw-preboot-style"); if(st) st.remove(); window.__MW_PREBOOT_VIEW=null; }catch(_){} })();
 </script>
-<script src="js/appnav.js?v=1800100000"></script>
-<script src="js/fb-feed.js?v=1800100000"></script>
-<script src="js/owner.js?v=1800100000" defer></script>
-<script src="js/messages.js?v=1800100000"></script>
-<script src="js/videos.js?v=1800100000" defer></script>
+<script src="js/appnav.js?v=1800300000"></script>
+<script src="js/fb-feed.js?v=1800300000"></script>
+<script src="js/owner.js?v=1800300000" defer></script>
+<script src="js/messages.js?v=1800300000"></script>
+<script src="js/videos.js?v=1800300000" defer></script>
 
-<script src="js/live.js?v=1800100000" defer></script>
-<script src="js/friends.js?v=1800100000" defer></script>
-<script src="js/social.js?v=1800100000"></script>
-<script src="js/coins.js?v=1800100000"></script>
-<script src="js/haniel-games.js?v=1800100000" defer></script>
-<script src="js/gifts-plus.js?v=1800100000" defer></script>
-<script src="js/gold-icons.js?v=1800100000" defer></script>
-<script src="js/people.js?v=1800100000"></script>
+<script src="js/live.js?v=1800300000" defer></script>
+<script src="js/friends.js?v=1800300000" defer></script>
+<script src="js/social.js?v=1800300000"></script>
+<script src="js/coins.js?v=1800300000"></script>
+<script src="js/haniel-games.js?v=1800300000" defer></script>
+<script src="js/gifts-plus.js?v=1800300000" defer></script>
+<script src="js/gold-icons.js?v=1800300000" defer></script>
+<script src="js/people.js?v=1800300000"></script>
 
 
-<script src="js/social-login.js?v=1800100000"></script>
-<script src="js/push.js?v=1800100000"></script>
-<script src="js/email-find.js?v=1800100000"></script>
-<script src="js/verify.js?v=1800100000"></script>
-<script src="js/biolock.js?v=1800100000"></script>
-<script src="js/engage.js?v=1800100000"></script>
-<script src="js/visitors.js?v=1800100000" defer></script>
-<script src="js/presence.js?v=1800100000" defer></script>
-<script src="js/ai-widget.js?v=1800100000"></script>
-<script src="js/shop-catalog-data.js?v=1800100000" defer></script>
-<script src="js/shop-luxury.js?v=1800100000" defer></script>
-<script src="js/shop-plus.js?v=1800100000" defer></script>
-  <script src="js/cj-shop.js?v=1800100000" defer></script>
-<script src="js/join-plus.js?v=1800100000" defer></script>
-<script src="js/house-ads.js?v=1800100000"></script>
+<script src="js/social-login.js?v=1800300000"></script>
+<script src="js/push.js?v=1800300000"></script>
+<script src="js/email-find.js?v=1800300000"></script>
+<script src="js/verify.js?v=1800300000"></script>
+<script src="js/biolock.js?v=1800300000"></script>
+<script src="js/engage.js?v=1800300000"></script>
+<script src="js/visitors.js?v=1800300000" defer></script>
+<script src="js/presence.js?v=1800300000" defer></script>
+<script src="js/ai-widget.js?v=1800300000"></script>
+<script src="js/shop-catalog-data.js?v=1800300000" defer></script>
+<script src="js/shop-luxury.js?v=1800300000" defer></script>
+<script src="js/shop-plus.js?v=1800300000" defer></script>
+  <script src="js/cj-shop.js?v=1800300000" defer></script>
+<script src="js/join-plus.js?v=1800300000" defer></script>
+<script src="js/house-ads.js?v=1800300000"></script>
 <script>
 /* Offline music shelf: songs saved to this device (from here, or automatically
  * when played — the service worker stores them) keep playing with no internet. */
@@ -2325,9 +2335,9 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
   refresh(); paintNet(); setTimeout(refresh, 4000);
 })();
 </script>
-<script src="js/jarvis-catalog.js?v=1800100000" defer></script>
-<script src="js/jarvis-widget.js?v=1800100000" defer></script>
-<script>window.MW_show={start:function(){},stop:function(){}};window.MW_welcome=function(){};(function(){var loaded=false;function loadDJ(){if(loaded)return;loaded=true;var x=document.createElement("script");x.src="js/dj.js?v=1800100000";document.body.appendChild(x);}function check(){if(["#dj","#mwtv"].includes(location.hash))loadDJ();}addEventListener("hashchange",check);check();})();</script><script src="js/live-decks-247.js?v=1800100000" defer></script>
+<script src="js/jarvis-catalog.js?v=1800300000" defer></script>
+<script src="js/jarvis-widget.js?v=1800300000" defer></script>
+<script>window.MW_show={start:function(){},stop:function(){}};window.MW_welcome=function(){};(function(){var loaded=false;function loadDJ(){if(loaded)return;loaded=true;var x=document.createElement("script");x.src="js/dj.js?v=1800300000";document.body.appendChild(x);}function check(){if(["#dj","#mwtv"].includes(location.hash))loadDJ();}addEventListener("hashchange",check);check();})();</script><script src="js/live-decks-247.js?v=1800300000" defer></script>
 <footer style="text-align:center;padding:20px;background:#0a0703"><a href="/angels.html" style="color:#e8c15a">Angels</a> · <a href="/music-archive.html" style="color:#e8c15a">Music Archive — Radio Channel</a><br><span style="color:#f5e6c4">meechiesworldinc.com — MWTV all day · Grant Boy Records</span></footer>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a668fc782dcba2e8',t:'MTc5NjcwMzcxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a668fc782dcba2e8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
