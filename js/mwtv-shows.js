@@ -96,12 +96,19 @@ document.addEventListener("click",function(e){
  var a=e.target.closest&&e.target.closest("[data-mwshow]");
  if(a){e.preventDefault();play(+a.dataset.mwshow,0);return;}
  var g=e.target.closest&&e.target.closest("#tw-guidebtn,#tw-what");
- if(g){e.preventDefault();e.stopPropagation();var gd=document.getElementById("tw-guide");
-  if(gd){gd.hidden=!gd.hidden;document.body.classList.toggle("tw-guide-open",!gd.hidden);
-   if(!gd.hidden)paintGuide(manual>=0?manual:slot(Date.now()).i);}return;}
+ if(g){/* dj.js owns GUIDE open/close (tvGuideOn); intercepting here toggled
+   it twice and chanGuidePaint re-hid it = dead GUIDE. Paint our lineup after
+   dj opens; fallback-open only if dj never loaded. Never toggle TV sound. */
+  setTimeout(function(){var gd=document.getElementById("tw-guide");if(!gd)return;
+   if(gd.hidden&&!document.body.classList.contains("tw-guide-open")){
+    gd.hidden=false;document.body.classList.add("tw-guide-open");gd.dataset.mwGuideFallback="1";}
+   if(!gd.hidden)paintGuide(manual>=0?manual:slot(Date.now()).i);},350);
+  return;}
  var c=e.target.closest&&e.target.closest("#tw-g-close");
- if(c){e.preventDefault();e.stopPropagation();var g2=document.getElementById("tw-guide");
-  if(g2)g2.hidden=true;document.body.classList.remove("tw-guide-open");}
+ if(c){var g2=document.getElementById("tw-guide");
+  if(g2&&g2.dataset.mwGuideFallback){g2.hidden=true;delete g2.dataset.mwGuideFallback;
+   document.body.classList.remove("tw-guide-open");}
+  /* else dj.js close handler owns it */}
 },true);
 window.addEventListener("hashchange",function(){setTimeout(tick,80);});
 var v=document.getElementById("mn-video");
