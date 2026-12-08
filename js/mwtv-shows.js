@@ -44,8 +44,25 @@ function paintGuide(cur){
  now.innerHTML="▶ <b>NOW:</b> "+a.t+" <small>("+a.k+")</small>";
  n1.innerHTML="⏭ <b>NEXT:</b> "+b.t;
  n2.innerHTML="⏭ <b>THEN:</b> "+c.t;
+ var what=document.getElementById("tw-what");if(what)what.textContent="📺 "+a.t;
+ var sb=document.getElementById("tw-vstandby");if(sb)sb.style.display="none";
+ ["tw-g-comedy","tw-g-family"].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML="";});
  if(note)note.innerHTML="MWTV 24/7 — Malik's cartoons, shows, short dramas & commercials. Grant Boy Records radio is the sound; tap TV SOUND for show audio.<br>"+
   S.map(function(x,i){return '<a href="#" data-mwshow="'+i+'" style="color:#f5c451">'+(i===cur?"▶ ":"")+x.t+"</a>";}).join(" · ");
+}
+var errStreak=0;
+function ensureTw(){
+ var stage=document.getElementById("tw-stage");if(!stage)return null;
+ var sb=document.getElementById("tw-vstandby");if(sb)sb.style.display="none";
+ var v=document.getElementById("mw-shows-video");
+ if(!v){v=document.createElement("video");v.id="mw-shows-video";v.muted=true;v.autoplay=true;v.playsInline=true;v.preload="auto";
+  v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:7;opacity:1";
+  stage.appendChild(v);
+  v.addEventListener("ended",function(){var nxt=manual>=0?(manual+1)%S.length:slot(Date.now()).i;manual=-1;play(nxt,0);});
+  v.addEventListener("error",function(){if(errStreak++<S.length)setTimeout(function(){play((manual+1+S.length)%S.length,0);},800);});
+  v.addEventListener("playing",function(){errStreak=0;var b=document.getElementById("tw-vstandby");if(b)b.style.display="none";});
+ }
+ return v;
 }
 function play(i,off){
  var v=document.getElementById("mn-video");if(!v)return;
@@ -59,10 +76,17 @@ function play(i,off){
  var bar=document.querySelector(".mn-bar span");
  if(bar)bar.textContent="MW TV — "+x.t;
  paintGuide(i);
+ var tv=ensureTw();
+ if(tv){if(tv.dataset.mwshow!==x.u){tv.dataset.mwshow=x.u;tv.src=x.u;}
+  var tseek=function(){try{if(off&&off>2&&tv.duration&&off<tv.duration-2)tv.currentTime=off;}catch(e){}};
+  if(tv.readyState>=1)tseek();else tv.addEventListener("loadedmetadata",tseek,{once:true});
+  var tp=tv.play();if(tp&&tp.catch)tp.catch(function(){});}
  var p=v.play();if(p&&p.catch)p.catch(function(){var b=document.getElementById("mn-play");if(b)b.hidden=false;});
 }
 function tick(){
- if(manual>=0)return;
+ if(manual>=0){var tv=ensureTw();paintGuide(manual);
+  if(tv&&tv.paused&&!tv.ended&&(location.hash.indexOf("mwtv")>-1||document.body.dataset.view==="mwtv")){var tp=tv.play();if(tp&&tp.catch)tp.catch(function(){});}
+  return;}
  var s=slot(Date.now()),v=document.getElementById("mn-video");
  if(!v)return;
  if(v.dataset.mwshow!==S[s.i].u||v.paused&&!v.ended)play(s.i,s.off);
@@ -70,12 +94,18 @@ function tick(){
 }
 document.addEventListener("click",function(e){
  var a=e.target.closest&&e.target.closest("[data-mwshow]");
- if(a){e.preventDefault();play(+a.dataset.mwshow,0);}
- var g=e.target.closest&&e.target.closest("#tw-guidebtn");
- if(g)setTimeout(function(){paintGuide(manual>=0?manual:slot(Date.now()).i);},60);
-});
+ if(a){e.preventDefault();play(+a.dataset.mwshow,0);return;}
+ var g=e.target.closest&&e.target.closest("#tw-guidebtn,#tw-what");
+ if(g){e.preventDefault();e.stopPropagation();var gd=document.getElementById("tw-guide");
+  if(gd){gd.hidden=!gd.hidden;document.body.classList.toggle("tw-guide-open",!gd.hidden);
+   if(!gd.hidden)paintGuide(manual>=0?manual:slot(Date.now()).i);}return;}
+ var c=e.target.closest&&e.target.closest("#tw-g-close");
+ if(c){e.preventDefault();e.stopPropagation();var g2=document.getElementById("tw-guide");
+  if(g2)g2.hidden=true;document.body.classList.remove("tw-guide-open");}
+},true);
+window.addEventListener("hashchange",function(){setTimeout(tick,80);});
 var v=document.getElementById("mn-video");
 if(v)v.addEventListener("ended",function(){var nxt=manual>=0?(manual+1)%S.length:slot(Date.now()).i;manual=-1;play(nxt,0);});
 window.MWTV_SHOWS={schedule:S,now:function(){return S[slot(Date.now()).i];},play:play};
-tick();setInterval(tick,15000);
+tick();setInterval(tick,3000);
 })();
