@@ -3,14 +3,14 @@
 // The storefront grid page can lag behind publishing, so each store's sitemap is checked too and
 // any product missing from the grid is read from its own product page. No Printify login or key
 // needed. Results are cached at the edge for 2 minutes.
-const STORES = ["https://meechiesworld-inc.printify.me", "https://meechies-world.printify.me"];
+const STORES = ["https://meechiesworld-inc.printify.me"];
 
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const UA = { headers: { "user-agent": "MeechiesWorldSite/1.0" } };
 
 function parseGrid(html, store) {
   const out = [];
-  const re = /href="\/product\/(\d+)"><div[^>]*><img src="([^"]+)" alt="([^"]*)"/g;
+  const re = /href="\/product\/(\d+)"[^>]*>(?:(?!href="\/product\/).)*?<img[^>]+src="([^"]+)"[^>]*alt="([^"]*)"/gs;
   let m;
   const hits = [];
   while ((m = re.exec(html))) hits.push({ id: m[1], img: decode(m[2]), title: decode(m[3]), at: m.index });
@@ -57,7 +57,7 @@ async function storeProducts(store) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const key = new Request(new URL("/api/store?v=5", request.url).toString());
+  const key = new Request(new URL("/api/store?v=6", request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 

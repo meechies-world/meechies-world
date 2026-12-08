@@ -57,7 +57,7 @@ function play(i,off){
  var st=document.getElementById("mn-tv-status");
  if(st)st.textContent="▶ MW TV — "+x.t+" · Suno radio is the sound";
  var bar=document.querySelector(".mn-bar span");
- if(bar)bar.textContent="📺 MW TV — "+x.t;
+ if(bar)bar.textContent="MW TV — "+x.t;
  paintGuide(i);
  var p=v.play();if(p&&p.catch)p.catch(function(){var b=document.getElementById("mn-play");if(b)b.hidden=false;});
 }
