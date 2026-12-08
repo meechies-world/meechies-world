@@ -29,12 +29,16 @@ function startRadio(){if(playing)return;playing=true;tog.textContent="⏸ Pause 
 function pauseRadio(){playing=false;tog.textContent="▶ START 24/7 — ONE TAP";barBtn.textContent="▶ PLAY RADIO";barTxt.textContent="Radio paused — tap play";audio.pause();}
 tog.addEventListener("click",function(){playing?pauseRadio():startRadio();});
 root.querySelector("#ld-next").addEventListener("click",function(){playing=true;tog.textContent="⏸ Pause 24/7";barBtn.textContent="⏸ Pause radio";next();});
-var bar=document.createElement("div");bar.id="mw-entry-radio";bar.style.cssText="position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99990;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,#1d1407,#050403);color:#f4d98a;box-shadow:0 10px 34px rgba(0,0,0,.7);font:700 14px system-ui,sans-serif";
+var bar=document.createElement("div");bar.id="mw-entry-radio";bar.style.cssText="position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:100001;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,#1d1407,#050403);color:#f4d98a;box-shadow:0 10px 34px rgba(0,0,0,.7);font:700 14px system-ui,sans-serif";
 bar.innerHTML='<button type="button" id="mw-entry-play" style="flex:none;background:linear-gradient(135deg,#fff3c4,#d4af37);color:#000;border:0;border-radius:999px;padding:13px 18px;font-weight:900;font-size:15px">▶ PLAY RADIO</button><span id="mw-entry-txt" style="min-width:0">Tap anywhere — Malik &amp; The Angels Suno radio starts inside the site</span>';
 document.body.appendChild(bar);var barBtn=bar.querySelector("#mw-entry-play"),barTxt=bar.querySelector("#mw-entry-txt");
 barBtn.addEventListener("click",function(e){e.stopPropagation();playing?pauseRadio():startRadio();});
 function firstTap(){document.removeEventListener("pointerdown",firstTap,true);document.removeEventListener("keydown",firstTap,true);startRadio();}
 document.addEventListener("pointerdown",firstTap,true);document.addEventListener("keydown",firstTap,true);
+var enGo=document.getElementById("en-go"),enMute=document.getElementById("en-mute"),enterEl=document.getElementById("enter");
+function enterSite(sound){try{sessionStorage.setItem("mw_entered","1");}catch(_){}if(enterEl)enterEl.hidden=true;document.documentElement.style.overflow="";if(sound)startRadio();}
+if(enGo)enGo.addEventListener("click",function(e){e.stopPropagation();enterSite(true);});
+if(enMute)enMute.addEventListener("click",function(e){e.stopPropagation();document.removeEventListener("pointerdown",firstTap,true);enterSite(false);});
 window.MW_LIVE_DECKS={start:startRadio,isPlaying:function(){return playing;},count:CAT.length,suno:SUNO.length,source:"suno-only"};
 load();
 })();
