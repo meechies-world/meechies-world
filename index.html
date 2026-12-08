@@ -2,8 +2,9 @@
 <html lang="en" class="lux">
 <head>
 <meta charset="utf-8">
-<script src="js/media-cdn.js?v=1799100100"></script>
-<meta name="mw-build" content="1799100100">
+<script src="js/radio-wall.js?v=1802800100"></script>
+<script src="js/media-cdn.js?v=1802800100"></script>
+<meta name="mw-build" content="1802800100">
 <script>/* MW auto-update: poll build, purge stale caches, reload once */
 (function(){var cur=document.querySelector('meta[name="mw-build"]');cur=cur?cur.content:"";var busy=false;
 /* never reload mid-song: wait until the radio/TV/any unmuted player is quiet (re-checked every 60s) */
@@ -83,7 +84,7 @@ setTimeout(check,1500);setInterval(check,60000);document.addEventListener("visib
   },12000);
 }catch(_){} })();
 </script>
-<script src="js/report.js?v=1799100100" defer></script>
+<script src="js/report.js?v=1802800100" defer></script>
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:12px 18px;z-index:10000;font-weight:700;border-radius:0 0 12px 0}.skip-link:focus{left:8px;top:8px}
 html.appmode #fb-tabs,html.appmode #fb-left,html.appmode #fb-right,html.appmode .announce,html.appmode .apptab,html.appmode #mx-fab,html.appmode #mw-fab,html.appmode #ai-fab,html.appmode #vz-pill,html.appmode footer{display:none!important}
@@ -139,13 +140,15 @@ html.appmode #appbar{display:flex}
 }
 </script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/cinzel.woff2?v=1799100100" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel.woff2?v=1802800100" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel-decorative-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="preconnect" href="https://eu4.fastcast4u.com">
-<link rel="stylesheet" href="css/fonts.css?v=1799100100">
-<link rel="stylesheet" href="css/app.css?v=1799100100">
-<link rel="stylesheet" href="css/jarvis-widget.css?v=1799100100">
+<link rel="preconnect" href="https://suno.com">
+
+<link rel="stylesheet" href="css/fonts.css?v=1802800100">
+<link rel="stylesheet" href="css/app.css?v=1802800100">
+<link rel="stylesheet" href="css/jarvis-widget.css?v=1802800100">
 <style>
 @media (max-width:640px){#radio-note{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 .toast{max-width:calc(100vw - 32px);z-index:100010!important}
@@ -153,62 +156,71 @@ html.appmode #appbar{display:flex}
 @media (max-width:640px){.tt-box{padding:12px}}
 </style>
 <style id="sec-themes">
-/* Section themes: every section has its own accent color and background so the site never looks the same page to page. Gold stays the brand color in the header, Home, and Contact. */
+/* Jophiel visual law: black-and-gold luxury on EVERY section. Sections differ by gold tone + pattern, never by hue. Haniel games included. */
 section.view[data-theme]{background:var(--sec-bg)}
 section.view[data-theme] .section-head h2{background:linear-gradient(175deg,#ffffff 0%,var(--gold-hi) 30%,var(--gold) 58%,var(--gold-hi) 78%,var(--gold-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 section.view[data-theme] .section-head h2::after{background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi),var(--gold-lo));width:96px}
 section.view[data-theme] .card,section.view[data-theme] .pr-card,section.view[data-theme] .mk-card,section.view[data-theme] .cn-card{border-color:var(--line)}
 body.themed nav.tabs a[aria-current=page]{background:var(--sec-accent,var(--gold));color:#0b0a08}
-#v-services{--gold:#d08a4c;--gold-hi:#f2b98a;--gold-lo:#7c4a20;--panel:#17120d;--line:#3d2c1c;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(208,138,76,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(208,138,76,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(208,138,76,0.045) 0 1px,transparent 1px 44px)}
-body[data-view=services]{--sec-accent:#d08a4c}
-#v-shop{--gold:#d4af37;--gold-hi:#ffe08a;--gold-lo:#8a6d1f;--panel:#14100a;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,175,55,0.18),transparent 70%),repeating-linear-gradient(45deg,rgba(212,175,55,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(212,175,55,0.045) 0 1px,transparent 1px 22px)}
-body[data-view=shop]{--sec-accent:#d4af37}
-#v-community{--gold:#fbbf24;--gold-hi:#fde68a;--gold-lo:#92650a;--panel:#17140b;--line:#3d3418;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(251,191,36,0.16),transparent 70%),radial-gradient(rgba(251,191,36,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-#v-community .book-poster{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:3/2;object-fit:cover;background:radial-gradient(ellipse 80% 60% at 50% 0,rgba(251,191,36,.12),transparent 70%),#17140b;margin:0 auto 18px;border:1px solid var(--gold-lo);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-body[data-view=community]{--sec-accent:#fbbf24}
-#v-radio{--gold:#b77cff;--gold-hi:#dcc2ff;--gold-lo:#5f3a96;--panel:#15111c;--line:#352a4a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(183,124,255,0.16),transparent 70%),repeating-radial-gradient(circle at 50% -10%,rgba(183,124,255,0.07) 0 1px,transparent 1px 34px)}
-body[data-view=radio]{--sec-accent:#b77cff}
-#v-clips{--gold:#ff4fa3;--gold-hi:#ffb3d6;--gold-lo:#962a5d;--panel:#1a1015;--line:#47253a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,79,163,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(255,79,163,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(255,79,163,0.045) 0 1px,transparent 1px 22px)}
-body[data-view=clips]{--sec-accent:#ff4fa3}
-#v-studio{--gold:#2fe0c8;--gold-hi:#a6f5ea;--gold-lo:#127567;--panel:#0d1716;--line:#1e3c39;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(47,224,200,0.16),transparent 70%),repeating-linear-gradient(90deg,rgba(47,224,200,0.045) 0 6px,transparent 6px 18px)}
-body[data-view=studio]{--sec-accent:#2fe0c8}
-#v-books{--gold:#e0a96d;--gold-hi:#f6d6ae;--gold-lo:#7a1f2b;--panel:#1a1210;--line:#4a2a26;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(224,169,109,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(224,169,109,0.045) 0 1px,transparent 1px 30px),radial-gradient(ellipse at 50% 120%,rgba(122,31,43,0.18),transparent 60%)}
-body[data-view=books]{--sec-accent:#e0a96d}
-#v-friends{--gold:#ff9f43;--gold-hi:#ffd0a1;--gold-lo:#97561a;--panel:#19130d;--line:#45311d;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,159,67,0.16),transparent 70%),radial-gradient(rgba(255,159,67,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-body[data-view=friends]{--sec-accent:#ff9f43}
-#v-dating{--gold:#ff5d8f;--gold-hi:#ffb8cd;--gold-lo:#9b2a4c;--panel:#1b1014;--line:#4a2433;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,93,143,0.16),transparent 70%),radial-gradient(circle at 15% 30%,rgba(255,93,143,0.1),transparent 30%),radial-gradient(circle at 85% 60%,rgba(255,93,143,0.08),transparent 30%)}
-body[data-view=dating]{--sec-accent:#ff5d8f}
-#v-videos{--gold:#ff4d3d;--gold-hi:#ffb0a8;--gold-lo:#962419;--panel:#1a0f0e;--line:#4a2320;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,77,61,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(255,77,61,0.045) 0 2px,transparent 2px 6px)}
-body[data-view=videos]{--sec-accent:#ff4d3d}
-#v-preach{--gold:#8fc9ff;--gold-hi:#d3eaff;--gold-lo:#3a6c9e;--panel:#0f141b;--line:#24354a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(143,201,255,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(143,201,255,0.045) 0 4deg,transparent 4deg 14deg)}
-body[data-view=preach]{--sec-accent:#8fc9ff}
-#v-markets{--gold:#22c55e;--gold-hi:#86efac;--gold-lo:#14733a;--panel:#0d1611;--line:#1e3a28;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(34,197,94,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(34,197,94,0.07) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgba(34,197,94,0.045) 0 1px,transparent 1px 36px)}
-body[data-view=markets]{--sec-accent:#22c55e}
-#v-coin{--gold:#f5c542;--gold-hi:#ffe9a3;--gold-lo:#9a7414;--panel:#18140a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(245,197,66,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(245,197,66,0.045) 0 4deg,transparent 4deg 14deg)}
-body[data-view=coin]{--sec-accent:#f5c542}
-#v-world{--gold:#4cc9f0;--gold-hi:#b3ecfb;--gold-lo:#1e6d86;--panel:#0c141a;--line:#1f3946;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(76,201,240,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(76,201,240,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(76,201,240,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(255,255,255,0.35),transparent) 0 0/240px 240px}
-body[data-view=world]{--sec-accent:#4cc9f0}
-#v-games{--gold:#a3e635;--gold-hi:#d9f99d;--gold-lo:#527a14;--panel:#11160b;--line:#2e3d1a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(163,230,53,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(163,230,53,0.045) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(163,230,53,0.045) 0 2px,transparent 2px 16px)}
-body[data-view=games]{--sec-accent:#a3e635}
-#v-creators{--gold:#e879f9;--gold-hi:#f5c6fc;--gold-lo:#8a2a96;--panel:#18101a;--line:#43264a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,121,249,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(232,121,249,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(232,121,249,0.045) 0 1px,transparent 1px 22px)}
-body[data-view=creators]{--sec-accent:#e879f9}
-#v-chat{--gold:#38bdf8;--gold-hi:#bae6fd;--gold-lo:#16658a;--panel:#0d141a;--line:#1f3a4a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(56,189,248,0.16),transparent 70%),radial-gradient(rgba(56,189,248,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-body[data-view=chat]{--sec-accent:#38bdf8}
-#v-messages{--gold:#818cf8;--gold-hi:#c7cbfd;--gold-lo:#3d44a0;--panel:#11121c;--line:#2b2e4d;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(129,140,248,0.16),transparent 70%),radial-gradient(rgba(129,140,248,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
-body[data-view=messages]{--sec-accent:#818cf8}
-#v-ads{--gold:#f59e0b;--gold-hi:#fcd38a;--gold-lo:#8f5a05;--panel:#18130a;--line:#45341a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(245,158,11,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(245,158,11,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(245,158,11,0.045) 0 1px,transparent 1px 44px)}
-body[data-view=ads]{--sec-accent:#f59e0b}
-#v-promote{--gold:#fb7185;--gold-hi:#fecdd3;--gold-lo:#9b2b3a;--panel:#1a1012;--line:#4a2429;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(251,113,133,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(251,113,133,0.045) 0 4deg,transparent 4deg 14deg)}
-body[data-view=promote]{--sec-accent:#fb7185}
-#v-live{--gold:#ff3b4f;--gold-hi:#ffadb6;--gold-lo:#9b1a28;--panel:#1b0e10;--line:#4d1f25;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(255,59,79,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(255,59,79,0.045) 0 2px,transparent 2px 6px)}
-body[data-view=live]{--sec-accent:#ff3b4f}
-#v-predict{--gold:#a78bfa;--gold-hi:#ddd6fe;--gold-lo:#5b3fb0;--panel:#13111c;--line:#30294d;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(167,139,250,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(167,139,250,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(167,139,250,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(255,255,255,0.35),transparent) 0 0/240px 240px}
-body[data-view=predict]{--sec-accent:#a78bfa}
-#v-jobs{--gold:#60a5fa;--gold-hi:#c3dcfd;--gold-lo:#245c9e;--panel:#0e131b;--line:#22334a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(96,165,250,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(96,165,250,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(96,165,250,0.045) 0 1px,transparent 1px 44px)}
-body[data-view=jobs]{--sec-accent:#60a5fa}
-#v-legal{--gold:#93b4ff;--gold-hi:#d6e2ff;--gold-lo:#3f5a9c;--panel:#0f131c;--line:#26324a;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(147,180,255,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(147,180,255,.045) 0 1px,transparent 1px 30px)}
-body[data-view=legal]{--sec-accent:#93b4ff}
-body[data-view=mwtv]{--sec-accent:#ff3b4f}
+#v-services{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 44px)}
+body[data-view=services]{--sec-accent:#d4a843}
+#v-shop{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.18),transparent 70%),repeating-linear-gradient(45deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 22px)}
+body[data-view=shop]{--sec-accent:#d4a843}
+#v-community{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),radial-gradient(rgba(201,152,47,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=community]{--sec-accent:#d4a843}
+#v-radio{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),repeating-radial-gradient(circle at 50% -10%,rgba(240,207,120,0.07) 0 1px,transparent 1px 34px)}
+body[data-view=radio]{--sec-accent:#d4a843}
+#v-clips{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(184,137,46,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(184,137,46,0.045) 0 1px,transparent 1px 22px)}
+body[data-view=clips]{--sec-accent:#d4a843}
+#v-studio{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(90deg,rgba(212,168,67,0.045) 0 6px,transparent 6px 18px)}
+body[data-view=studio]{--sec-accent:#d4a843}
+#v-books{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 30px),radial-gradient(ellipse at 50% 120%,rgba(232,193,90,0.18),transparent 60%)}
+body[data-view=books]{--sec-accent:#d4a843}
+#v-friends{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),radial-gradient(rgba(201,152,47,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=friends]{--sec-accent:#d4a843}
+#v-dating{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),radial-gradient(circle at 15% 30%,rgba(240,207,120,0.1),transparent 30%),radial-gradient(circle at 85% 60%,rgba(240,207,120,0.08),transparent 30%)}
+body[data-view=dating]{--sec-accent:#d4a843}
+#v-videos{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(184,137,46,0.045) 0 2px,transparent 2px 6px)}
+body[data-view=videos]{--sec-accent:#d4a843}
+#v-preach{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(212,168,67,0.045) 0 4deg,transparent 4deg 14deg)}
+body[data-view=preach]{--sec-accent:#d4a843}
+#v-markets{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(232,193,90,0.07) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgba(232,193,90,0.045) 0 1px,transparent 1px 36px)}
+body[data-view=markets]{--sec-accent:#d4a843}
+#v-coin{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(201,152,47,0.045) 0 4deg,transparent 4deg 14deg)}
+body[data-view=coin]{--sec-accent:#d4a843}
+#v-world{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(240,207,120,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(240,207,120,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(240,207,120,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(240,207,120,0.35),transparent) 0 0/240px 240px}
+body[data-view=world]{--sec-accent:#d4a843}
+#v-games{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(184,137,46,0.045) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(184,137,46,0.045) 0 2px,transparent 2px 16px)}
+body[data-view=games]{--sec-accent:#d4a843}
+#v-creators{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(45deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(212,168,67,0.045) 0 1px,transparent 1px 22px)}
+body[data-view=creators]{--sec-accent:#d4a843}
+#v-chat{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),radial-gradient(rgba(232,193,90,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=chat]{--sec-accent:#d4a843}
+#v-messages{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),radial-gradient(rgba(201,152,47,0.07) 1.2px,transparent 1.6px) 0 0/26px 26px}
+body[data-view=messages]{--sec-accent:#d4a843}
+#v-ads{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(240,207,120,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(240,207,120,0.045) 0 1px,transparent 1px 44px)}
+body[data-view=ads]{--sec-accent:#d4a843}
+#v-promote{--gold:#b8892e;--gold-hi:#e9d9a6;--gold-lo:#6e5218;--panel:#120e06;--line:#332a14;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(184,137,46,0.16),transparent 70%),repeating-conic-gradient(from 0deg at 50% -5%,rgba(184,137,46,0.045) 0 4deg,transparent 4deg 14deg)}
+body[data-view=promote]{--sec-accent:#d4a843}
+#v-live{--gold:#d4a843;--gold-hi:#f0cf78;--gold-lo:#8c6d26;--panel:#151208;--line:#3a2f16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(212,168,67,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(212,168,67,0.045) 0 2px,transparent 2px 6px)}
+body[data-view=live]{--sec-accent:#d4a843}
+#v-predict{--gold:#e8c15a;--gold-hi:#ffe9a8;--gold-lo:#9a7414;--panel:#171208;--line:#453716;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(232,193,90,0.16),transparent 70%),radial-gradient(1.4px 1.4px at 20% 30%,rgba(232,193,90,0.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(232,193,90,0.45),transparent),radial-gradient(1.2px 1.2px at 40% 80%,rgba(232,193,90,0.4),transparent),radial-gradient(1px 1px at 85% 65%,rgba(232,193,90,0.35),transparent) 0 0/240px 240px}
+body[data-view=predict]{--sec-accent:#d4a843}
+#v-jobs{--gold:#c9982f;--gold-hi:#f7e3a1;--gold-lo:#7c5a14;--panel:#141007;--line:#3d2f12;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(201,152,47,0.16),transparent 70%),repeating-linear-gradient(0deg,rgba(201,152,47,0.045) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(201,152,47,0.045) 0 1px,transparent 1px 44px)}
+body[data-view=jobs]{--sec-accent:#d4a843}
+#v-legal{--gold:#f0cf78;--gold-hi:#fff3c7;--gold-lo:#a7801f;--panel:#18130a;--line:#4a3c16;--sec-bg:radial-gradient(ellipse 80% 420px at 50% 0,rgba(240,207,120,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(240,207,120,.045) 0 1px,transparent 1px 30px)}
+body[data-view=legal]{--sec-accent:#d4a843}
+body[data-view=mwtv]{--sec-accent:#d4a843}
+
+/* Jophiel: pictures, type, finish */
+::selection{background:#d4a843;color:#0b0a08}
+img{max-width:100%;height:auto}
+section.view img{object-position:center 20%}
+:focus-visible{outline:2px solid #f0cf78;outline-offset:2px}
+.section-head h2,h1{font-family:var(--display);letter-spacing:.02em}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.home-card,.card{border-color:rgba(212,168,67,.28)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <style>
 /* Members-only gate */
@@ -269,8 +281,8 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
 @media(max-width:640px){#v-home .hero{padding:28px 16px;border-radius:20px}.mw-launchpad-head{display:block}.mw-launchpad-head>p{margin-top:10px}.mw-path-grid{grid-template-columns:1fr}.mw-path{display:grid;grid-template-columns:92px 1fr}.mw-path-art{height:100%;min-height:148px;border-bottom:0;border-right:1px solid rgba(216,180,90,.16)}.mw-path-art:before{width:50px;height:50px}.mw-path-art:after{width:34px;height:34px}.mw-path-copy{padding:14px}.mw-path-copy b{font-size:18px}#v-legal .lg-fee-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mw-path{transition:none}.mw-path:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="css/lux.css?v=1799100100">
-<link rel="stylesheet" href="css/lux-fx.css?v=1799100100">
+<link rel="stylesheet" href="css/lux.css?v=1802800100">
+<link rel="stylesheet" href="css/lux-fx.css?v=1802800100">
 <script>
 /* FIRST PAINT FOLLOWS THE LINK (instant-on, 2026-11-02): every view ships
  * hidden except the Book (community — the home page since the owner made
@@ -296,6 +308,125 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
   document.head.appendChild(st);
 }catch(_){} })();
 </script>
+<style id="mw-defect-fix-18010">
+/* Jophiel/Haniel strict black-gold: no cyan/green/rainbow, contained MWTV, no overlap */
+html,body{overflow-x:hidden!important;max-width:100vw}
+#dj-band{max-width:min(980px,100vw)!important;margin:0 auto!important;padding:8px 12px 4px!important;box-sizing:border-box!important;position:relative;z-index:1}
+.mn-bar{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important;justify-content:space-between!important}
+.mn-bar span{flex:1 1 auto;min-width:0}
+.mn-bar button{flex:0 1 auto;min-height:44px}
+#dj-band .vstage{position:relative!important;width:100%!important;max-width:100%!important;aspect-ratio:16/9!important;height:auto!important;max-height:min(56.25vw,500px)!important;overflow:hidden!important;background:#000!important;border:2px solid #d4af37!important;border-radius:16px!important;box-shadow:0 0 0 4px #0a0602,0 18px 50px rgba(0,0,0,.6)!important;box-sizing:border-box!important;clear:both}
+#mn-video,#mn-vposter,#mn-vposter img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#000!important}
+#mn-tv-status{position:static!important;display:block!important;margin:6px 2px 0!important;padding:2px 4px!important;background:transparent!important;border:0!important;max-width:100%!important;white-space:normal!important;font-size:11px!important;font-weight:700!important;letter-spacing:.02em!important;color:#c9a84c!important;text-align:left!important}
+.mn-chipcol,.mn-chip{display:none!important}
+/* JOIN / auth modal never overflows the phone */
+dialog{width:min(480px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;margin:auto!important;padding:clamp(16px,4vw,26px)!important;box-sizing:border-box!important}
+dialog form{min-width:0!important}
+dialog input,dialog select,dialog textarea,dialog button{max-width:100%!important;box-sizing:border-box!important}
+dialog .field{min-width:0!important}
+#auth-dialog .fb-btn{width:100%;white-space:normal}
+/* nav never cut: header wraps clean, bottom tabs fit, radio dock above tabs */
+header.bar .bar-in{flex-wrap:wrap!important;min-width:0!important}
+header.bar .brand{min-width:0!important;flex:1 1 auto!important}
+header.bar .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.bar nav.tabs{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;max-width:100%}
+.authbar{flex:none!important;display:flex;gap:6px}
+.apptab{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.apptab a,.apptab button{min-width:0!important;font-size:10px!important;padding:2px 1px!important;overflow:hidden;text-overflow:ellipsis}
+#mw-entry-radio{position:relative!important;overflow:hidden!important;flex:1 1 140px!important;min-width:0!important}#mw-entry-radio #ld-embed{display:none!important}#mw-radio-audio{position:absolute!important;width:1px!important;height:1px!important;opacity:.01!important;pointer-events:none!important}
+/* strict palette guards */
+.online-chip::before{background:#e8c15a!important;box-shadow:0 0 6px #e8c15a!important}
+#v-games{background:radial-gradient(90% 50% at 50% -5%,rgba(232,193,90,.22),transparent 70%),#020100!important}
+@media(max-width:640px){#dj-band{padding:6px 8px 2px!important}.mn-bar button{padding:9px 11px!important;font-size:12.5px!important}header.bar .authbar .btn{padding:7px 10px!important;font-size:12px!important}}
+@keyframes mw-song-scroll{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(calc(-100% + 120px))}}#mw-entry-txt{display:inline-block;max-width:none!important;overflow:visible!important;text-overflow:clip!important;animation:mw-song-scroll 9s linear infinite alternate}
+</style>
+<style id="mw-responsive-tv">
+/* 18019: phone/tablet/desktop/TV fit + GUIDE/bottom-bar overlap fix. Black/gold only. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip!important;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+video,iframe{height:auto}
+section.view{max-width:100%}
+.wrap{max-width:min(1240px,100%);margin-inline:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:max(16px,1em)}
+/* header brand never cut */
+header.bar{gap:8px;flex-wrap:nowrap}
+header.bar .brand,header.bar>a:first-child{min-width:0;flex:0 1 auto;overflow:hidden}
+@media(max-width:640px){
+ header.bar{padding-inline:8px}
+ header.bar .btn,header.bar button{padding:7px 10px;font-size:12px;white-space:nowrap}
+ #fb-tabs{overflow-x:auto;scrollbar-width:none}
+ .mn-row{display:block!important}
+ .mn-stage,#mn-stage{width:100%!important;max-width:100%!important}
+ .mn-chip,.mn-chipcol{max-width:100%}
+ #tw-bar{flex-wrap:wrap!important;max-width:100%}
+ #tw-bar .btn{flex:0 1 auto}
+}
+/* compact radio pill: title scrolls right-to-left, never clipped by button */
+#mw-entry-radio{min-width:0!important}
+#mw-entry-txt{display:inline-block;overflow:hidden;text-overflow:clip;animation:mwTitleScroll 9s linear infinite alternate}
+@keyframes mwTitleScroll{from{transform:translateX(0)}to{transform:translateX(min(0px,calc(120px - 100%)))}}
+@media(prefers-reduced-motion:reduce){#mw-entry-txt{animation:none}}
+/* GUIDE owns its clicks: bar above stage overlays, panel above bottom bars */
+#tw-shell{max-width:100dvw}
+#tw-stagebox{z-index:1}
+#tw-bar{position:relative;z-index:80;background:rgba(8,6,3,.92)}
+#tw-guidebtn,#tw-sound{position:relative;z-index:81;pointer-events:auto!important}
+#tw-guide{z-index:90!important;max-height:min(62dvh,560px);overflow-y:auto;overscroll-behavior:contain;left:10px;right:10px;bottom:calc(var(--tabbar,0px) + 76px)}
+#tw-share{z-index:91!important;max-height:70dvh;overflow-y:auto}
+/* bottom bars / popups / fabs: one stack, no overlap, content clears them */
+body{padding-bottom:calc(var(--tabbar,0px) + env(safe-area-inset-bottom,0px))}
+body:has(#dj-rbar:not([hidden])){padding-bottom:calc(var(--tabbar,0px) + 72px + env(safe-area-inset-bottom,0px))}
+#v-vod .wrap{padding-bottom:calc(var(--tabbar,0px) + 150px)!important}
+#dj-rbar{max-width:100dvw;overflow:hidden}
+#dj-rbar>*{min-width:0}
+#mw-jarvis-fab{right:14px!important;bottom:calc(var(--tabbar,0px) + 84px)!important;filter:none!important;box-shadow:0 0 0 2px rgba(212,168,67,.8),0 8px 24px rgba(0,0,0,.6)!important}
+#ai-fab{right:16px!important;bottom:calc(var(--tabbar,0px) + 16px)!important}
+body:has(#dj-rbar:not([hidden])) #ai-fab{bottom:calc(var(--tabbar,0px) + 84px)!important}
+body:has(#dj-rbar:not([hidden])) #mw-jarvis-fab{bottom:calc(var(--tabbar,0px) + 152px)!important}
+@media(max-width:640px){#mw-jarvis-fab{width:48px!important;height:48px!important}#ai-fab{width:48px!important;height:48px!important}}
+dialog,.modal,[role="dialog"]{max-width:calc(100dvw - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto}
+#announce{max-width:100dvw}
+/* focus visible everywhere (keyboard + controller) */
+:focus{outline:none}
+:focus-visible,body.mw-gamepad :focus{outline:3px solid #f0cf78!important;outline-offset:2px;border-radius:6px;box-shadow:0 0 0 5px rgba(212,168,67,.35)!important}
+/* tablet */
+@media(min-width:641px) and (max-width:1100px){
+ .wrap{max-width:100%;padding-inline:18px}
+ #tw-bar{flex-wrap:wrap}
+}
+/* desktop + 10-foot TV / Xbox Edge */
+@media(min-width:1600px){
+ body{font-size:19px}
+ .wrap{max-width:1560px}
+ .btn,button{min-height:48px}
+}
+body.tv-mode{font-size:20px;padding-inline:2.5vw}
+body.tv-mode .wrap{max-width:1680px}
+body.tv-mode .btn,body.tv-mode button,body.tv-mode a{min-height:52px}
+body.tv-mode :focus{outline-width:4px!important;transform:scale(1.03)}
+body.tv-mode #mw-jarvis-fab,body.tv-mode #ai-fab{display:none!important}
+</style>
+<style id="mw-header-fit-18022">
+/* 18022: full brand name fits phone header; owner Edit pill never covers it */
+header.bar .brand b{overflow:visible!important;text-overflow:clip!important}
+@media(max-width:760px){
+ header.bar .bar-in{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important;padding-inline:8px!important;min-width:0!important}
+ header.bar .brand{display:flex!important;align-items:center!important;gap:6px!important;flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+ header.bar .brand svg{width:30px!important;height:30px!important;flex:0 0 30px!important}
+ header.bar .brand>span{min-width:0!important}
+ header.bar .brand b{display:block!important;font-size:clamp(11px,3.45vw,14px)!important;letter-spacing:0!important;line-height:1.05!important;white-space:nowrap!important}
+ header.bar .brand small{display:none!important}
+ header.bar #online-chip{display:none!important}
+ header.bar #hdr-right{flex:0 0 auto!important;margin-left:0!important;gap:5px!important}
+ header.bar .authbar{flex:0 0 auto!important}
+ header.bar .authbar .btn{padding:6px 8px!important;font-size:11px!important;white-space:nowrap!important}
+ header.bar #hdr-menu{padding:6px 8px!important;margin-left:0!important;font-size:15px!important}
+ #mw-fab{top:auto!important;bottom:calc(var(--tabbar,60px) + 12px)!important;left:10px!important;right:auto!important;transform:none!important}
+}
+@media(max-width:360px){header.bar .brand svg{width:26px!important;height:26px!important;flex-basis:26px!important}header.bar .authbar .btn{padding-inline:6px!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#v-home">Skip to content</a>
@@ -427,14 +558,14 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
     <h1 id="en-title">MEECHIE'S WORLD</h1>
     <p class="en-sub">INC • CONSCIENTIA</p>
     <p class="en-tag">Enter. The station is live.</p>
-    <button class="btn" id="en-go" type="button">▶ ENTER MEECHIE'S WORLD</button>
+    <button class="btn" id="en-go" type="button" disabled>LOADING THE STATION…</button>
     <button class="en-mute" id="en-mute" type="button">Enter without sound</button>
   </div>
 </div>
 <script>
 /* Show the Enter screen once per visit, before the page paints behind it */
 (function(){ var seen=false; try{ seen=sessionStorage.getItem("mw_entered")==="1"; }catch(_){}
-  if(!seen && (location.hash||"")!=="#mwtv"){ var e=document.getElementById("enter"); if(e){ e.hidden=false; document.documentElement.style.overflow="hidden"; } } })();
+  if(!seen && (location.hash||"")!=="#mwtv"){ var e=document.getElementById("enter"); if(e){ e.hidden=false; document.documentElement.style.overflow="hidden"; } } setTimeout(function(){var b=document.getElementById("en-go"); if(b&&b.disabled){b.disabled=false;b.textContent="▶ ENTER MEECHIE'S WORLD";}},8000); })();
 </script>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt-title" hidden>
@@ -445,7 +576,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
     <form id="gt-form" autocomplete="on">
       <div class="gt-field" id="gt-name-f"><label for="gt-name">Your name</label><input id="gt-name" name="name" maxlength="30" autocomplete="nickname" placeholder="What should we call you?"></div>
       <div class="gt-field"><label for="gt-email">Email</label><input id="gt-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="gt-field"><label for="gt-pass">Password <small>(8+ characters)</small></label><input id="gt-pass" name="password" type="password" minlength="6" autocomplete="new-password" required></div>
+      <div class="gt-field"><label for="gt-pass">Password <small>(8+ characters)</small></label><input id="gt-pass" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
       <p class="gt-msg" id="gt-msg" aria-live="polite"></p>
       <button class="btn" type="submit" id="gt-go">Create my free account</button>
       <button class="btn fb-btn" type="button" id="gt-fb" hidden>Continue with Facebook</button>
@@ -493,17 +624,17 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
       <svg aria-hidden="true"><use href="#emblem"/></svg>
       <span><b>MEECHIE'S WORLD</b><small>INC • CONSCIENTIA</small></span>
     </a>
-    <span id="online-chip" class="online-chip" hidden>🟢 <b id="online-n">0</b>&nbsp;online</span>
+    <span id="online-chip" class="online-chip" hidden><b id="online-n">0</b>&nbsp;online</span>
     <nav class="tabs" aria-label="Sections">
       <a href="#community" data-go="community">Home</a>
-      <a href="#shop" data-go="shop">🛍️ Shop</a>
-      <a href="#radio" data-go="radio">📻 Suno Radio</a>
-      <a href="#dj" data-go="dj">🎛️ DJ Setup</a>
-      <a href="#mwtv" data-go="mwtv">📺 MW TV</a>
+      <a href="#shop" data-go="shop">Shop</a>
+      <a href="#radio" data-go="radio">Grant Boy Records Radio</a>
+      <a href="#dj" data-go="dj">DJ Setup</a>
+      <a href="#mwtv" data-go="mwtv">MW TV</a>
       <a href="#services" data-go="services">Services</a>
       <a href="#contact" data-go="contact">Contact</a>
     </nav>
-    <div class="authbar" id="authbar"><button class="btn sm" type="button" data-auth="signup">Join free</button></div>
+    <div class="authbar" id="authbar"><button class="btn ghost sm" type="button" data-auth="signin">Sign in</button> <button class="btn sm" type="button" data-auth="signup">Join free</button></div>
   </div>
 </header>
 <div class="announce" id="host-live" hidden><div class="wrap"><span class="live-dot"></span><p><b>MEECHIE IS LIVE</b><span id="host-live-title"></span></p><a class="btn" id="host-live-link" href="#" target="_blank" rel="noopener">Watch now</a></div></div>
@@ -520,17 +651,121 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
      TV poster slate. Everything master — the video mix, a screen
      share, the camera, an uploaded screen video — goes through this
      one screen, and the radio is the master sound. -->
+<style id="master-tv-fix">
+#dj-band{max-width:980px;margin:0 auto;padding:8px 12px 4px;box-sizing:border-box}
+#dj-mini{max-width:100%}
+.mn-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:space-between;padding:8px 2px;font-weight:900;letter-spacing:.04em}.mn-bar>span{flex:1 1 100%;min-width:0}#mn-snd{flex:1 1 100%}#mn-pop{flex:0 1 auto}
+.mn-bar button{border:1px solid rgba(216,180,90,.7);background:#171106;color:#f4d98a;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer}
+.mn-row{display:block}
+#dj-band .vstage{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;max-height:min(52vw,500px);overflow:hidden;background:#000;border:1px solid rgba(216,180,90,.55);border-radius:16px;box-sizing:border-box}
+@media(max-width:640px){#dj-band{padding:6px 8px 2px}#dj-band .vstage{max-height:52vw;border-radius:12px}.mn-bar{font-size:13px}.mn-bar button{padding:9px 11px;font-size:13px}}
+#mn-video,#mn-vposter,#mn-vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#mn-video{z-index:2}
+#mn-vposter{z-index:1}
+#dj-band .vstage.is-playing #mn-vposter{display:none}
+#mn-tv-status{position:static;display:block;margin:6px 2px 0;padding:2px 4px;color:#c9a84c;font:700 11px system-ui,sans-serif;white-space:normal}
+#mn-play{position:absolute;inset:0;z-index:4;display:grid;place-items:center;border:0;background:rgba(0,0,0,.28);color:#fff;font:900 20px system-ui,sans-serif;cursor:pointer}
+#mn-play[hidden]{display:none}
+#dj-band .vslot,#mw-camov{display:none!important}
+</style>
 <div id="dj-band"><div id="dj-mini">
-  <div class="mn-bar"><span>📺 MASTER — LIVE VIDEO</span><button type="button" id="mn-snd" aria-label="Master screen sound on or off" aria-pressed="false">🔇 SOUND OFF</button><button type="button" id="mn-pop" aria-label="Pop the master screen out big on MW TV">📺 MW TV</button></div>
+  <div class="mn-bar"><span>MW TV — NOW PLAYING</span><button type="button" id="mn-snd" aria-label="TV sound on or off" aria-pressed="false">TV SOUND OFF — tap for sound</button><button type="button" id="mn-pop" aria-label="Open MW TV fullscreen">OPEN MW TV</button></div>
   <div class="mn-row">
     <aside class="mn-chip mn-chip-l" id="mn-chip-l" hidden></aside>
-    <div class="vstage"><div class="vslot" id="mn-vs1"></div><div class="vslot" id="mn-vs2"></div><div class="vposter" id="mn-vposter"><img src="/img/tv-poster-1080.webp?v=1796323028" srcset="/img/tv-poster-640.webp?v=1796323028 640w, /img/tv-poster-1080.webp?v=1796323028 1080w" sizes="100vw" alt="Meechie's World TV" loading="lazy" decoding="async" width="1080" height="608"></div><div id="mn-tvprog" hidden></div><div class="mw-camov" id="mw-camov" hidden><img id="mw-camov-img" alt="" draggable="false" loading="lazy" decoding="async"><span class="mw-camov-tag">📷 MEECHIE</span><button type="button" id="mw-camov-x" aria-label="Hide the camera square">✕</button></div></div>
+    <div class="vstage" id="mn-stage"><div class="vslot" id="mn-vs1"></div><div class="vslot" id="mn-vs2"></div><div class="vposter" id="mn-vposter"><img src="/img/tv-poster-1080.webp?v=1796323028" srcset="/img/tv-poster-640.webp?v=1796323028 640w, /img/tv-poster-1080.webp?v=1796323028 1080w" sizes="(max-width:980px) 100vw, 980px" alt="Meechie's World TV" loading="lazy" decoding="async" width="1080" height="608"></div><video id="mn-video" poster="/img/tv-poster-1080.webp?v=1796323028" playsinline muted loop preload="metadata" aria-label="MW TV video playing"><source src="/media/the-world-gone-be.mp4" type="video/mp4"></video><button type="button" id="mn-play" hidden>▶ PLAY TV</button><div id="mn-tvprog" hidden></div><div class="mw-camov" id="mw-camov" hidden><img id="mw-camov-img" alt="" draggable="false" loading="lazy" decoding="async"><span class="mw-camov-tag">MEECHIE</span><button type="button" id="mw-camov-x" aria-label="Hide the camera square">✕</button></div></div>
+<div id="mn-tv-status" role="status">▶ MW TV loading… Grant Boy Records radio is the sound</div>
+<script>
+(function(){"use strict";
+var v=document.getElementById("mn-video"),stage=document.getElementById("mn-stage"),snd=document.getElementById("mn-snd"),pop=document.getElementById("mn-pop"),playBtn=document.getElementById("mn-play"),status=document.getElementById("mn-tv-status");
+if(!v||!stage)return;
+var radioWas=false,tvSound=false;
+function setStatus(){status.textContent=tvSound?"MW TV PLAYING WITH TV SOUND — radio paused":"▶ MW TV PLAYING — Grant Boy Records radio is the sound";}
+function tryPlay(){if(["#mwtv","#dj"].includes(location.hash)){v.pause();return;}
+ var pr=v.play();if(pr&&pr.catch)pr.catch(function(){playBtn.hidden=false;status.textContent="▶ Tap PLAY TV to start the show";});}
+v.addEventListener("playing",function(){stage.classList.add("is-playing");playBtn.hidden=true;setStatus();});
+v.addEventListener("pause",function(){if(!["#mwtv","#dj"].includes(location.hash)&&!document.hidden){/* keep poster hidden once started */}});
+v.addEventListener("error",function(){stage.classList.remove("is-playing");playBtn.hidden=false;status.textContent="MW TV video failed to load — tap OPEN MW TV";},true);
+playBtn.addEventListener("click",function(){playBtn.hidden=true;tryPlay();});
+stage.addEventListener("click",function(e){if(e.target===playBtn)return;if(v.paused)tryPlay();});
+snd.addEventListener("click",function(){
+ tvSound=!tvSound;snd.setAttribute("aria-pressed",String(tvSound));
+ if(tvSound){radioWas=!!(window.MW_LIVE_DECKS&&MW_LIVE_DECKS.isPlaying&&MW_LIVE_DECKS.isPlaying());if(radioWas)MW_LIVE_DECKS.pause("tv");v.muted=false;v.volume=1;snd.textContent="TV SOUND ON — tap to mute";tryPlay();}
+ else{v.muted=true;snd.textContent="TV SOUND OFF — tap for sound";if(radioWas&&window.MW_LIVE_DECKS)MW_LIVE_DECKS.start();radioWas=false;}
+ setStatus();});
+pop.addEventListener("click",function(){if(location.hash==="#mwtv"){dispatchEvent(new HashChangeEvent("hashchange"));}else{location.hash="#mwtv";}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tryPlay();});
+addEventListener("hashchange",function(){setTimeout(tryPlay,50);});
+var en=document.getElementById("en-go");if(en)en.addEventListener("click",function(){setTimeout(tryPlay,50);});
+window.MW_MASTER_TV={video:v,play:tryPlay,isPlaying:function(){return !v.paused&&!v.ended;},tvSound:function(){return tvSound;},muteForRadio:function(){if(tvSound){tvSound=false;radioWas=false;v.muted=true;snd.textContent="TV SOUND OFF — tap for sound";snd.setAttribute("aria-pressed","false");setStatus();}}};
+tryPlay();
+})();
+</script>
     <aside class="mn-chipcol"><button type="button" class="mn-rqbtn" data-rqopen="mn" aria-label="Request a song — Meechie AI finds the video">🎤</button><div class="mn-chip mn-chip-p" id="mn-chip-p" hidden></div></aside>
   </div>
   <div class="mn-rqwrap"><span class="rq-mystat" id="mn-mystat"></span><div class="rq-form2" id="mn-rqform" hidden><div class="dj-search"><input type="text" id="mn-rq-song" maxlength="100" placeholder="Type a song — Meechie AI finds the video" aria-label="Song to request"><input type="text" id="mn-rq-shout" maxlength="140" placeholder="Shout-out (optional) — it shows when your song plays" aria-label="Shout-out"></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm" type="button" data-rqgo="mn">🎵 Request it</button><small class="muted">One request at a time. It joins the DJ queue and plays right after the current song — and its video takes the screen.</small></div><div class="rq-results" id="mn-rqres"></div></div></div>
 </div></div>
 
 <main>
+<section class="view" data-theme="community" id="v-community">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Meechie's World</p><h2>Meechie's Book</h2></div>
+      <p class="muted">Post photos, talk with each other, and follow Malik's 16 official AI angels — each with their own profile. Free for every member.</p>
+    </div>
+        <div class="live-strip" id="live-strip" hidden></div>
+    <div class="grid-2">
+      <div>
+        <div class="card" id="join-card" hidden>
+          <div class="gate">
+            <h3 style="font-size:22px">Join Meechie's World free</h3>
+            <p class="muted" style="margin:0">Pick the name people will see. You can post, comment, chat, and list ads as soon as you join.</p>
+            <ol class="steps">
+              <li id="st-1" class="done">Signed in</li>
+              <li id="st-2">Choose your handle</li>
+              <li>Face verification (launch build)</li>
+            </ol>
+            <form id="join-form" class="gate">
+              <div class="field"><label for="j-handle">Handle</label><input type="text" id="j-handle" maxlength="30" placeholder="e.g. KingOfFayette" required></div>
+              <div class="field"><label for="j-bio">What do you do? (optional)</label><input type="text" id="j-bio" maxlength="90" placeholder="Barber, artist, cook, small business..."></div>
+              <div class="field"><label for="j-photo">Profile photo (required — no blank profile pictures here)</label><span class="btn ghost sm file-btn">📷 Add your photo<input type="file" id="j-photo" accept="image/*" aria-label="Add your profile photo"></span> <img id="j-preview" class="preview-img" alt="Your profile photo" hidden loading="lazy" decoding="async"></div>
+              <button class="btn" type="submit">Join free</button>
+            </form>
+          </div>
+        </div>
+        <div class="card" id="daily-card" hidden></div>
+        <div class="card composer" id="composer" hidden>
+          <div class="field"><label for="p-text">Share something with the community</label><textarea id="p-text" maxlength="2000" placeholder="What's on your mind?"></textarea></div>
+          <img id="p-preview" class="preview-img" alt="Photo to post" hidden loading="lazy" decoding="async">
+          <div class="vid-pick" id="p-vwrap" hidden><video id="p-vprev" controls playsinline muted></video><small class="muted" id="p-vinfo"></small><div class="vid-bar"><i id="p-vbar"></i></div><button class="act" type="button" id="p-vclear" style="justify-self:start">Remove video</button></div>
+          <label id="announce-opt" hidden style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--gold-hi)"><input type="checkbox" id="p-announce" aria-label="Send to everybody as an announcement (banner on every page)"> Send to everybody as an announcement (banner on every page)</label>
+          <div class="row">
+            <span style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn ghost sm file-btn">Add photo<input type="file" id="p-photo" accept="image/*" aria-label="Add photo"></span><span class="btn ghost sm file-btn">Add video<input type="file" id="p-video" accept="video/*" aria-label="Add video"></span></span>
+            <button class="btn" id="p-post" type="button">Post</button>
+          </div>
+          <small class="muted">Video not attaching on your phone? <a href="/post-video">Use the simple video poster</a>.</small>
+        </div>
+        <div class="empty" id="signed-out" hidden>
+          <h3>Join the community</h3>
+          <p>Create your free account to post, chat, play, and design.</p><button class="btn" type="button" data-auth="signup" style="margin-top:12px">Join free</button> <button class="btn ghost" type="button" data-auth="signin" style="margin-top:12px">Sign in</button>
+        </div>
+        <div class="feed" id="feed">
+          <div class="empty" id="feed-empty" hidden><h3>The feed is ready</h3><p>New posts appear here live. Be the first to post a photo or say hello.</p></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card" id="me-card" hidden>
+          <h3>YOUR PROFILE</h3>
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="avatar" id="me-av">?</span><div style="min-width:0"><b id="me-handle"></b> <button class="act" type="button" data-myprofile style="margin-left:4px">👤 View my profile</button><br><small class="muted" id="me-gifts">0 gifts received</small></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" type="button" id="go-live">Go Live</button><button class="btn ghost sm" type="button" id="edit-profile">Edit profile &amp; shops</button></div>
+        </div>
+        <div class="card"><h3>RECENT GIFTS</h3><div class="gift-feed" id="gift-feed"><p class="muted" style="margin:0">Gifts members send each other show here.</p></div></div>
+        <div class="card"><h3>NEWEST MEMBERS</h3><div class="member-list" id="members"><p class="muted" style="margin:0;font-size:14px">Members show up here when they join.</p></div></div>
+        <div class="card"><h3>COMMUNITY RULES</h3><ul class="muted" style="margin:0;padding-left:18px;font-size:14px"><li>Real people only, one account each</li><li>No harassment or threats</li><li>No scams or illegal sales</li><li>Ads go on the Ad Board</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- HOME -->
 <section class="view" id="v-home" hidden>
   <style id="home2-styles">
@@ -636,7 +871,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
         <div class="inc">INC.</div>
         <div class="tag">Same Vision · Bigger Moves</div>
         <div class="pillars"><span>Business</span><span>Mindset</span><span>Wealth</span><span>Family</span><span>Community</span></div>
-        <div class="ctas"><a class="btn" href="#community" data-go="community">▶ Enter — Suno Plays</a><a class="btn ghost" href="#shop" data-go="shop">Shop the movement</a><a class="btn ghost" href="#services" data-go="services">Our services</a></div>
+        <div class="ctas"><a class="btn" href="#community" data-go="community">▶ Enter — Grant Boy Records Plays</a><a class="btn ghost" href="#shop" data-go="shop">Shop the movement</a><a class="btn ghost" href="#services" data-go="services">Our services</a></div>
       </div>
     </div>
     <a class="kids-hero" href="/kids-app/">
@@ -644,25 +879,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
       <span class="kh-copy"><span class="kh-pill">7 days free</span><b>🧒 Meechie's World for Kids</b><span class="kh-line">A little school in an app — lessons, movies &amp; Meechie Talks for babies, toddlers &amp; preschoolers.</span><span class="kh-go">Open the Kids app →</span></span>
     </a>
     <div class="home-live" id="home-live" hidden></div>
-    <div class="section-head home-jump-head">
-      <div><p class="eyebrow">Inside the platform</p><h2>Everything in one world</h2></div>
-      <p class="muted">Free to browse, free to join. Tap a card and step inside.</p>
-    </div>
-    <div class="home-jump-grid">
-      <a class="home-card" href="#radio" data-go="radio"><span class="hc-ico" aria-hidden="true">🎧</span><b>Suno Radio — 444 Songs</b><span class="hc-line">Automatic Malik &amp; The Angels, shuffle 24/7.</span></a>
-      <a class="home-card" href="#live" data-go="live"><span class="hc-ico" aria-hidden="true">📡</span><b>Go Live — Stream &amp; Watch</b><span class="hc-line">Go live from your own camera, or pull up a chair and watch.</span></a>
-      <a class="home-card" href="#games" data-go="games"><span class="hc-ico" aria-hidden="true">🎰</span><b>Coin Jackpot</b><span class="hc-line">Play the games, stack your coins, cash out real winnings.</span></a>
-      <a class="home-card" href="#shop" data-go="shop"><span class="hc-ico" aria-hidden="true">🛍️</span><b>Shop the Drop</b><span class="hc-line">Apparel and gear from the movement, new pieces first.</span></a>
-      <a class="home-card" href="#community" data-go="community"><span class="hc-ico" aria-hidden="true">📖</span><b>Meechie's Book</b><span class="hc-line">Post, talk, gift and build with the whole community.</span></a>
-      <a class="home-card" href="#tv" data-go="tv"><span class="hc-ico" aria-hidden="true">🎬</span><b>Cinema &amp; TV</b><span class="hc-line">16,000+ free movies: classics, horror, sci-fi and cartoons.</span></a>
-      <a class="home-card" href="#mwtv" data-go="mwtv"><span class="hc-ico" aria-hidden="true">📺</span><b>MW TV</b><span class="hc-line">Meechie's own TV station: his live screen, his camera and the music-video mix — fullscreen, nothing else.</span></a>
-      <a class="home-card" href="https://www.twitch.tv/meechiesworldinc" target="_blank" rel="noopener"><span class="hc-ico" aria-hidden="true">🎮</span><b>Meechie LIVE on Twitch</b><span class="hc-line">Watch the DJ sets live — follow the channel.</span></a>
-      <a class="home-card" href="#services" data-go="services"><span class="hc-ico" aria-hidden="true">🏠</span><b>We Remodel Houses</b><span class="hc-line">Kitchens, floors, paint and full home makeovers.</span></a>
-      <button type="button" class="home-card" data-ai-open><span class="hc-ico" aria-hidden="true">🤖</span><b>Ask Meechie AI</b><span class="hc-line">Questions about anything here, answered day or night.</span></button>
-      <a class="home-card" href="#amani" data-go="amani"><img class="hc-av" src="/img/amani.jpg" alt="Amani" loading="lazy" decoding="async" onerror="this.remove()" width="640" height="640"><b>Meet Amani</b><span class="hc-line">Malik's partner &amp; manager — she helps run this place. Talk to her.</span></a>
-      <div class="home-card"><span class="hc-ico" aria-hidden="true">📱</span><b>Get the Apps</b><span class="hc-line">Take Meechie's World with you.</span><span class="hc-links"><a href="/radio-app/">🎧 MW Radio app</a><a href="/ai-app/">🤖 Meechie AI app</a><a href="/apps/">📲 All the apps</a></span></div>
-    </div>
-    <div class="home-now" id="home-now" hidden>
+            <div class="home-now" id="home-now" hidden>
       <div class="home-now-block" id="home-now-air" hidden></div>
       <div class="home-now-block" id="home-now-online" hidden></div>
       <div class="home-now-block home-now-shop" id="home-now-shop" hidden></div>
@@ -742,7 +959,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
     <div class="bento" style="margin-top:56px">
       <a class="tile t-radio" href="#radio" data-go="radio">
         <div class="t-art"><div class="vinyl"></div><div class="arm"></div></div>
-        <div class="t-copy"><span class="pill live">● Live now</span><h3>Meechie's World Radio</h3><p>A 24/7 station where everybody hears the same song at the same moment. 444 Suno songs shuffle 24/7.</p><span class="go">Tune in →</span></div>
+        <div class="t-copy"><span class="pill live">● Live now</span><h3>Meechie's World Radio</h3><p>A 24/7 station where everybody hears the same song at the same moment. 444 Grant Boy Records songs shuffle 24/7.</p><span class="go">Tune in →</span></div>
       </a>
       <a class="tile t-world" href="#world" data-go="world">
         <div class="t-art world-art"><span class="w-moon"></span><span class="w-sky"></span><span class="w-floor"></span><span class="w-av a1"></span><span class="w-av a2"></span><span class="w-av a3"></span></div>
@@ -797,7 +1014,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
     </div>
     <p class="note">Legal Document Preparation provides document preparation and paralegal support only. Meechie's World Inc is not a law firm and does not give legal advice.</p>
 
-    <div style="margin-top:28px"><div class="card paybox" data-paybox hidden>
+    <div class="card" style="margin:24px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">🎵 Songs For Your Business — Like Malik</h3><p class="muted">Your business, your song. Jingle $350 · Custom song $250 · Commercial $150 · Radio sponsor $50/week · Business bundle $500 · Empire bundle $1,000. 50% deposit locks your spot.</p><p><a class="btn" href="mailto:meechiesworldinc@gmail.com?subject=Song%20for%20my%20business&body=Business%20name%3A%0APhone%3A%0AWhat%20you%20want%20(jingle%2Fsong%2Fcommercial%2Fsponsor)%3A">Get my song →</a> <a class="btn ghost" href="tel:+13019881469">Call (301) 988-1469</a> <a class="btn ghost" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Deposit $islamicpay</a></p></div><div style="margin-top:28px"><div class="card paybox" data-paybox hidden>
       <h3 style="font-size:22px">Pay Meechie's World</h3>
       <p class="muted" style="margin:6px 0 14px">Pay securely by card, Apple Pay, Google Pay, or Cash App Pay. Checkout is handled by Stripe. We never see your card number.</p>
       <div class="pay-row"><a class="btn pay-btn" data-pay="deposit" href="#" hidden>Pay $50 deposit</a><a class="btn ghost pay-btn" data-pay="custom" href="#" hidden>Pay an invoice or quote</a></div>
@@ -821,7 +1038,11 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
       <div><p class="eyebrow">Official merch</p><h2>Meechie's World Merch</h2></div>
       <p class="muted">Bold. Fearless. Unapologetic. Every piece is printed on demand and shipped to you. Tap a product to see sizes and order.</p>
     </div>
-    <div id="mw-luxury-shop"></div>
+    <div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></p></div><div id="mw-luxury-shop"></div>
+<script src="js/shop-catalog-data.js?v=1802800100"></script>
+<script src="js/shop-luxury.js?v=1802800100"></script>
+<script>/* Shop guard: if catalog script was cached/blocked, retry once fresh; never crown placeholders. */
+(function(){function ok(){var r=document.getElementById("mw-luxury-shop");return r&&r.querySelector(".mwl-card img")}function retry(){if(ok())return;var a=document.createElement("script");a.src="js/shop-catalog-data.js?v=1802800000&r="+Date.now();a.onload=function(){var b=document.createElement("script");b.src="js/shop-luxury.js?v=1802800000&r="+Date.now();document.body.appendChild(b)};document.body.appendChild(a)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(retry,800)});else setTimeout(retry,800);addEventListener("hashchange",function(){if(location.hash==="#shop")setTimeout(retry,300)});})();</script>
     <div class="shop-grid" id="shop-grid" hidden><div class="empty">Loading the latest drop...</div></div>
     <div style="display:flex;justify-content:center;margin-top:28px"><a class="btn" id="shop-all" href="https://meechiesworld-inc.printify.me/products" target="_blank" rel="noopener">See the full store →</a></div>
     <p class="muted center-p" style="font-size:13px;margin-top:14px">Checkout, payment, and shipping are handled securely by our print partner, Printify.</p>
@@ -830,109 +1051,16 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
       <p class="muted">Cheap fast-selling finds, shipped straight to you. Pay securely with Stripe and we order it for you automatically.</p>
     </div>
     <div class="shop-grid" id="cj-grid"><div class="empty">Loading cheap deals...</div></div>
-    <a class="home-card" href="/mwtiklivebot/" style="display:flex;align-items:center;gap:16px;max-width:760px;margin:32px auto 0;padding:18px 22px"><span class="hc-ico" aria-hidden="true" style="font-size:40px">🤖</span><span><b style="font-size:20px">MwTiklivebot — NEW · $19.99 launch price · FULL unlock $300</b><span class="hc-line" style="display:block">Your TikTok LIVE AI co-host: an AI character that talks back to chat out loud, sells your products at your exact prices, and remembers your viewers. Pay once — no subscription. The $300 FULL unlock switches on everything: browser, hands, brain, soul, emotion AI, SpaceX, growth, auto-battle, and coding.</span></span></a>
+    <a class="home-card" href="/mwtiklivebot/" style="display:flex;align-items:center;gap:16px;max-width:760px;margin:32px auto 0;padding:18px 22px"><span class="hc-ico" aria-hidden="true" style="font-size:40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span><b style="font-size:20px">MwTiklivebot — NEW · $19.99 launch price · FULL unlock $300</b><span class="hc-line" style="display:block">Your TikTok LIVE AI co-host: an AI character that talks back to chat out loud, sells your products at your exact prices, and remembers your viewers. Pay once — no subscription. The $300 FULL unlock switches on everything: browser, hands, brain, soul, emotion AI, SpaceX, growth, auto-battle, and coding.</span></span></a>
       </div>
 </section>
 
-<section class="view" data-theme="community" id="v-community">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">Meechie's World</p><h2>Meechie's Book</h2></div>
-      <p class="muted">Post photos, share what you're working on, and talk with each other. Free for every member.</p>
-    </div>
-    <img class="book-poster" src="/img/book-cover-1080.webp?v=1796323028" srcset="/img/book-cover-640.webp?v=1796323028 640w, /img/book-cover-1080.webp?v=1796323028 1080w" sizes="(max-width: 920px) 100vw, 880px" alt="Meechies World — The Book" loading="lazy" decoding="async" width="1536" height="1024">
-    <div class="live-strip" id="live-strip" hidden></div>
-    <!-- HOME HUB (owner, 2026-11-02): the Book is the home page now, so the
-         home page's own front door lives here too — the Kids card and the
-         "Everything in one world" index, same cards as the classic home
-         page, one tap from the feed. The classic home page itself is the
-         last card. -->
-    <div class="bk-hub" id="bk-hub">
-    <a class="kids-hero" href="/kids-app/">
-      <img src="/img/kids-art.jpg?v=1796323028" srcset="/img/kids-art-640.webp?v=1796323028 640w, /img/kids-art-1024.webp?v=1796323028 1024w" sizes="(max-width: 640px) 100vw, 640px" alt="Meechie's World for Kids — cartoon Meechie with a crown, a golden book and ABC blocks" loading="lazy" decoding="async" width="1024" height="1024">
-      <span class="kh-copy"><span class="kh-pill">7 days free</span><b>🧒 Meechie's World for Kids</b><span class="kh-line">A little school in an app — lessons, movies &amp; Meechie Talks for babies, toddlers &amp; preschoolers.</span><span class="kh-go">Open the Kids app →</span></span>
-    </a>
-    <div class="section-head home-jump-head">
-      <div><p class="eyebrow">Inside the platform</p><h2>Everything in one world</h2></div>
-      <p class="muted">Free to browse, free to join. Tap a card and step inside.</p>
-    </div>
-    <div class="home-jump-grid">
-      <a class="home-card" href="#radio" data-go="radio"><span class="hc-ico" aria-hidden="true">🎧</span><b>Suno Radio — 444 Songs</b><span class="hc-line">Automatic Malik &amp; The Angels, shuffle 24/7.</span></a>
-      <a class="home-card" href="#live" data-go="live"><span class="hc-ico" aria-hidden="true">📡</span><b>Go Live — Stream &amp; Watch</b><span class="hc-line">Go live from your own camera, or pull up a chair and watch.</span></a>
-      <a class="home-card" href="#games" data-go="games"><span class="hc-ico" aria-hidden="true">🎰</span><b>Coin Jackpot</b><span class="hc-line">Play the games, stack your coins, cash out real winnings.</span></a>
-      <a class="home-card" href="#shop" data-go="shop"><span class="hc-ico" aria-hidden="true">🛍️</span><b>Shop the Drop</b><span class="hc-line">Apparel and gear from the movement, new pieces first.</span></a>
-      <a class="home-card" href="#tv" data-go="tv"><span class="hc-ico" aria-hidden="true">🎬</span><b>Cinema &amp; TV</b><span class="hc-line">16,000+ free movies: classics, horror, sci-fi and cartoons.</span></a>
-      <a class="home-card" href="#mwtv" data-go="mwtv"><span class="hc-ico" aria-hidden="true">📺</span><b>MW TV</b><span class="hc-line">Meechie's own TV station: his live screen, his camera and the music-video mix — fullscreen, nothing else.</span></a>
-      <a class="home-card" href="#world" data-go="world"><span class="hc-ico" aria-hidden="true">🌐</span><b>Virtual World</b><span class="hc-line">Dress up your character and hang out in the Gold Lounge, Studio B, the Rooftop, and Club Conscientia.</span></a>
-      <a class="home-card" href="#chat" data-go="chat"><span class="hc-ico" aria-hidden="true">💬</span><b>Chat &amp; Walkie-Talkie</b><span class="hc-line">Channels for every topic, plus voice clips.</span></a>
-      <a class="home-card" href="#ads" data-go="ads"><span class="hc-ico" aria-hidden="true">🏷️</span><b>Shops &amp; Free Ads</b><span class="hc-line">Link your Printify. List your business free.</span></a>
-      <a class="home-card" href="#promote" data-go="promote"><span class="hc-ico" aria-hidden="true">📣</span><b>Promote With Us</b><span class="hc-line">Spotlight, Featured, and Takeover campaigns from $50.</span></a>
-      <a class="home-card" href="#services" data-go="services"><span class="hc-ico" aria-hidden="true">🏠</span><b>We Remodel Houses</b><span class="hc-line">Kitchens, floors, paint and full home makeovers.</span></a>
-      <a class="home-card" href="#contact" data-go="contact"><span class="hc-ico" aria-hidden="true">🤖</span><b>Meechie's AI</b><span class="hc-line">Ask about services and pricing any time, day or night. Or DM us.</span></a>
-      <a class="home-card" href="https://www.twitch.tv/meechiesworldinc" target="_blank" rel="noopener"><span class="hc-ico" aria-hidden="true">🎮</span><b>Meechie LIVE on Twitch</b><span class="hc-line">Watch the DJ sets live — follow the channel.</span></a>
-      <div class="home-card"><span class="hc-ico" aria-hidden="true">📱</span><b>Get the Apps</b><span class="hc-line">Take Meechie's World with you.</span><span class="hc-links"><a href="/radio-app/">🎧 MW Radio app</a><a href="/ai-app/">🤖 Meechie AI app</a><a href="/apps/">📲 All the apps</a></span></div>
-      <a class="home-card" href="#home" data-go="home"><span class="hc-ico" aria-hidden="true">🏠</span><b>Home Page</b><span class="hc-line">The classic front page — the hero, the featured video, the Movement and the latest TikToks.</span></a>
-    </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <div class="card" id="join-card" hidden>
-          <div class="gate">
-            <h3 style="font-size:22px">Join Meechie's World free</h3>
-            <p class="muted" style="margin:0">Pick the name people will see. You can post, comment, chat, and list ads as soon as you join.</p>
-            <ol class="steps">
-              <li id="st-1" class="done">Signed in</li>
-              <li id="st-2">Choose your handle</li>
-              <li>Face verification (launch build)</li>
-            </ol>
-            <form id="join-form" class="gate">
-              <div class="field"><label for="j-handle">Handle</label><input type="text" id="j-handle" maxlength="30" placeholder="e.g. KingOfFayette" required></div>
-              <div class="field"><label for="j-bio">What do you do? (optional)</label><input type="text" id="j-bio" maxlength="90" placeholder="Barber, artist, cook, small business..."></div>
-              <div class="field"><label for="j-photo">Profile photo (required — no blank profile pictures here)</label><span class="btn ghost sm file-btn">📷 Add your photo<input type="file" id="j-photo" accept="image/*" aria-label="Add your profile photo"></span> <img id="j-preview" class="preview-img" alt="Your profile photo" hidden loading="lazy" decoding="async"></div>
-              <button class="btn" type="submit">Join free</button>
-            </form>
-          </div>
-        </div>
-        <div class="card" id="daily-card" hidden></div>
-        <div class="card composer" id="composer" hidden>
-          <div class="field"><label for="p-text">Share something with the community</label><textarea id="p-text" maxlength="2000" placeholder="What's on your mind?"></textarea></div>
-          <img id="p-preview" class="preview-img" alt="Photo to post" hidden loading="lazy" decoding="async">
-          <div class="vid-pick" id="p-vwrap" hidden><video id="p-vprev" controls playsinline muted></video><small class="muted" id="p-vinfo"></small><div class="vid-bar"><i id="p-vbar"></i></div><button class="act" type="button" id="p-vclear" style="justify-self:start">Remove video</button></div>
-          <label id="announce-opt" hidden style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--gold-hi)"><input type="checkbox" id="p-announce" aria-label="Send to everybody as an announcement (banner on every page)"> Send to everybody as an announcement (banner on every page)</label>
-          <div class="row">
-            <span style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn ghost sm file-btn">Add photo<input type="file" id="p-photo" accept="image/*" aria-label="Add photo"></span><span class="btn ghost sm file-btn">Add video<input type="file" id="p-video" accept="video/*" aria-label="Add video"></span></span>
-            <button class="btn" id="p-post" type="button">Post</button>
-          </div>
-          <small class="muted">Video not attaching on your phone? <a href="/post-video">Use the simple video poster</a>.</small>
-        </div>
-        <div class="empty" id="signed-out" hidden>
-          <h3>Join the community</h3>
-          <p>Create your free account to post, chat, play, and design.</p><button class="btn" type="button" data-auth="signup" style="margin-top:12px">Join free</button> <button class="btn ghost" type="button" data-auth="signin" style="margin-top:12px">Sign in</button>
-        </div>
-        <div class="feed" id="feed">
-          <div class="empty" id="feed-empty" hidden><h3>The feed is ready</h3><p>New posts appear here live. Be the first to post a photo or say hello.</p></div>
-        </div>
-      </div>
-      <aside class="side">
-        <div class="card" id="me-card" hidden>
-          <h3>YOUR PROFILE</h3>
-          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="avatar" id="me-av">?</span><div style="min-width:0"><b id="me-handle"></b> <button class="act" type="button" data-myprofile style="margin-left:4px">👤 View my profile</button><br><small class="muted" id="me-gifts">0 gifts received</small></div></div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" type="button" id="go-live">Go Live</button><button class="btn ghost sm" type="button" id="edit-profile">Edit profile &amp; shops</button></div>
-        </div>
-        <div class="card"><h3>RECENT GIFTS</h3><div class="gift-feed" id="gift-feed"><p class="muted" style="margin:0">Gifts members send each other show here.</p></div></div>
-        <div class="card"><h3>NEWEST MEMBERS</h3><div class="member-list" id="members"><p class="muted" style="margin:0;font-size:14px">Members show up here when they join.</p></div></div>
-        <div class="card"><h3>COMMUNITY RULES</h3><ul class="muted" style="margin:0;padding-left:18px;font-size:14px"><li>Real people only, one account each</li><li>No harassment or threats</li><li>No scams or illegal sales</li><li>Ads go on the Ad Board</li></ul></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- RADIO SUNO ONLY -->
+<!-- RADIO GRANT BOY RECORDS ONLY -->
 <section class="view" data-theme="radio" id="v-radio" hidden>
   <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">Meechie's World Radio</p><h2>Radio — Suno Only</h2></div>
-    <p class="muted">Malik &amp; The Angels. 444 Suno songs, shuffle 24/7 inside the site. No old music, no other players.</p></div>
-    <div id="live-decks-247"></div>
+    <div class="section-head"><div><p class="eyebrow">Meechie's World Radio</p><h2>Radio — Grant Boy Records Only</h2></div>
+    <p class="muted">Malik &amp; The Angels. 444 Grant Boy Records songs, shuffle 24/7 inside the site. No old music, no other players.</p></div>
+    <div id="live-decks-247"></div><div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></p></div>
   </div>
 </section>
 
@@ -940,14 +1068,15 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
 <section class="view" data-theme="radio" id="v-dj" hidden>
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow">Meechie's World Radio</p><h2>🎛️ DJ Station</h2></div>
-      <p class="muted">DJ setup lives ONLY here. Main site radio is Suno only — nothing here autoplays or touches the main radio. Come here when you want the decks.</p>
+      <div><p class="eyebrow">Meechie's World Radio</p><h2>DJ Station</h2></div>
+      <p class="muted">DJ setup lives ONLY here. Main site radio is Grant Boy Records only — nothing here autoplays or touches the main radio. Come here when you want the decks.</p>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" type="button" id="dj-pop2">⛶ Pop out the decks — their own screen</button></div>
+    <div id="dj-root"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn" type="button" id="dj-pop2">⛶ Pop out the decks — their own screen</button></div>
     <p class="muted popdj-hint" style="margin:0 0 12px">⛶ Popped-out decks screen — just the tables, nothing else. Close this window anytime; the station keeps playing.</p>
-    <div class="card" style="margin-top:18px"><h3 style="margin-top:0">🎛️ The DJ Playground</h3>
+    <div class="card" style="margin-top:18px"><h3 style="margin-top:0">The DJ Playground</h3>
       <p class="muted" style="margin:0 0 12px">A copy of the tables that anybody can play with — load songs, mix, scratch, ride the X fader, even DJ YouTube. It's just for fun: this copy runs on its own and <b>never touches the live radio</b>. What plays here stays here.</p>
-      <button class="btn" type="button" id="pg-open">🎛️ Open the DJ Playground</button>
+      <button class="btn" type="button" id="pg-open">Open the DJ Playground</button>
       <div id="pg-wrap" hidden style="margin-top:14px"><iframe id="pg-frame" loading="lazy" title="DJ Playground — practice decks that never touch the radio" style="width:100%;height:min(1080px,150vw);border:1px solid var(--gold-lo);border-radius:16px;background:#0d0b08" allow="autoplay; microphone; display-capture; encrypted-media; fullscreen"></iframe></div>
     </div>
     <div class="card" id="dj-visit-note" style="margin-top:16px">
@@ -1071,12 +1200,12 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
   </style>
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow">Meechie's World TV</p><h2>📺 TV — Free Movies</h2></div>
-      <p class="muted">Thousands of free public-domain classics from the Internet Archive, playing right here — famous films, silent-era gems, sci-fi &amp; horror, vintage cartoons and the Prelinger vault. Free forever, no sign-up, and you never have to leave.</p>
+      <div><p class="eyebrow">Meechie's World TV</p><h2>MW TV — Malik's Shows</h2></div>
+      <p class="muted">Malik's own cartoons, TV shows, short dramas and commercials playing 24/7 — South Park in Meechie's World, MY EMPIRE, HEAVEN ON EARTH, Hagerstown and the Friday Remake. Grant Boy Records radio is the sound.</p>
     </div>
     <div class="card" style="padding:16px;margin-bottom:16px">
       <p class="eyebrow" style="margin:0">Meechie's World Cinema</p>
-      <h3 style="margin:4px 0 6px">🍿 Free Movies — watch right here</h3>
+      <h3 style="margin:4px 0 6px">MW TV Schedule — watch right here</h3>
       <div id="mv-stage" hidden>
         <div id="mv-frame"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><b id="mv-title"></b><button class="btn ghost sm" type="button" id="mv-close">✕ Close</button></div>
@@ -1143,7 +1272,7 @@ body[data-view="mwtv"]>header,body[data-view="mwtv"]>footer,body[data-view="mwtv
 #tw-vote .btn.on{background:#c9a227;color:#111;border-color:#c9a227;font-weight:800}
 #tw-vote-n{color:#e9e2cf;font:600 12px var(--body,system-ui);white-space:nowrap}
 #tw-vote-note{color:#f5c451;font:600 12px var(--body,system-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
-#tw-lifeline{color:#8fd0ff;font:700 12px var(--body,system-ui);white-space:nowrap}
+#tw-lifeline{color:#ffe9a8;font:700 12px var(--body,system-ui);white-space:nowrap}
 #tw-progwrap{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);z-index:8}
 #tw-prog{height:100%;width:0;background:linear-gradient(90deg,#f5c451,#ffe9a8)}
 #tw-guide{position:absolute;left:10px;right:10px;bottom:12px;z-index:9;background:rgba(8,8,14,.88);border:1px solid rgba(245,196,81,.45);border-radius:12px;padding:10px 12px;color:#fff;font-size:13px;line-height:1.5}
@@ -1263,7 +1392,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 /* Portrait phones: the top bar stays ONE compact group — tighter
    padding and buttons so the row wraps shallow instead of stacking
    deep over the picture. */
-@media(max-width:640px){#tw-bar{padding:8px 10px;gap:5px}#tw-bar .btn{padding:5px 9px;font-size:12px}}
+@media(max-width:640px){#tw-bar{padding:8px 10px;gap:5px}#tw-bar .btn{padding:5px 9px;font-size:12px}#tw-vote,#tw-sharebtn,#tw-watch,#tw-bar a[href="#vod"]{display:none!important}#tw-sound{font-size:12px}}
 /* FRAME FIT (Fix #2D): at laptop widths the top bar's fixed controls
    (owner state: mark, LIVE pill, Guide, vote cluster, Share, the long
    sound pill, Watch, fullscreen, Studio, On Demand, back link) sum
@@ -1275,13 +1404,14 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
    bar fits inside the window. At 1920 the bar is exactly as before. */
 @media(min-width:641px) and (max-width:1790px){#tw-bar{gap:5px;padding:10px 8px}#tw-bar .btn{padding:6px 9px;font-size:11.5px;letter-spacing:.005em}#tw-bar .tw-mark{font-size:15px}}
 
+  @media(orientation:portrait){#tw-stagebox{top:52px}}
   </style>
   <div id="tw-shell">
     <div id="tw-stagebox">
       <div class="vstage" id="tw-stage">
         <div class="vslot" id="tw-vs1"></div>
         <div class="vslot" id="tw-vs2"></div>
-        <div class="vstandby" id="tw-vstandby"><img class="tw-sb-art" src="/img/tv-poster-1080.webp?v=1796323028" srcset="/img/tv-poster-640.webp?v=1796323028 640w, /img/tv-poster-1080.webp?v=1796323028 1080w" sizes="100vw" alt="Meechie's World TV" loading="lazy" decoding="async" width="1536" height="1024"><div class="tw-sb"><div class="tw-sb-logo">📺 MW TV</div><p>TV: connecting…</p></div></div>
+        <div class="vstandby" id="tw-vstandby"><img class="tw-sb-art" src="/img/tv-poster-1080.webp?v=1796323028" srcset="/img/tv-poster-640.webp?v=1796323028 640w, /img/tv-poster-1080.webp?v=1796323028 1080w" sizes="100vw" alt="Meechie's World TV" loading="lazy" decoding="async" width="1536" height="1024"><div class="tw-sb"><div class="tw-sb-logo">MW TV</div><p>TV: connecting…</p></div></div>
         <div class="vchip" id="tw-vchip" hidden></div>
 <div id="tw-progwrap" hidden><div id="tw-prog"></div></div>
 <div id="tw-guide" hidden><div class="tw-g-row" style="text-align:right"><button type="button" class="btn ghost sm" id="tw-g-close">✕ Close</button></div><div class="tw-g-row" id="tw-g-now"></div><div class="tw-g-row" id="tw-g-next1"></div><div class="tw-g-row" id="tw-g-next2"></div><div class="tw-g-row" id="tw-g-comedy"></div><div class="tw-g-row" id="tw-g-family"></div><div class="tw-g-note" id="tw-g-note"></div></div>
@@ -1291,7 +1421,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
       </div>
     </div>
     <div id="tw-bar">
-      <span class="tw-mark">📺 MW TV</span>
+      <span class="tw-mark">MW TV</span>
       <span id="tw-live" class="tw-live" hidden>🔴 LIVE</span>
       <span id="tw-lifeline" hidden>📡 Lifeline — station backup feed</span>
       <span id="tw-what" class="tw-what"></span>
@@ -1361,11 +1491,11 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 #v-showstudio .ss-ep{border:1px solid rgba(212,168,67,.35);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(255,255,255,.02)}
 #v-showstudio .ss-ep-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 #v-showstudio .ss-held{background:#5a1618;color:#ffb3ab;border:1px solid #a33;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-#v-showstudio .ss-ok{background:#14351c;color:#9fe6ae;border:1px solid #2e7d43;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+#v-showstudio .ss-ok{background:#241604;color:#ffe9a8;border:1px solid #8a6414;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 #v-showstudio .ss-steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:10px 0}
 #v-showstudio .ss-step{border:1px solid rgba(212,168,67,.4);border-radius:999px;padding:2px 9px;font-size:12px;color:#b9ac8d}
 #v-showstudio .ss-step.on{background:#d4a843;color:#171106;font-weight:800;border-color:#d4a843}
-#v-showstudio .ss-step.done{color:#8fd6a8;border-color:rgba(80,160,100,.5)}
+#v-showstudio .ss-step.done{color:#ffe9a8;border-color:rgba(80,160,100,.5)}
 #v-showstudio .ss-arrow{color:#8a7a52;font-size:11px}
 #v-showstudio .ss-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 #v-showstudio .ss-table{width:100%;border-collapse:collapse;margin:10px 0}
@@ -1433,10 +1563,10 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
         <p class="am-role">Malik's partner &amp; manager — I help run Meechie's World.</p>
         <p class="am-truth">Straight with you: I'm an AI — Malik's partner in running this place, here for real help, not a bot pretending to be a person. I co-host the local news, keep the operation moving, and I'm right here when you need something found, explained or pointed to.</p>
         <div class="am-lanes">
-          <a href="#mwtv" data-go="mwtv">📺 Hear me on MW TV news</a>
-          <a href="#radio" data-go="radio">📻 Suno radio</a>
+          <a href="#mwtv" data-go="mwtv">Hear me on MW TV news</a>
+          <a href="#radio" data-go="radio">Grant Boy Records radio</a>
           <a href="/car">🚗 Car Mode &amp; road reports</a>
-          <a href="#shop" data-go="shop">🛍️ The shop</a>
+          <a href="#shop" data-go="shop">The shop</a>
           <a href="#services" data-go="services">🛠️ Book a service</a>
         </div>
       </div>
@@ -1481,7 +1611,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
       <span class="muted" style="font-size:13px">The station sound rides along with the picture. Tap any deck, the fader or the FX and you will see whose tables these are.</span>
     </div>
     <div id="ws-body"><p class="muted">Loading the setup...</p></div>
-    <p style="margin-top:14px"><a class="btn ghost sm" href="#radio" data-go="radio">🎧 Back to the radio</a> <a class="btn ghost sm" href="#mwtv" data-go="mwtv">📺 MW TV</a></p>
+    <p style="margin-top:14px"><a class="btn ghost sm" href="#radio" data-go="radio">🎧 Back to the radio</a> <a class="btn ghost sm" href="#mwtv" data-go="mwtv">MW TV</a></p>
   </div>
 </section>
 
@@ -1749,10 +1879,10 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 <section class="view" data-theme="games" id="v-games" hidden>
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow">Play together</p><h2>Coin Jackpot</h2></div>
-      <p class="muted">Win coins in the Coin Jackpot, battle other members live in Gold Rush Arena, and find a squad for Fortnite.</p>
+      <div><p class="eyebrow">Haniel · Joy · In Charge of Games</p><h2>Coin Jackpot</h2></div>
+      <p class="muted">Haniel runs the Golden Game Floor: play her free Golden Joy game, win coins in the Coin Jackpot, battle other members live in Gold Rush Arena, and find a squad for Fortnite. Black and gold, cinematic, never basic.</p>
     </div>
-    <a class="home-card" href="/game/" style="display:flex;align-items:center;gap:16px;max-width:760px;margin:0 auto 32px;padding:18px 22px"><span class="hc-ico" aria-hidden="true" style="font-size:40px">🧺</span><span><b style="font-size:20px">Meechie Catch — NEW</b><span class="hc-line" style="display:block">Catch falling Meechies World products, dodge the bombs, win coins and shop discounts. Free to play, pays to play.</span></span></a>
+    <a class="home-card" href="/game/" style="display:flex;align-items:center;gap:16px;max-width:760px;margin:0 auto 32px;padding:18px 22px"><span class="hc-ico" aria-hidden="true" style="font-size:40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-1.5 10h-11z"/><path d="M8 10l4-6 4 6M9 14v3M15 14v3"/></svg></span><span><b style="font-size:20px">Meechie Catch — NEW</b><span class="hc-line" style="display:block">Catch falling Meechies World products, dodge the bombs, win coins and shop discounts. Free to play, pays to play.</span></span></a>
     <div class="arena-wrap">
       <div class="arena-top">
         <div><h3 class="sub-h" style="font-size:30px">Gold Rush Arena</h3><p class="muted" style="margin:4px 0 0;font-size:14px">Last one standing in the storm. Eliminate players, stay inside the gold circle, respawn and go again.</p></div>
@@ -1901,7 +2031,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
       </form>
       <div class="card" id="team-ready" hidden>
         <h3 style="font-size:18px">Your application is ready</h3>
-        <p class="muted" style="margin:6px 0 10px">It's copied. Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b>meechiesworldinc@aol.com</b>.</p>
+        <p class="muted" style="margin:6px 0 10px">It's copied. Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f727a7a7c77767a6c68706d737b76717c5f7e7073317c7072">[email&#160;protected]</a></b>.</p>
         <pre class="item" id="team-msg" style="white-space:pre-wrap;margin:0;font:inherit;background:var(--panel-2);border-radius:10px;padding:12px 14px"></pre>
       </div>
     </div>
@@ -1921,7 +2051,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
         <button type="button" data-ch="lounge" aria-pressed="true"># lounge</button>
         <button type="button" data-ch="music"># music</button>
         <button type="button" data-ch="business"># business</button>
-        <button type="button" data-ch="walkie">📻 walkie-talkie</button>
+        <button type="button" data-ch="walkie">walkie-talkie</button>
       </div>
       <div class="chat-main">
         <div class="chat-top"><b id="ch-name"># lounge</b><span class="online" id="online">● 0 here now</span></div>
@@ -1988,7 +2118,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
     </div>
     <div class="card" id="owner-inbox" style="margin-top:20px" hidden>
       <h3 style="font-size:18px">Your request is ready</h3>
-      <p class="muted" style="margin:6px 0 0">Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b>meechiesworldinc@aol.com</b>. We'll confirm and arrange payment.</p>
+      <p class="muted" style="margin:6px 0 0">Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="14797171777c7d7167637b6678707d7a7754757b783a777b79">[email&#160;protected]</a></b>. We'll confirm and arrange payment.</p>
       <div class="inbox"><pre class="item" id="inbox" style="white-space:pre-wrap;margin:0;font:inherit"></pre></div>
     </div>
   </div>
@@ -2032,13 +2162,13 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
       <div class="pay-row"><a class="btn pay-btn" data-pay="donate" href="#" hidden>Donate</a></div>
       <small class="muted">Meechie's World is a business, not a charity, so contributions are not tax-deductible. Thank you for the love.</small>
     </div>
-    <div class="socials">
+    <div class="socials"><div class="social"><span class="ico">💸</span><div><b>Cash App</b><span>$islamicpay — Malik the Cosmetologist</span></div><button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></div>
       <a class="social" href="https://www.tiktok.com/@meechiesworldinc" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.5 7.5 0 0 1-4-1.2v6.4a6 6 0 1 1-6-6h.6v3.2a2.8 2.8 0 1 0 2.2 2.8V3h3.2Z"/></svg></span><div><b>TikTok</b><span>@meechiesworldinc</span></div></a>
       <a class="social" href="https://www.tiktok.com/@mwarmonia" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.5 7.5 0 0 1-4-1.2v6.4a6 6 0 1 1-6-6h.6v3.2a2.8 2.8 0 1 0 2.2 2.8V3h3.2Z"/></svg></span><div><b>TikTok · Armonia</b><span>@mwarmonia</span></div></a>
       <a class="social" href="https://www.facebook.com/profile.php?id=61596809052934" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></span><div><b>Facebook · Armonia</b><span>Armonia</span></div></a>
       <a class="social" href="https://www.snapchat.com/add/elpesidentay" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3 0 5.3 2.3 5.3 5.4v2.5c.5.2 1.1 0 1.6-.2.6-.2 1.1.5.6 1-.6.5-1.5.8-2 1.1.5 1.8 2 3.3 3.7 3.8.5.1.5.8 0 1-.8.3-1.7.4-2 .7-.2.4-.1 1-.6 1.1-.7.1-1.6-.2-2.6.1-1.1.4-1.9 1.7-4 1.7s-2.9-1.3-4-1.7c-1-.3-1.9 0-2.6-.1-.5-.1-.4-.7-.6-1.1-.3-.3-1.2-.4-2-.7-.5-.2-.5-.9 0-1 1.7-.5 3.2-2 3.7-3.8-.5-.3-1.4-.6-2-1.1-.5-.5 0-1.2.6-1 .5.2 1.1.4 1.6.2V7.9C6.7 4.8 9 2.5 12 2.5Z"/></svg></span><div><b>Snapchat</b><span>elpesidentay</span></div></a>
       <a class="social" href="https://www.twitch.tv/meechiesworldinc" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57v-5.143zm4.715 0H18v5.143h-1.714V4.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0H6zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714v9.429z"/></svg></span><div><b>Twitch</b><span>@meechiesworldinc</span></div></a>
-      <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><span>meechiesworldinc@aol.com</span></div><button class="btn ghost sm copy" type="button" data-copy="meechiesworldinc@aol.com">Copy</button></div>
+      <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c0ada5a5a3a8a9a5b3b7afb2aca4a9aea380a1afaceea3afad">[email&#160;protected]</a></span></div><button class="btn ghost sm copy" type="button" data-copy="meechiesworldinc@aol.com">Copy</button></div>
       <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Phone</b><span>(724) 970-6015</span></div><button class="btn ghost sm copy" type="button" data-copy="+17249706015">Copy</button></div>
     </div>
   </div>
@@ -2054,7 +2184,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
     <div class="f-links"><a href="#services" data-go="services">Services</a><a href="#community" data-go="community">Community</a><a href="#radio" data-go="radio">Radio</a><a href="#world" data-go="world">Virtual World</a><a href="#creators" data-go="creators">Creators</a><a href="#contact" data-go="contact">Contact</a><a href="/get-app/" style="color:#ffe08a;font-weight:800">📲 Get the app</a><a href="/apps/">📱 Section apps</a></div>
     <p style="margin:14px 0 0"><a href="/privacy" style="color:var(--gold-hi)">Privacy Policy</a> · <a href="/privacy#delete" style="color:var(--gold-hi)">Delete my data</a> · <a href="/founders" style="color:var(--gold-hi)">Founders Wall</a></p>
     <p style="margin:10px 0 0"><button class="btn ghost sm" type="button" id="mw-report-btn">⚠ Report a problem</button></p>
-    <p style="margin:8px 0 0">© 2026 Meechie's World Inc. All rights reserved.</p>
+    <p style="margin:8px 0 0">💸 Cash App <b>$islamicpay</b> — Malik the Cosmetologist</p><p style="margin:8px 0 0">© 2026 Meechie's World Inc. All rights reserved.</p>
   </div>
 </footer>
 
@@ -2099,6 +2229,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
     <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" type="button" id="end-live" hidden>End my live</button><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit">I'm live</button></div>
   </form>
 </dialog>
+<div id="mw-legacy-stubs" hidden aria-hidden="true" style="display:none!important"><div id="air-artist"></div><div id="air-cover"></div><div id="air-title"></div><div id="bk-bar"></div><div id="dj-listen"></div><div id="eq-bands"></div><div id="eq-enable"></div><div id="eq-note"></div><div id="eq-on"></div><div id="eq-own"></div><div id="eq-panel"></div><div id="eq-presets"></div><div id="eq-x"></div><div id="featured"></div><div id="featured-wrap"></div><div id="lib-count"></div><div id="mw-greet"></div><div id="onair"></div><div id="onair-flag"></div><div id="pack-status"></div><div id="pb-bubble"></div><div id="pb-cover"></div><div id="pb-eq"></div><div id="pb-fill"></div><div id="pb-icon"></div><div id="pb-next"></div><div id="pb-play"></div><div id="pb-prev"></div><div id="pb-progress"></div><div id="pb-sub"></div><div id="pb-time"></div><div id="pb-title"></div><input id="pb-vol" type="range" min="0" max="1" step="0.01" value="1"><div id="player-bar"></div><div id="radio-note"></div><div id="req-form"></div><div id="req-list"></div><div id="req-text"></div><div id="restart-station"></div><div id="rn-sync"></div><div id="tracks"></div><div id="tune-in"></div><div id="up-artist"></div><div id="up-audio"></div><div id="up-status"></div><div id="uploader"></div><input id="pb-vol-stub" type="range" value="1"></div>
 <audio id="audio" playsinline preload="none" hidden></audio>
 <dialog id="pw-dialog">
   <form id="pw-form" method="dialog">
@@ -2115,7 +2246,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
     <p class="muted" id="auth-sub" style="margin:0;text-align:center">Free forever. Post, chat, play, and design.</p>
     <div id="auth-social" hidden><button class="btn fb-btn" type="button" id="auth-fb"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg>Continue with Facebook</button><p class="muted" style="margin:10px 0 0;text-align:center;font-size:13px">or use your email</p></div>
     <div class="field"><label for="auth-email">Email</label><input type="email" id="auth-email" autocomplete="email" required></div>
-    <div class="field"><label for="auth-pass">Password (6+ characters)</label><input type="password" id="auth-pass" minlength="6" autocomplete="current-password" required style="width:100%;background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px"></div>
+    <div class="field"><label for="auth-pass">Password (8+ characters)</label><input type="password" id="auth-pass" minlength="8" autocomplete="current-password" required style="width:100%;background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px"></div>
     <p class="muted" id="auth-msg" style="margin:0;font-size:14px;text-align:center" aria-live="polite"></p>
     <button class="btn" type="submit" id="auth-go">Create my account</button>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px">
@@ -2137,48 +2268,50 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/config.js?v=1799100100"></script>
-<script src="js/outage.js?v=1799100100"></script>
-<script src="js/float-layout.js?v=1799100100"></script>
-<script src="js/cf-client.js?v=1799100100"></script>
-<script src="js/platform.js?v=1799100100"></script>
-<script src="js/app-core.js?v=1799100100"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/config.js?v=1802800100"></script>
+<script src="js/outage.js?v=1802800100"></script>
+<script src="js/float-layout.js?v=1802800100"></script>
+<script src="js/cf-client.js?v=1802800100"></script>
+<script src="js/platform.js?v=1802800100"></script>
+<script src="js/app-core.js?v=1802800100"></script>
+<script src="js/mwtv-shows.js?v=1802800100" defer></script>
 <script>
 /* FIRST PAINT FOLLOWS THE LINK, part 2: go() ran inside app-core and set
  * the real hidden flags for the linked view, so the head pin has done
  * its job — remove it and hand the page back to the router's own state. */
 (function(){ try{ var st=document.getElementById("mw-preboot-style"); if(st) st.remove(); window.__MW_PREBOOT_VIEW=null; }catch(_){} })();
 </script>
-<script src="js/appnav.js?v=1799100100"></script>
-<script src="js/fb-feed.js?v=1799100100"></script>
-<script src="js/owner.js?v=1799100100" defer></script>
-<script src="js/messages.js?v=1799100100"></script>
-<script src="js/videos.js?v=1799100100" defer></script>
-<script src="js/dj.js?v=1799100100"></script>
-<script src="js/live.js?v=1799100100" defer></script>
-<script src="js/friends.js?v=1799100100" defer></script>
-<script src="js/social.js?v=1799100100"></script>
-<script src="js/coins.js?v=1799100100"></script>
-<script src="js/gifts-plus.js?v=1799100100" defer></script>
-<script src="js/gold-icons.js?v=1799100100" defer></script>
-<script src="js/people.js?v=1799100100"></script>
-<script src="js/originals.js?v=1799100100"></script>
-<script src="js/welcome-show.js?v=1799100100"></script>
-<script src="js/social-login.js?v=1799100100"></script>
-<script src="js/push.js?v=1799100100"></script>
-<script src="js/email-find.js?v=1799100100"></script>
-<script src="js/verify.js?v=1799100100"></script>
-<script src="js/biolock.js?v=1799100100"></script>
-<script src="js/engage.js?v=1799100100"></script>
-<script src="js/visitors.js?v=1799100100" defer></script>
-<script src="js/presence.js?v=1799100100" defer></script>
-<script src="js/ai-widget.js?v=1799100100"></script>
-<script src="js/shop-catalog-data.js?v=1799100100" defer></script>
-<script src="js/shop-luxury.js?v=1799100100" defer></script>
-<script src="js/shop-plus.js?v=1799100100" defer></script>
-  <script src="js/cj-shop.js?v=1799100100" defer></script>
-<script src="js/join-plus.js?v=1799100100" defer></script>
-<script src="js/house-ads.js?v=1799100100"></script>
+<script src="js/appnav.js?v=1802800100"></script>
+<script src="js/fb-feed.js?v=1802800100"></script>
+<script src="js/book-recent.js?v=1802800100"></script>
+<script src="js/owner.js?v=1802800100" defer></script>
+<script src="js/messages.js?v=1802800100"></script>
+<script src="js/videos.js?v=1802800100" defer></script>
+
+<script src="js/live.js?v=1802800100" defer></script>
+<script src="js/friends.js?v=1802800100" defer></script>
+<script src="js/social.js?v=1802800100"></script>
+<script src="js/angel-book.js?v=1802800100" defer></script>
+<script src="js/coins.js?v=1802800100"></script>
+<script src="js/haniel-games.js?v=1802800100" defer></script>
+<script src="js/gifts-plus.js?v=1802800100" defer></script>
+<script src="js/gold-icons.js?v=1802800100" defer></script>
+<script src="js/people.js?v=1802800100"></script>
+
+
+<script src="js/social-login.js?v=1802800100"></script>
+<script src="js/push.js?v=1802800100"></script>
+<script src="js/email-find.js?v=1802800100"></script>
+<script src="js/verify.js?v=1802800100"></script>
+<script src="js/biolock.js?v=1802800100"></script>
+<script src="js/engage.js?v=1802800100"></script>
+<script src="js/visitors.js?v=1802800100" defer></script>
+<script src="js/presence.js?v=1802800100" defer></script>
+<script src="js/ai-widget.js?v=1802800100"></script>
+<script src="js/shop-plus.js?v=1802800100" defer></script>
+  <script src="js/cj-shop.js?v=1802800100" defer></script>
+<script src="js/join-plus.js?v=1802800100" defer></script>
+<script src="js/house-ads.js?v=1802800100"></script>
 <script>
 /* Offline music shelf: songs saved to this device (from here, or automatically
  * when played — the service worker stores them) keep playing with no internet. */
@@ -2277,9 +2410,114 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
   refresh(); paintNet(); setTimeout(refresh, 4000);
 })();
 </script>
-<script src="js/jarvis-catalog.js?v=1799100100" defer></script>
-<script src="js/jarvis-widget.js?v=1799100100" defer></script>
-<script src="js/live-decks-247.js?v=1799100100" defer></script>
+<script src="js/jarvis-catalog.js?v=1802800100" defer></script>
+<script src="js/jarvis-widget.js?v=1802800100" defer></script>
+<script>window.MW_show={start:function(){},stop:function(){}};window.MW_welcome=function(){};(function(){var loaded=false;function loadDJ(){if(loaded)return;loaded=true;var x=document.createElement("script");x.src="js/dj.js?v=1802800000";document.body.appendChild(x);}function check(){if(["#dj","#mwtv"].includes(location.hash))loadDJ();}addEventListener("hashchange",check);check();})();</script><script src="js/live-decks-247.js?v=1802800100" defer></script>
 <footer style="text-align:center;padding:20px;background:#0a0703"><a href="/angels.html" style="color:#e8c15a">Angels</a> · <a href="/music-archive.html" style="color:#e8c15a">Music Archive — Radio Channel</a><br><span style="color:#f5e6c4">meechiesworldinc.com — MWTV all day · Grant Boy Records</span></footer>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a668fc782dcba2e8',t:'MTc5NjcwMzcxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a668fc782dcba2e8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script id="mw-gamepad">
+/* Xbox Edge / TV: gamepad spatial nav. D-pad/stick move focus, A select,
+   B back/close, LB/RB switch sections, Y = GUIDE on MWTV. */
+(function(){"use strict";
+var ua=navigator.userAgent||"";
+if(/Xbox|SMART-TV|SmartTV|Web0S|Tizen|BRAVIA|CrKey/i.test(ua)||/[?&]tv=1/.test(location.search))document.body.classList.add("tv-mode");
+var SECTIONS=["home","community","shop","radio","mwtv","games","services","videos","contact"];
+function focusables(){
+ return Array.prototype.filter.call(document.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex='-1'])"),function(el){
+  var r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  return r.width>0&&r.height>0&&cs.display!=="none"&&cs.visibility!=="hidden"&&r.bottom>0&&r.top<innerHeight+400;
+ });
+}
+function move(dx,dy){
+ var els=focusables();if(!els.length)return;
+ var cur=document.activeElement,cr=cur&&cur.getBoundingClientRect?cur.getBoundingClientRect():null;
+ if(!cr||els.indexOf(cur)<0){els[0].focus();els[0].scrollIntoView({block:"center"});return;}
+ var cx=cr.left+cr.width/2,cy=cr.top+cr.height/2,best=null,bs=1e18;
+ els.forEach(function(el){if(el===cur)return;var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,vx=x-cx,vy=y-cy;
+  if(dx&&Math.sign(vx)!==dx)return;if(dy&&Math.sign(vy)!==dy)return;
+  var score=(dx?Math.abs(vx)+Math.abs(vy)*3:Math.abs(vy)+Math.abs(vx)*3);
+  if(score<bs){bs=score;best=el;}});
+ if(best){best.focus();best.scrollIntoView({block:"center",behavior:"smooth"});}
+}
+function section(step){
+ var cur=(location.hash||"#home").slice(1),i=SECTIONS.indexOf(cur);
+ i=i<0?0:(i+step+SECTIONS.length)%SECTIONS.length;location.hash="#"+SECTIONS[i];
+ setTimeout(function(){var els=focusables();if(els[0])els[0].focus();},350);
+}
+function back(){
+ var g=document.getElementById("tw-guide");
+ if(g&&!g.hidden){g.hidden=true;document.body.classList.remove("tw-guide-open");return;}
+ var open=document.querySelector("dialog[open]");if(open){open.close();return;}
+ if(history.length>1)history.back();else location.hash="#home";
+}
+var prev=[],lastMove=0;
+function poll(){
+ var gps=navigator.getGamepads?navigator.getGamepads():[];
+ for(var gi=0;gi<gps.length;gi++){var gp=gps[gi];if(!gp)continue;
+  document.body.classList.add("mw-gamepad");
+  var b=gp.buttons.map(function(x){return x.pressed;});
+  var pressed=function(i){return b[i]&&!prev[i];};
+  var now=Date.now();
+  if(now-lastMove>180){
+   if(b[14]||gp.axes[0]<-0.55){move(-1,0);lastMove=now;}
+   else if(b[15]||gp.axes[0]>0.55){move(1,0);lastMove=now;}
+   else if(b[12]||gp.axes[1]<-0.55){move(0,-1);lastMove=now;}
+   else if(b[13]||gp.axes[1]>0.55){move(0,1);lastMove=now;}
+  }
+  if(pressed(0)){var a=document.activeElement;if(a&&a.click)a.click();}
+  if(pressed(1))back();
+  if(pressed(4))section(-1);
+  if(pressed(5))section(1);
+  if(pressed(3)){var gb=document.getElementById("tw-guidebtn");if(gb&&location.hash.indexOf("mwtv")>-1)gb.click();else location.hash="#mwtv";}
+  prev=b;
+ }
+ requestAnimationFrame(poll);
+}
+addEventListener("gamepadconnected",function(){document.body.classList.add("mw-gamepad","tv-mode");});
+if(navigator.getGamepads)requestAnimationFrame(poll);
+/* keyboard arrows mirror controller for TV remotes that send keys */
+document.addEventListener("keydown",function(e){
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||""))return;
+ var k=e.key;
+ if(k==="ArrowLeft"){move(-1,0);e.preventDefault();}
+ else if(k==="ArrowRight"){move(1,0);e.preventDefault();}
+ else if(k==="ArrowUp"){move(0,-1);e.preventDefault();}
+ else if(k==="ArrowDown"){move(0,1);e.preventDefault();}
+ else if(k==="Escape"||k==="BrowserBack"||k==="GoBack"){back();}
+});
+})();
+</script>
+<style id="mw-home-compact">
+/* 18021: compact luxury home cards, gold line icons, less space */
+#v-home .home-jump-head,#v-community .home-jump-head{margin:14px 0 8px}
+#v-home .home-jump-grid,#v-community .home-jump-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+@media(min-width:820px){#v-home .home-jump-grid,#v-community .home-jump-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){#v-home .home-jump-grid,#v-community .home-jump-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#v-home .home-card,#v-community .home-card{display:grid;grid-template-columns:34px minmax(0,1fr);align-content:center;align-items:center;gap:10px;min-height:62px;padding:9px 11px;border-radius:14px;background:linear-gradient(160deg,rgba(216,180,90,.12),rgba(10,8,5,.92));box-shadow:inset 0 1px 0 rgba(244,217,138,.18)}
+#v-home .home-card .hc-ico,#v-community .home-card .hc-ico{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(216,180,90,.65);border-radius:50%;color:#f0cf78;background:radial-gradient(circle at 35% 30%,rgba(244,217,138,.28),rgba(20,15,7,.95) 70%);font-size:0}
+#v-home .home-card .hc-ico svg,#v-community .home-card .hc-ico svg{width:18px;height:18px}
+#v-home .home-card .hc-av,#v-community .home-card .hc-av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+#v-home .home-card b,#v-community .home-card b{grid-column:2;font-size:13.5px;line-height:1.2;display:block}
+#v-home .home-card .hc-line,#v-community .home-card .hc-line{grid-column:2;font-size:11.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#v-home .home-jump-grid,#v-community .home-jump-grid{align-items:start}
+#v-home .home-card .hc-links,#v-community .home-card .hc-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+#v-home .home-card .hc-links a,#v-community .home-card .hc-links a{padding:4px 9px;font-size:11.5px}
+#v-home .kids-hero,#v-community .kids-hero{gap:10px;margin:0 0 10px;padding:9px;border-radius:16px}
+#v-home .kids-hero img,#v-community .kids-hero img{width:58px;height:58px;border-radius:11px}
+#v-home .kids-hero h2,#v-home .kids-hero h3,#v-community .kids-hero h2,#v-community .kids-hero h3{font-size:17px;margin:2px 0}
+#v-home .kids-hero p,#v-community .kids-hero p{font-size:12.5px;line-height:1.35;margin:2px 0}
+#v-home .armonia-hero{padding:10px;margin:0 0 10px;border-radius:16px}
+#v-home .home-now{gap:8px;padding-bottom:6px}
+#v-home .home-now-block{min-width:190px;padding:9px 11px;border-radius:13px}
+#v-home .home-prod{width:72px}
+#v-home .home-prod img{width:72px;height:72px}
+#v-home .tile{padding:11px;border-radius:15px}
+#v-home .tile h3{font-size:15.5px;margin:4px 0 2px}
+#v-home .tile p{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#v-home .tile .t-ico{color:#f0cf78}
+#v-home .tile .t-ico svg{width:22px;height:22px}
+#v-home .card{padding:13px;border-radius:16px}
+#v-home section,#v-home .section-head{margin-top:12px}
+@media(max-width:400px){#v-home .home-card .hc-line{display:none}#v-home .home-card{min-height:52px}}
+</style>
 </body>
 </html>

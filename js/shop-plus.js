@@ -13,12 +13,12 @@
   if (!grids.length) return;
 
   const CATS = [
-    ["books", "📚 Books", /\b(e-?books?|books?|pdf|biography|audiobook)\b/i],
-    ["clothes", "👕 Clothes", /\b(t-?shirt|tee|shirt|hoodie|sweat\w*|jacket|parka|coat|swim\w*|yoga|legging\w*|dress|lingerie|panty|panties|bra|socks?|hat|cap|beanie|slippers?|shoes?|sneakers?|costume|pants|shorts|joggers?|tank|top|apparel|outfit|robe|pajama\w*)\b/i],
-    ["home", "🏠 Home", /\b(blanket|quilt|pillow\w*|bath|comforter|clock|mug|cup|tumbler|towel|rug|mat|curtain|bedding|duvet|sheet|lamp|decor|candle|kitchen|poster|canvas)\b/i],
-    ["beauty", "💅 Beauty", /\b(skin\w*|hair|beauty|nail|lash\w*|face|facial|massag\w*|serum|makeup|brush|wig|spa|curler|straightener)\b/i],
-    ["kids", "🧸 Kids & Pets", /\b(baby|babies|kids?|toddler|toys?|ride-?on|stroller|pet|dog|puppy|cat|kitten)\b/i],
-    ["acc", "👜 Accessories", /\b(wallet|phone case|case|umbrella|suitcase|luggage|bag|backpack|purse|car|keychain|watch|jewel\w*|chain|necklace|ring|bracelet|sunglasses)\b/i],
+    ["books", "Books", /\b(e-?books?|books?|pdf|biography|audiobook)\b/i],
+    ["clothes", "Clothes", /\b(t-?shirt|tee|shirt|hoodie|sweat\w*|jacket|parka|coat|swim\w*|yoga|legging\w*|dress|lingerie|panty|panties|bra|socks?|hat|cap|beanie|slippers?|shoes?|sneakers?|costume|pants|shorts|joggers?|tank|top|apparel|outfit|robe|pajama\w*)\b/i],
+    ["home", "Home", /\b(blanket|quilt|pillow\w*|bath|comforter|clock|mug|cup|tumbler|towel|rug|mat|curtain|bedding|duvet|sheet|lamp|decor|candle|kitchen|poster|canvas)\b/i],
+    ["beauty", "Beauty", /\b(skin\w*|hair|beauty|nail|lash\w*|face|facial|massag\w*|serum|makeup|brush|wig|spa|curler|straightener)\b/i],
+    ["kids", "Kids & Pets", /\b(baby|babies|kids?|toddler|toys?|ride-?on|stroller|pet|dog|puppy|cat|kitten)\b/i],
+    ["acc", "Accessories", /\b(wallet|phone case|case|umbrella|suitcase|luggage|bag|backpack|purse|car|keychain|watch|jewel\w*|chain|necklace|ring|bracelet|sunglasses)\b/i],
   ];
   const cardOf = (el) => el.closest(".prod-wrap") || el;
   const items = () => grids.flatMap((g) => [...g.querySelectorAll(".prod")]).map(cardOf);
@@ -62,7 +62,7 @@
   D.head.appendChild(css);
 
   const bar = D.createElement("div"); bar.id = "sp-bar";
-  bar.innerHTML = `<label class="sp-s"><span aria-hidden="true">🔎</span><input type="text" id="sp-q" placeholder="Search the shop: hoodie, book, blanket…" aria-label="Search the shop" autocomplete="off" enterkeyhint="search"><button type="button" id="sp-x" aria-label="Clear search" hidden>✕</button></label><div class="sp-chips" role="group" aria-label="Shop by category"></div><label class="sp-sort">Organise: <select id="sp-sort" aria-label="Organise products"><option value="mixed">Mixed up</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A to Z</option></select></label><p class="sp-n" aria-live="polite"></p>`;
+  bar.innerHTML = `<label class="sp-s"><span aria-hidden="true">Search</span><input type="text" id="sp-q" placeholder="Search the shop: hoodie, book, blanket…" aria-label="Search the shop" autocomplete="off" enterkeyhint="search"><button type="button" id="sp-x" aria-label="Clear search" hidden>✕</button></label><div class="sp-chips" role="group" aria-label="Shop by category"></div><label class="sp-sort">Organise: <select id="sp-sort" aria-label="Organise products"><option value="mixed">Mixed up</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A to Z</option></select></label><p class="sp-n" aria-live="polite"></p>`;
   const firstHead = $(".section-head", view);
   (firstHead || grids[0]).insertAdjacentElement(firstHead ? "afterend" : "beforebegin", bar);
   const chips = $(".sp-chips", bar), input = $("#sp-q", bar), clear = $("#sp-x", bar), count = $(".sp-n", bar);
@@ -135,7 +135,7 @@ function orderGrids() {
   function buildChips(list) {
     const have = [["all", "All"]];
     for (const [k, label] of CATS) if (list.some((c) => inCat(c, k))) have.push([k, label]);
-    if (list.some((c) => inCat(c, "under20"))) have.push(["under20", "💲 Under $20"]);
+    if (list.some((c) => inCat(c, "under20"))) have.push(["under20", "Under $20 Under $20"]);
     if (!have.some((h) => h[0] === cat)) cat = "all";
     const sig = have.map((h) => h[0]).join();
     if (chips.dataset.sig === sig) { chips.querySelectorAll(".sp-chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === cat))); return; }
