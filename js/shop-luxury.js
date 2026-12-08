@@ -1,7 +1,6 @@
 /* Meechie's World Inc. luxury shop — black & gold, every design, Printify buy links.
-   Catalog: js/shop-catalog-data.js (328 live products, designs 01-21 + AOP + Winter Luxury/MW Camo).
-   Product photos are matched live from /api/store by product id; cards render
-   instantly from the catalog so the shop is never blank. */
+   Catalog: js/shop-catalog-data.js (351 live products, 25 designs).
+   Real product photo is embedded per catalog item; /api/store only refreshes it. */
 (function () {
   "use strict";
   var root = document.getElementById("mw-luxury-shop");
@@ -38,7 +37,9 @@
     ".mwl-price{color:#ffe08a;font-weight:900;font-size:17px}" +
     ".mwl-buy{margin-top:4px;text-align:center;background:linear-gradient(180deg,#ffe08a,#d4af37);color:#171208;font-weight:900;border-radius:999px;padding:11px 10px;letter-spacing:.03em}" +
     ".mwl-more{display:block;margin:22px auto 0;border:1px solid rgba(212,175,55,.7);background:#14100a;color:#ffe08a;border-radius:999px;padding:13px 26px;font-weight:900;cursor:pointer}" +
-    ".mwl-empty{text-align:center;color:#e8dcc0;padding:28px 10px}";
+    ".mwl-empty{text-align:center;color:#e8dcc0;padding:28px 10px}" +
+    ".mwl-mono{font-family:Cinzel,Georgia,serif;font-size:44px;font-weight:900;letter-spacing:.08em;color:#d4af37;text-shadow:0 0 24px rgba(212,175,55,.5)}" +
+    ".mwl-img{overflow:hidden}.mwl-img img{object-fit:cover}";
   document.head.appendChild(css);
 
   root.innerHTML =
@@ -55,7 +56,7 @@
   var active = "ALL", q = "", shown = 48, imgs = {};
 
   chips.innerHTML = ["ALL"].concat(designs).map(function (d) {
-    return '<button class="mwl-chip" type="button" data-d="' + E(d) + '" aria-pressed="' + (d === "ALL") + '">' + E(d === "ALL" ? "👑 All designs" : d) + "</button>";
+    return '<button class="mwl-chip" type="button" data-d="' + E(d) + '" aria-pressed="' + (d === "ALL") + '">' + E(d === "ALL" ? "All designs" : d) + "</button>";
   }).join("");
 
   function filtered() {
@@ -65,9 +66,9 @@
     });
   }
   function card(p) {
-    var img = imgs[p.id];
+    var img = p.img || imgs[p.id];
     return '<a class="mwl-card" href="' + E(p.url) + '" target="_blank" rel="noopener">' +
-      '<span class="mwl-img">' + (img ? '<img src="' + E(img) + '" alt="' + E(p.title) + '" loading="lazy">' : "👑") + "</span>" +
+      '<span class="mwl-img">' + (img ? '<img src="' + E(img) + '" alt="' + E(p.title) + '" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;mwl-mono&quot;>MW</span>\'">' : '<span class="mwl-mono">MW</span>') + "</span>" +
       '<span class="mwl-body"><span class="mwl-design">' + E(designOf(p.title)) + "</span>" +
       '<span class="mwl-title">' + E(p.title.split("—").slice(1).join("—").trim() || p.title) + "</span>" +
       '<span class="mwl-price">' + (p.from ? "From " : "") + "$" + Number(p.price).toFixed(2) + "</span>" +
@@ -76,7 +77,7 @@
   function paint() {
     var list = filtered();
     grid.innerHTML = list.length ? list.slice(0, shown).map(card).join("")
-      : '<div class="mwl-empty">Nothing matches that search yet — try “hoodie” or tap All designs. 👑</div>';
+      : '<div class="mwl-empty">Nothing matches that search yet — try “hoodie” or tap All designs.</div>';
     more.style.display = list.length > shown ? "block" : "none";
     more.textContent = "Show more (" + Math.min(shown, list.length) + " of " + list.length + ")";
   }

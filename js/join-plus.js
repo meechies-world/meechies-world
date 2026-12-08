@@ -1,5 +1,5 @@
 /* Sign-up easier (owner, 2026-11-07 "Sign-up easier").
- * 1. A 👁 button on the password box so people can check what they typed.
+ * 1. A Show button on the password box so people can check what they typed.
  * 2. Making an account is step 1; joining Meechie's Book (a name + a photo) is step 2, and nobody was told.
  *    Right after "Create my account" works, this takes the new person straight to that form, glowing gold,
  *    with a short "one last step" note, and the cursor in the name box. Once per sign-up; never in app mode pop-ups
@@ -13,7 +13,7 @@
   const css = D.createElement("style");
   css.textContent = `#auth-dialog .jp-pw{position:relative}
 #auth-dialog .jp-pw input{padding-right:52px!important}
-#auth-dialog .jp-eye{position:absolute;right:6px;bottom:6px;width:40px;height:34px;border:0;border-radius:10px;background:rgba(214,170,74,.14);color:#f0cf78;font-size:17px;cursor:pointer}
+#auth-dialog .jp-eye{position:absolute;right:6px;bottom:6px;width:40px;height:34px;border:0;border-radius:10px;background:rgba(214,170,74,.14);color:#f0cf78;font-size:12px;font-weight:800;cursor:pointer;width:auto;padding:0 10px}
 #join-form.jp-glow{box-shadow:0 0 0 2px #f0cf78,0 0 34px rgba(255,200,90,.45)!important;border-radius:16px;animation:jpPulse 1.6s ease-in-out 3}
 @keyframes jpPulse{50%{box-shadow:0 0 0 2px #ffe08a,0 0 54px rgba(255,200,90,.7)}}
 #jp-step{grid-column:1/-1;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(40,30,12,.95),rgba(14,11,6,.95));box-shadow:inset 0 0 0 1px rgba(232,190,100,.6);color:#f3ead2;font:500 15px/1.45 var(--body,system-ui)}
@@ -24,8 +24,8 @@
   function eye() {
     const pw = $("#auth-pass"); if (!pw || pw.dataset.jp) return; pw.dataset.jp = "1";
     const f = pw.closest(".field"); if (!f) return; f.classList.add("jp-pw");
-    const b = D.createElement("button"); b.type = "button"; b.className = "jp-eye"; b.setAttribute("aria-label", "Show password"); b.textContent = "👁";
-    b.addEventListener("click", () => { const show = pw.type === "password"; pw.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "🙈" : "👁"; pw.focus(); });
+    const b = D.createElement("button"); b.type = "button"; b.className = "jp-eye"; b.setAttribute("aria-label", "Show password"); b.textContent = "Show";
+    b.addEventListener("click", () => { const show = pw.type === "password"; pw.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "Hide" : "Show"; pw.focus(); });
     f.appendChild(b);
   }
   eye();
@@ -54,7 +54,7 @@
     setTimeout(() => {
       if (!$("#jp-step")) {
         const n = D.createElement("div"); n.id = "jp-step"; n.setAttribute("role", "status");
-        n.innerHTML = "<b>You're in! One last step 👑</b>Pick your name and add a photo so people know it's you. Then you can post, chat and add friends.";
+        n.innerHTML = "<b>You're in! One last step</b>Pick your name and add a photo so people know it's you. Then you can post, chat and add friends.";
         form.prepend(n);
       }
       form.classList.add("jp-glow");
