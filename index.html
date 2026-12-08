@@ -2,9 +2,9 @@
 <html lang="en" class="lux">
 <head>
 <meta charset="utf-8">
-<script src="js/radio-wall.js?v=1802800000"></script>
-<script src="js/media-cdn.js?v=1802800000"></script>
-<meta name="mw-build" content="1802800000">
+<script src="js/radio-wall.js?v=1803000000"></script>
+<script src="js/media-cdn.js?v=1803000000"></script>
+<meta name="mw-build" content="1803000000">
 <script>/* MW auto-update: poll build, purge stale caches, reload once */
 (function(){var cur=document.querySelector('meta[name="mw-build"]');cur=cur?cur.content:"";var busy=false;
 /* never reload mid-song: wait until the radio/TV/any unmuted player is quiet (re-checked every 60s) */
@@ -84,7 +84,7 @@ setTimeout(check,1500);setInterval(check,60000);document.addEventListener("visib
   },12000);
 }catch(_){} })();
 </script>
-<script src="js/report.js?v=1802800000" defer></script>
+<script src="js/report.js?v=1803000000" defer></script>
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:12px 18px;z-index:10000;font-weight:700;border-radius:0 0 12px 0}.skip-link:focus{left:8px;top:8px}
 html.appmode #fb-tabs,html.appmode #fb-left,html.appmode #fb-right,html.appmode .announce,html.appmode .apptab,html.appmode #mx-fab,html.appmode #mw-fab,html.appmode #ai-fab,html.appmode #vz-pill,html.appmode footer{display:none!important}
@@ -140,15 +140,15 @@ html.appmode #appbar{display:flex}
 }
 </script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/cinzel.woff2?v=1802800000" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel.woff2?v=1803000000" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cinzel-decorative-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://suno.com">
 
-<link rel="stylesheet" href="css/fonts.css?v=1802800000">
-<link rel="stylesheet" href="css/app.css?v=1802800000">
-<link rel="stylesheet" href="css/jarvis-widget.css?v=1802800000">
+<link rel="stylesheet" href="css/fonts.css?v=1803000000">
+<link rel="stylesheet" href="css/app.css?v=1803000000">
+<link rel="stylesheet" href="css/jarvis-widget.css?v=1803000000">
 <style>
 @media (max-width:640px){#radio-note{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 .toast{max-width:calc(100vw - 32px);z-index:100010!important}
@@ -281,8 +281,8 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
 @media(max-width:640px){#v-home .hero{padding:28px 16px;border-radius:20px}.mw-launchpad-head{display:block}.mw-launchpad-head>p{margin-top:10px}.mw-path-grid{grid-template-columns:1fr}.mw-path{display:grid;grid-template-columns:92px 1fr}.mw-path-art{height:100%;min-height:148px;border-bottom:0;border-right:1px solid rgba(216,180,90,.16)}.mw-path-art:before{width:50px;height:50px}.mw-path-art:after{width:34px;height:34px}.mw-path-copy{padding:14px}.mw-path-copy b{font-size:18px}#v-legal .lg-fee-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mw-path{transition:none}.mw-path:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="css/lux.css?v=1802800000">
-<link rel="stylesheet" href="css/lux-fx.css?v=1802800000">
+<link rel="stylesheet" href="css/lux.css?v=1803000000">
+<link rel="stylesheet" href="css/lux-fx.css?v=1803000000">
 <script>
 /* FIRST PAINT FOLLOWS THE LINK (instant-on, 2026-11-02): every view ships
  * hidden except the Book (community — the home page since the owner made
@@ -426,6 +426,24 @@ header.bar .brand b{overflow:visible!important;text-overflow:clip!important}
  #mw-fab{top:auto!important;bottom:calc(var(--tabbar,60px) + 12px)!important;left:10px!important;right:auto!important;transform:none!important}
 }
 @media(max-width:360px){header.bar .brand svg{width:26px!important;height:26px!important;flex-basis:26px!important}header.bar .authbar .btn{padding-inline:6px!important}}
+</style>
+<style id="mw-desktop-fix-18030">
+/* 18030 Malik desktop: TV between rails, no contacts overlap, no rail scrollbar over TV, sidebar fits, NO music box - compact pill only */
+#mw-radio-dock{position:fixed!important;left:0!important;right:auto!important;bottom:0!important;width:2px!important;height:2px!important;max-width:2px!important;margin:0!important;overflow:hidden!important;opacity:.01!important;pointer-events:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:1!important}
+#mw-radio-head{display:none!important}
+#mw-radio-embed{width:320px!important;height:150px!important}
+#fb-left,#fb-right{box-sizing:border-box!important;scrollbar-width:none!important}
+#fb-left::-webkit-scrollbar,#fb-right::-webkit-scrollbar{display:none!important;width:0!important}
+#fb-left a{min-width:0!important;box-sizing:border-box!important}
+#fb-left a span{flex:none!important}
+@media(min-width:1100px){
+ #dj-band{margin-left:248px!important;margin-right:8px!important;max-width:min(980px,calc(100vw - 256px))!important;width:auto!important}
+}
+@media(min-width:1280px){
+ #dj-band{margin-right:288px!important;max-width:min(980px,calc(100vw - 536px))!important}
+ #ai-fab{right:292px!important}
+}
+@media(min-width:1100px) and (max-width:1279px){#ai-fab{right:16px!important}}
 </style>
 </head>
 <body>
@@ -1039,10 +1057,10 @@ tryPlay();
       <p class="muted">Bold. Fearless. Unapologetic. Every piece is printed on demand and shipped to you. Tap a product to see sizes and order.</p>
     </div>
     <div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></p></div><div id="mw-luxury-shop"></div>
-<script src="js/shop-catalog-data.js?v=1802800000"></script>
-<script src="js/shop-luxury.js?v=1802800000"></script>
+<script src="js/shop-catalog-data.js?v=1803000000"></script>
+<script src="js/shop-luxury.js?v=1803000000"></script>
 <script>/* Shop guard: if catalog script was cached/blocked, retry once fresh; never crown placeholders. */
-(function(){function ok(){var r=document.getElementById("mw-luxury-shop");return r&&r.querySelector(".mwl-card img")}function retry(){if(ok())return;var a=document.createElement("script");a.src="js/shop-catalog-data.js?v=1802800000&r="+Date.now();a.onload=function(){var b=document.createElement("script");b.src="js/shop-luxury.js?v=1802800000&r="+Date.now();document.body.appendChild(b)};document.body.appendChild(a)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(retry,800)});else setTimeout(retry,800);addEventListener("hashchange",function(){if(location.hash==="#shop")setTimeout(retry,300)});})();</script>
+(function(){function ok(){var r=document.getElementById("mw-luxury-shop");return r&&r.querySelector(".mwl-card img")}function retry(){if(ok())return;var a=document.createElement("script");a.src="js/shop-catalog-data.js?v=1803000000&r="+Date.now();a.onload=function(){var b=document.createElement("script");b.src="js/shop-luxury.js?v=1803000000&r="+Date.now();document.body.appendChild(b)};document.body.appendChild(a)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(retry,800)});else setTimeout(retry,800);addEventListener("hashchange",function(){if(location.hash==="#shop")setTimeout(retry,300)});})();</script>
     <div class="shop-grid" id="shop-grid" hidden><div class="empty">Loading the latest drop...</div></div>
     <div style="display:flex;justify-content:center;margin-top:28px"><a class="btn" id="shop-all" href="https://meechiesworld-inc.printify.me/products" target="_blank" rel="noopener">See the full store →</a></div>
     <p class="muted center-p" style="font-size:13px;margin-top:14px">Checkout, payment, and shipping are handled securely by our print partner, Printify.</p>
@@ -2268,50 +2286,50 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/config.js?v=1802800000"></script>
-<script src="js/outage.js?v=1802800000"></script>
-<script src="js/float-layout.js?v=1802800000"></script>
-<script src="js/cf-client.js?v=1802800000"></script>
-<script src="js/platform.js?v=1802800000"></script>
-<script src="js/app-core.js?v=1802800000"></script>
-<script src="js/mwtv-shows.js?v=1802800000" defer></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/config.js?v=1803000000"></script>
+<script src="js/outage.js?v=1803000000"></script>
+<script src="js/float-layout.js?v=1803000000"></script>
+<script src="js/cf-client.js?v=1803000000"></script>
+<script src="js/platform.js?v=1803000000"></script>
+<script src="js/app-core.js?v=1803000000"></script>
+<script src="js/mwtv-shows.js?v=1803000000" defer></script>
 <script>
 /* FIRST PAINT FOLLOWS THE LINK, part 2: go() ran inside app-core and set
  * the real hidden flags for the linked view, so the head pin has done
  * its job — remove it and hand the page back to the router's own state. */
 (function(){ try{ var st=document.getElementById("mw-preboot-style"); if(st) st.remove(); window.__MW_PREBOOT_VIEW=null; }catch(_){} })();
 </script>
-<script src="js/appnav.js?v=1802800000"></script>
-<script src="js/fb-feed.js?v=1802800000"></script>
-<script src="js/book-recent.js?v=1802800000"></script>
-<script src="js/owner.js?v=1802800000" defer></script>
-<script src="js/messages.js?v=1802800000"></script>
-<script src="js/videos.js?v=1802800000" defer></script>
+<script src="js/appnav.js?v=1803000000"></script>
+<script src="js/fb-feed.js?v=1803000000"></script>
+<script src="js/malik-posts.js?v=1803000000"></script>
+<script src="js/owner.js?v=1803000000" defer></script>
+<script src="js/messages.js?v=1803000000"></script>
+<script src="js/videos.js?v=1803000000" defer></script>
 
-<script src="js/live.js?v=1802800000" defer></script>
-<script src="js/friends.js?v=1802800000" defer></script>
-<script src="js/social.js?v=1802800000"></script>
-<script src="js/angel-book.js?v=1802800050" defer></script>
-<script src="js/coins.js?v=1802800000"></script>
-<script src="js/haniel-games.js?v=1802800000" defer></script>
-<script src="js/gifts-plus.js?v=1802800000" defer></script>
-<script src="js/gold-icons.js?v=1802800000" defer></script>
-<script src="js/people.js?v=1802800000"></script>
+<script src="js/live.js?v=1803000000" defer></script>
+<script src="js/friends.js?v=1803000000" defer></script>
+<script src="js/social.js?v=1803000000"></script>
+<script src="js/angel-book.js?v=1803000000" defer></script>
+<script src="js/coins.js?v=1803000000"></script>
+<script src="js/haniel-games.js?v=1803000000" defer></script>
+<script src="js/gifts-plus.js?v=1803000000" defer></script>
+<script src="js/gold-icons.js?v=1803000000" defer></script>
+<script src="js/people.js?v=1803000000"></script>
 
 
-<script src="js/social-login.js?v=1802800000"></script>
-<script src="js/push.js?v=1802800000"></script>
-<script src="js/email-find.js?v=1802800000"></script>
-<script src="js/verify.js?v=1802800000"></script>
-<script src="js/biolock.js?v=1802800000"></script>
-<script src="js/engage.js?v=1802800000"></script>
-<script src="js/visitors.js?v=1802800000" defer></script>
-<script src="js/presence.js?v=1802800000" defer></script>
-<script src="js/ai-widget.js?v=1802800000"></script>
-<script src="js/shop-plus.js?v=1802800000" defer></script>
-  <script src="js/cj-shop.js?v=1802800000" defer></script>
-<script src="js/join-plus.js?v=1802800000" defer></script>
-<script src="js/house-ads.js?v=1802800000"></script>
+<script src="js/social-login.js?v=1803000000"></script>
+<script src="js/push.js?v=1803000000"></script>
+<script src="js/email-find.js?v=1803000000"></script>
+<script src="js/verify.js?v=1803000000"></script>
+<script src="js/biolock.js?v=1803000000"></script>
+<script src="js/engage.js?v=1803000000"></script>
+<script src="js/visitors.js?v=1803000000" defer></script>
+<script src="js/presence.js?v=1803000000" defer></script>
+<script src="js/ai-widget.js?v=1803000000"></script>
+<script src="js/shop-plus.js?v=1803000000" defer></script>
+  <script src="js/cj-shop.js?v=1803000000" defer></script>
+<script src="js/join-plus.js?v=1803000000" defer></script>
+<script src="js/house-ads.js?v=1803000000"></script>
 <script>
 /* Offline music shelf: songs saved to this device (from here, or automatically
  * when played — the service worker stores them) keep playing with no internet. */
@@ -2410,9 +2428,9 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
   refresh(); paintNet(); setTimeout(refresh, 4000);
 })();
 </script>
-<script src="js/jarvis-catalog.js?v=1802800000" defer></script>
-<script src="js/jarvis-widget.js?v=1802800000" defer></script>
-<script>window.MW_show={start:function(){},stop:function(){}};window.MW_welcome=function(){};(function(){var loaded=false;function loadDJ(){if(loaded)return;loaded=true;var x=document.createElement("script");x.src="js/dj.js?v=1802800000";document.body.appendChild(x);}function check(){if(["#dj","#mwtv"].includes(location.hash))loadDJ();}addEventListener("hashchange",check);check();})();</script><script src="js/live-decks-247.js?v=1802800000" defer></script>
+<script src="js/jarvis-catalog.js?v=1803000000" defer></script>
+<script src="js/jarvis-widget.js?v=1803000000" defer></script>
+<script>window.MW_show={start:function(){},stop:function(){}};window.MW_welcome=function(){};(function(){var loaded=false;function loadDJ(){if(loaded)return;loaded=true;var x=document.createElement("script");x.src="js/dj.js?v=1803000000";document.body.appendChild(x);}function check(){if(["#dj","#mwtv"].includes(location.hash))loadDJ();}addEventListener("hashchange",check);check();})();</script><script src="js/live-decks-247.js?v=1803000000" defer></script>
 <footer style="text-align:center;padding:20px;background:#0a0703"><a href="/angels.html" style="color:#e8c15a">Angels</a> · <a href="/music-archive.html" style="color:#e8c15a">Music Archive — Radio Channel</a><br><span style="color:#f5e6c4">meechiesworldinc.com — MWTV all day · Grant Boy Records</span></footer>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a668fc782dcba2e8',t:'MTc5NjcwMzcxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a668fc782dcba2e8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script id="mw-gamepad">
 /* Xbox Edge / TV: gamepad spatial nav. D-pad/stick move focus, A select,
