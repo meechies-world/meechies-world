@@ -1,6 +1,8 @@
 {
   "version": 1,
-  "include": ["/*"],
+  "include": [
+    "/*"
+  ],
   "exclude": [
     "/js/*",
     "/css/*",
@@ -13,6 +15,8 @@
     "/version.json",
     "/sw.js",
     "/favicon.ico",
-    "/robots.txt"
+    "/robots.txt",
+    "/manifest.webmanifest",
+    "/assets/*"
   ]
 }
