@@ -2,8 +2,8 @@
 <html lang="en" class="lux">
 <head>
 <meta charset="utf-8">
-<script src="js/media-cdn.js?v=1799700000"></script>
-<meta name="mw-build" content="1799700000">
+<script src="js/media-cdn.js?v=1799800000"></script>
+<meta name="mw-build" content="1799800000">
 <script>/* MW auto-update: poll build, purge stale caches, reload once */
 (function(){var cur=document.querySelector('meta[name="mw-build"]');cur=cur?cur.content:"";var busy=false;
 /* never reload mid-song: wait until the radio/TV/any unmuted player is quiet (re-checked every 60s) */
@@ -83,7 +83,7 @@ setTimeout(check,1500);setInterval(check,60000);document.addEventListener("visib
   },12000);
 }catch(_){} })();
 </script>
-<script src="js/report.js?v=1799700000" defer></script>
+<script src="js/report.js?v=1799800000" defer></script>
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:12px 18px;z-index:10000;font-weight:700;border-radius:0 0 12px 0}.skip-link:focus{left:8px;top:8px}
 html.appmode #fb-tabs,html.appmode #fb-left,html.appmode #fb-right,html.appmode .announce,html.appmode .apptab,html.appmode #mx-fab,html.appmode #mw-fab,html.appmode #ai-fab,html.appmode #vz-pill,html.appmode footer{display:none!important}
@@ -139,13 +139,13 @@ html.appmode #appbar{display:flex}
 }
 </script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/cinzel.woff2?v=1799700000" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel.woff2?v=1799800000" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://eu4.fastcast4u.com">
-<link rel="stylesheet" href="css/fonts.css?v=1799700000">
-<link rel="stylesheet" href="css/app.css?v=1799700000">
-<link rel="stylesheet" href="css/jarvis-widget.css?v=1799700000">
+<link rel="stylesheet" href="css/fonts.css?v=1799800000">
+<link rel="stylesheet" href="css/app.css?v=1799800000">
+<link rel="stylesheet" href="css/jarvis-widget.css?v=1799800000">
 <style>
 @media (max-width:640px){#radio-note{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 .toast{max-width:calc(100vw - 32px);z-index:100010!important}
@@ -269,8 +269,8 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
 @media(max-width:640px){#v-home .hero{padding:28px 16px;border-radius:20px}.mw-launchpad-head{display:block}.mw-launchpad-head>p{margin-top:10px}.mw-path-grid{grid-template-columns:1fr}.mw-path{display:grid;grid-template-columns:92px 1fr}.mw-path-art{height:100%;min-height:148px;border-bottom:0;border-right:1px solid rgba(216,180,90,.16)}.mw-path-art:before{width:50px;height:50px}.mw-path-art:after{width:34px;height:34px}.mw-path-copy{padding:14px}.mw-path-copy b{font-size:18px}#v-legal .lg-fee-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mw-path{transition:none}.mw-path:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="css/lux.css?v=1799700000">
-<link rel="stylesheet" href="css/lux-fx.css?v=1799700000">
+<link rel="stylesheet" href="css/lux.css?v=1799800000">
+<link rel="stylesheet" href="css/lux-fx.css?v=1799800000">
 <script>
 /* FIRST PAINT FOLLOWS THE LINK (instant-on, 2026-11-02): every view ships
  * hidden except the Book (community — the home page since the owner made
@@ -427,14 +427,14 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
     <h1 id="en-title">MEECHIE'S WORLD</h1>
     <p class="en-sub">INC • CONSCIENTIA</p>
     <p class="en-tag">Enter. The station is live.</p>
-    <button class="btn" id="en-go" type="button">▶ ENTER MEECHIE'S WORLD</button>
+    <button class="btn" id="en-go" type="button" disabled>LOADING THE STATION…</button>
     <button class="en-mute" id="en-mute" type="button">Enter without sound</button>
   </div>
 </div>
 <script>
 /* Show the Enter screen once per visit, before the page paints behind it */
 (function(){ var seen=false; try{ seen=sessionStorage.getItem("mw_entered")==="1"; }catch(_){}
-  if(!seen && (location.hash||"")!=="#mwtv"){ var e=document.getElementById("enter"); if(e){ e.hidden=false; document.documentElement.style.overflow="hidden"; } } })();
+  if(!seen && (location.hash||"")!=="#mwtv"){ var e=document.getElementById("enter"); if(e){ e.hidden=false; document.documentElement.style.overflow="hidden"; } } setTimeout(function(){var b=document.getElementById("en-go"); if(b&&b.disabled){b.disabled=false;b.textContent="▶ ENTER MEECHIE'S WORLD";}},8000); })();
 </script>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt-title" hidden>
@@ -797,7 +797,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
     </div>
     <p class="note">Legal Document Preparation provides document preparation and paralegal support only. Meechie's World Inc is not a law firm and does not give legal advice.</p>
 
-    <div style="margin-top:28px"><div class="card paybox" data-paybox hidden>
+    <div class="card" style="margin:24px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">🎵 Songs For Your Business — Like Malik</h3><p class="muted">Your business, your song. Jingle $350 · Custom song $250 · Commercial $150 · Radio sponsor $50/week · Business bundle $500 · Empire bundle $1,000. 50% deposit locks your spot.</p><p><a class="btn" href="mailto:meechiesworldinc@gmail.com?subject=Song%20for%20my%20business&body=Business%20name%3A%0APhone%3A%0AWhat%20you%20want%20(jingle%2Fsong%2Fcommercial%2Fsponsor)%3A">Get my song →</a> <a class="btn ghost" href="tel:+13019881469">Call (301) 988-1469</a> <a class="btn ghost" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Deposit $islamicpay</a></p></div><div style="margin-top:28px"><div class="card paybox" data-paybox hidden>
       <h3 style="font-size:22px">Pay Meechie's World</h3>
       <p class="muted" style="margin:6px 0 14px">Pay securely by card, Apple Pay, Google Pay, or Cash App Pay. Checkout is handled by Stripe. We never see your card number.</p>
       <div class="pay-row"><a class="btn pay-btn" data-pay="deposit" href="#" hidden>Pay $50 deposit</a><a class="btn ghost pay-btn" data-pay="custom" href="#" hidden>Pay an invoice or quote</a></div>
@@ -821,7 +821,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
       <div><p class="eyebrow">Official merch</p><h2>Meechie's World Merch</h2></div>
       <p class="muted">Bold. Fearless. Unapologetic. Every piece is printed on demand and shipped to you. Tap a product to see sizes and order.</p>
     </div>
-    <div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button></p></div><div id="mw-luxury-shop"></div>
+    <div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></p></div><div id="mw-luxury-shop"></div>
     <div class="shop-grid" id="shop-grid" hidden><div class="empty">Loading the latest drop...</div></div>
     <div style="display:flex;justify-content:center;margin-top:28px"><a class="btn" id="shop-all" href="https://meechiesworld-inc.printify.me/products" target="_blank" rel="noopener">See the full store →</a></div>
     <p class="muted center-p" style="font-size:13px;margin-top:14px">Checkout, payment, and shipping are handled securely by our print partner, Printify.</p>
@@ -932,7 +932,7 @@ html.gated body>header,html.gated body>main,html.gated body>footer,html.gated .a
   <div class="wrap">
     <div class="section-head"><div><p class="eyebrow">Meechie's World Radio</p><h2>Radio — Suno Only</h2></div>
     <p class="muted">Malik &amp; The Angels. 444 Suno songs, shuffle 24/7 inside the site. No old music, no other players.</p></div>
-    <div id="live-decks-247"></div><div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button></p></div>
+    <div id="live-decks-247"></div><div class="card" style="margin:18px 0;border:1px solid var(--gold-lo)"><h3 style="margin-top:0">💸 Cash App — $islamicpay</h3><p class="muted" style="margin:0">Malik the Cosmetologist. Tips, deposits, support &amp; $37 for my 37th — put what it's for in the note. <button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy $islamicpay</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></p></div>
   </div>
 </section>
 
@@ -1903,7 +1903,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
       </form>
       <div class="card" id="team-ready" hidden>
         <h3 style="font-size:18px">Your application is ready</h3>
-        <p class="muted" style="margin:6px 0 10px">It's copied. Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b>meechiesworldinc@aol.com</b>.</p>
+        <p class="muted" style="margin:6px 0 10px">It's copied. Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f727a7a7c77767a6c68706d737b76717c5f7e7073317c7072">[email&#160;protected]</a></b>.</p>
         <pre class="item" id="team-msg" style="white-space:pre-wrap;margin:0;font:inherit;background:var(--panel-2);border-radius:10px;padding:12px 14px"></pre>
       </div>
     </div>
@@ -1990,7 +1990,7 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
     </div>
     <div class="card" id="owner-inbox" style="margin-top:20px" hidden>
       <h3 style="font-size:18px">Your request is ready</h3>
-      <p class="muted" style="margin:6px 0 0">Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b>meechiesworldinc@aol.com</b>. We'll confirm and arrange payment.</p>
+      <p class="muted" style="margin:6px 0 0">Send it as a DM to <b>@meechiesworldinc</b> on TikTok, <b>elpesidentay</b> on Snapchat, or email <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="14797171777c7d7167637b6678707d7a7754757b783a777b79">[email&#160;protected]</a></b>. We'll confirm and arrange payment.</p>
       <div class="inbox"><pre class="item" id="inbox" style="white-space:pre-wrap;margin:0;font:inherit"></pre></div>
     </div>
   </div>
@@ -2034,13 +2034,13 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
       <div class="pay-row"><a class="btn pay-btn" data-pay="donate" href="#" hidden>Donate</a></div>
       <small class="muted">Meechie's World is a business, not a charity, so contributions are not tax-deductible. Thank you for the love.</small>
     </div>
-    <div class="socials"><div class="social"><span class="ico">💸</span><div><b>Cash App</b><span>$islamicpay — Malik the Cosmetologist</span></div><button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy</button></div>
+    <div class="socials"><div class="social"><span class="ico">💸</span><div><b>Cash App</b><span>$islamicpay — Malik the Cosmetologist</span></div><button class="btn ghost sm copy" type="button" data-copy="$islamicpay">Copy</button> <a class="btn" href="https://cash.app/$islamicpay" target="_blank" rel="noopener">Open Cash App</a></div>
       <a class="social" href="https://www.tiktok.com/@meechiesworldinc" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.5 7.5 0 0 1-4-1.2v6.4a6 6 0 1 1-6-6h.6v3.2a2.8 2.8 0 1 0 2.2 2.8V3h3.2Z"/></svg></span><div><b>TikTok</b><span>@meechiesworldinc</span></div></a>
       <a class="social" href="https://www.tiktok.com/@mwarmonia" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.5 7.5 0 0 1-4-1.2v6.4a6 6 0 1 1-6-6h.6v3.2a2.8 2.8 0 1 0 2.2 2.8V3h3.2Z"/></svg></span><div><b>TikTok · Armonia</b><span>@mwarmonia</span></div></a>
       <a class="social" href="https://www.facebook.com/profile.php?id=61596809052934" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></span><div><b>Facebook · Armonia</b><span>Armonia</span></div></a>
       <a class="social" href="https://www.snapchat.com/add/elpesidentay" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3 0 5.3 2.3 5.3 5.4v2.5c.5.2 1.1 0 1.6-.2.6-.2 1.1.5.6 1-.6.5-1.5.8-2 1.1.5 1.8 2 3.3 3.7 3.8.5.1.5.8 0 1-.8.3-1.7.4-2 .7-.2.4-.1 1-.6 1.1-.7.1-1.6-.2-2.6.1-1.1.4-1.9 1.7-4 1.7s-2.9-1.3-4-1.7c-1-.3-1.9 0-2.6-.1-.5-.1-.4-.7-.6-1.1-.3-.3-1.2-.4-2-.7-.5-.2-.5-.9 0-1 1.7-.5 3.2-2 3.7-3.8-.5-.3-1.4-.6-2-1.1-.5-.5 0-1.2.6-1 .5.2 1.1.4 1.6.2V7.9C6.7 4.8 9 2.5 12 2.5Z"/></svg></span><div><b>Snapchat</b><span>elpesidentay</span></div></a>
       <a class="social" href="https://www.twitch.tv/meechiesworldinc" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57v-5.143zm4.715 0H18v5.143h-1.714V4.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0H6zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714v9.429z"/></svg></span><div><b>Twitch</b><span>@meechiesworldinc</span></div></a>
-      <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><span>meechiesworldinc@aol.com</span></div><button class="btn ghost sm copy" type="button" data-copy="meechiesworldinc@aol.com">Copy</button></div>
+      <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c0ada5a5a3a8a9a5b3b7afb2aca4a9aea380a1afaceea3afad">[email&#160;protected]</a></span></div><button class="btn ghost sm copy" type="button" data-copy="meechiesworldinc@aol.com">Copy</button></div>
       <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Phone</b><span>(724) 970-6015</span></div><button class="btn ghost sm copy" type="button" data-copy="+17249706015">Copy</button></div>
     </div>
   </div>
@@ -2140,48 +2140,48 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/config.js?v=1799700000"></script>
-<script src="js/outage.js?v=1799700000"></script>
-<script src="js/float-layout.js?v=1799700000"></script>
-<script src="js/cf-client.js?v=1799700000"></script>
-<script src="js/platform.js?v=1799700000"></script>
-<script src="js/app-core.js?v=1799700000"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/config.js?v=1799800000"></script>
+<script src="js/outage.js?v=1799800000"></script>
+<script src="js/float-layout.js?v=1799800000"></script>
+<script src="js/cf-client.js?v=1799800000"></script>
+<script src="js/platform.js?v=1799800000"></script>
+<script src="js/app-core.js?v=1799800000"></script>
 <script>
 /* FIRST PAINT FOLLOWS THE LINK, part 2: go() ran inside app-core and set
  * the real hidden flags for the linked view, so the head pin has done
  * its job — remove it and hand the page back to the router's own state. */
 (function(){ try{ var st=document.getElementById("mw-preboot-style"); if(st) st.remove(); window.__MW_PREBOOT_VIEW=null; }catch(_){} })();
 </script>
-<script src="js/appnav.js?v=1799700000"></script>
-<script src="js/fb-feed.js?v=1799700000"></script>
-<script src="js/owner.js?v=1799700000" defer></script>
-<script src="js/messages.js?v=1799700000"></script>
-<script src="js/videos.js?v=1799700000" defer></script>
-<script src="js/dj.js?v=1799700000"></script>
-<script src="js/live.js?v=1799700000" defer></script>
-<script src="js/friends.js?v=1799700000" defer></script>
-<script src="js/social.js?v=1799700000"></script>
-<script src="js/coins.js?v=1799700000"></script>
-<script src="js/gifts-plus.js?v=1799700000" defer></script>
-<script src="js/gold-icons.js?v=1799700000" defer></script>
-<script src="js/people.js?v=1799700000"></script>
-<script src="js/originals.js?v=1799700000"></script>
-<script src="js/welcome-show.js?v=1799700000"></script>
-<script src="js/social-login.js?v=1799700000"></script>
-<script src="js/push.js?v=1799700000"></script>
-<script src="js/email-find.js?v=1799700000"></script>
-<script src="js/verify.js?v=1799700000"></script>
-<script src="js/biolock.js?v=1799700000"></script>
-<script src="js/engage.js?v=1799700000"></script>
-<script src="js/visitors.js?v=1799700000" defer></script>
-<script src="js/presence.js?v=1799700000" defer></script>
-<script src="js/ai-widget.js?v=1799700000"></script>
-<script src="js/shop-catalog-data.js?v=1799700000" defer></script>
-<script src="js/shop-luxury.js?v=1799700000" defer></script>
-<script src="js/shop-plus.js?v=1799700000" defer></script>
-  <script src="js/cj-shop.js?v=1799700000" defer></script>
-<script src="js/join-plus.js?v=1799700000" defer></script>
-<script src="js/house-ads.js?v=1799700000"></script>
+<script src="js/appnav.js?v=1799800000"></script>
+<script src="js/fb-feed.js?v=1799800000"></script>
+<script src="js/owner.js?v=1799800000" defer></script>
+<script src="js/messages.js?v=1799800000"></script>
+<script src="js/videos.js?v=1799800000" defer></script>
+
+<script src="js/live.js?v=1799800000" defer></script>
+<script src="js/friends.js?v=1799800000" defer></script>
+<script src="js/social.js?v=1799800000"></script>
+<script src="js/coins.js?v=1799800000"></script>
+<script src="js/gifts-plus.js?v=1799800000" defer></script>
+<script src="js/gold-icons.js?v=1799800000" defer></script>
+<script src="js/people.js?v=1799800000"></script>
+
+
+<script src="js/social-login.js?v=1799800000"></script>
+<script src="js/push.js?v=1799800000"></script>
+<script src="js/email-find.js?v=1799800000"></script>
+<script src="js/verify.js?v=1799800000"></script>
+<script src="js/biolock.js?v=1799800000"></script>
+<script src="js/engage.js?v=1799800000"></script>
+<script src="js/visitors.js?v=1799800000" defer></script>
+<script src="js/presence.js?v=1799800000" defer></script>
+<script src="js/ai-widget.js?v=1799800000"></script>
+<script src="js/shop-catalog-data.js?v=1799800000" defer></script>
+<script src="js/shop-luxury.js?v=1799800000" defer></script>
+<script src="js/shop-plus.js?v=1799800000" defer></script>
+  <script src="js/cj-shop.js?v=1799800000" defer></script>
+<script src="js/join-plus.js?v=1799800000" defer></script>
+<script src="js/house-ads.js?v=1799800000"></script>
 <script>
 /* Offline music shelf: songs saved to this device (from here, or automatically
  * when played — the service worker stores them) keep playing with no internet. */
@@ -2280,9 +2280,9 @@ body[data-view="mwtv"].tw-sndcatch #tw-sndcatch{pointer-events:auto}
   refresh(); paintNet(); setTimeout(refresh, 4000);
 })();
 </script>
-<script src="js/jarvis-catalog.js?v=1799700000" defer></script>
-<script src="js/jarvis-widget.js?v=1799700000" defer></script>
-<script src="js/live-decks-247.js?v=1799700000" defer></script>
+<script src="js/jarvis-catalog.js?v=1799800000" defer></script>
+<script src="js/jarvis-widget.js?v=1799800000" defer></script>
+<script>window.MW_show={start:function(){},stop:function(){}};window.MW_welcome=function(){};(function(){var loaded=false;function loadDJ(){if(loaded)return;loaded=true;var x=document.createElement("script");x.src="js/dj.js?v=1799800000";document.body.appendChild(x);}function check(){if(["#dj","#mwtv"].includes(location.hash))loadDJ();}addEventListener("hashchange",check);check();})();</script><script src="js/live-decks-247.js?v=1799800000" defer></script>
 <footer style="text-align:center;padding:20px;background:#0a0703"><a href="/angels.html" style="color:#e8c15a">Angels</a> · <a href="/music-archive.html" style="color:#e8c15a">Music Archive — Radio Channel</a><br><span style="color:#f5e6c4">meechiesworldinc.com — MWTV all day · Grant Boy Records</span></footer>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a668fc782dcba2e8',t:'MTc5NjcwMzcxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a668fc782dcba2e8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

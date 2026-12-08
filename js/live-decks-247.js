@@ -33,6 +33,6 @@ var enGo=document.getElementById("en-go"),enMute=document.getElementById("en-mut
 function enterSite(sound){try{sessionStorage.setItem("mw_entered","1");}catch(_){}if(enterEl)enterEl.hidden=true;document.documentElement.style.overflow="";if(sound)startRadio();}
 if(enGo)enGo.addEventListener("click",function(e){e.stopPropagation();enterSite(true);});
 if(enMute)enMute.addEventListener("click",function(e){e.stopPropagation();enterSite(false);});
-window.MW_LIVE_DECKS={start:startRadio,pause:pauseRadio,isPlaying:function(){return playing;},count:CAT.length,suno:SUNO.length,source:"suno-embed-444-enter-click"};
+if(enGo){enGo.disabled=false;enGo.textContent="▶ ENTER MEECHIE'S WORLD";}window.MW_LIVE_DECKS={start:startRadio,pause:pauseRadio,isPlaying:function(){return playing;},count:CAT.length,suno:SUNO.length,source:"suno-embed-444-enter-click"};
 load();
 })();
