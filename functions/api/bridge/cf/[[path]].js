@@ -50,7 +50,7 @@ export async function onRequest(context) {
 
   const headers = new Headers(request.headers);
   headers.delete("host");
-  const init = { method: request.method, headers, redirect: "manual" };
+  const init = { method: request.method, headers, redirect: "manual", signal: AbortSignal.timeout(8000) };
   if (request.method !== "GET" && request.method !== "HEAD" && request.body) {
     init.body = request.body;
     init.duplex = "half"; // required by the runtime when streaming a request body through
