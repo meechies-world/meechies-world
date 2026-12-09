@@ -135,7 +135,7 @@ function orderGrids() {
   function buildChips(list) {
     const have = [["all", "All"]];
     for (const [k, label] of CATS) if (list.some((c) => inCat(c, k))) have.push([k, label]);
-    if (list.some((c) => inCat(c, "under20"))) have.push(["under20", "Under $20 Under $20"]);
+    if (list.some((c) => inCat(c, "under20"))) have.push(["under20", "Under $20"]);
     if (!have.some((h) => h[0] === cat)) cat = "all";
     const sig = have.map((h) => h[0]).join();
     if (chips.dataset.sig === sig) { chips.querySelectorAll(".sp-chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === cat))); return; }

@@ -226,7 +226,7 @@
         var c = canvas(), ctx = c.getContext('2d'), y = 420, vy = 0, frame = 0, roofs = [{ x: 0, w: 420 }, { x: 520, w: 320 }, { x: 940, w: 320 }];
         function jump() { if (playing && y >= 419) vy = -17; }
         c.onclick = jump; pads.innerHTML = '<button type="button">⬆ JUMP</button>'; pads.querySelector('button').onclick = jump;
-        document.onkeydown = function (e) { if (e.code === 'Space') { e.preventDefault(); jump(); } };
+        document.onkeydown = function (e) { if (playing && e.code === 'Space' && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) { e.preventDefault(); jump(); } };
         (function loop() {
           if (!playing) return;
           frame++; vy += .8; y += vy;
