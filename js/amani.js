@@ -99,7 +99,7 @@
       const r = await fetch("/api/ai", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok() }, body: JSON.stringify({ model: TTS_MODEL, speaker: TTS_SPEAKER, text }) });
       if (!r.ok || !/^audio\//.test(r.headers.get("content-type") || "")) throw new Error("tts");
       const url = URL.createObjectURL(await r.blob());
-      const audio = new Audio(url);
+      const audio = new Audio(url); audio.__mwVoice = 1;
       speaking = { audio, btn };
       btn.textContent = "⏹ Stop";
       audio.onended = () => { if (speaking && speaking.audio === audio) stopSpeak(); URL.revokeObjectURL(url); };

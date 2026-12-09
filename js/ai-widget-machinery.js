@@ -112,7 +112,7 @@
      speaker toggle, Talk start): that priming is what lets iOS allow the
      same element to play the real answer when it arrives a moment later. */
   let spkAudio = null, spkPrimed = false, speakSeq = 0;
-  function primeSpeakAudio() { try { if (spkPrimed) return; if (!spkAudio) { spkAudio = new Audio(); spkAudio.preload = "auto"; spkAudio.playsInline = true; spkAudio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; } spkAudio.muted = true; const p = spkAudio.play(); const settle = () => { try { spkAudio.pause(); spkAudio.muted = false; } catch (_) {} }; if (p && p.then) p.then(() => { spkPrimed = true; settle(); }).catch(settle); else { spkPrimed = true; settle(); } } catch (_) {} }
+  function primeSpeakAudio() { try { if (spkPrimed) return; if (!spkAudio) { spkAudio = new Audio(); spkAudio.__mwVoice = 1; spkAudio.preload = "auto"; spkAudio.playsInline = true; spkAudio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; } spkAudio.muted = true; const p = spkAudio.play(); const settle = () => { try { spkAudio.pause(); spkAudio.muted = false; } catch (_) {} }; if (p && p.then) p.then(() => { spkPrimed = true; settle(); }).catch(settle); else { spkPrimed = true; settle(); } } catch (_) {} }
   function haltSpeak() { speakSeq++; try { if (spkAudio) spkAudio.pause(); } catch (_) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (_) {} }
   function speakDevice(clean, seq) {
     if (seq !== speakSeq || !("speechSynthesis" in window)) return;
@@ -238,7 +238,7 @@
         if (r.ok && /^audio\//.test(r.headers.get("content-type") || "")) {
           const url = URL.createObjectURL(await r.blob());
           played = await new Promise((res) => {
-            const a = new Audio(url); talk.audio = a;
+            const a = new Audio(url); a.__mwVoice = 1; talk.audio = a;
             a.onended = () => { URL.revokeObjectURL(url); res(true); };
             a.onerror = () => { URL.revokeObjectURL(url); res(false); };
             a.play().catch(() => res(false));

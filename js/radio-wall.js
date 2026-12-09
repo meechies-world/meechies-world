@@ -7,7 +7,9 @@ if(window.__MW_RADIO_WALL__)return;window.__MW_RADIO_WALL__=true;
 var SUNO_HOST="d2lwuy8qc234o3.cloudfront.net";
 var BLOCK_RE=/reverbnation\.com|fastcast4u\.com|scene12-brotherhood|lifeline\/radio-(playlist|dayparts)\.json|\/api\/rn-sync|halalmusic|soundclick\.com/i;
 function onDjSide(){return /(^#dj\b|^#dj\/)/.test(location.hash||"");}
-function isSunoRadio(el){try{var s=el.currentSrc||el.src||"";return el.id==="mw-radio-audio";}catch(_){return false;}}
+function isSunoRadio(el){try{return el.id==="mw-radio-audio"||isUserVoice(el);}catch(_){return false;}}
+/* Not songs: voice notes / audio posts the member taps (visible controls), walkie + AI speech (flagged). */
+function isUserVoice(el){try{return !!el.__mwVoice||el.hasAttribute("controls");}catch(_){return false;}}
 function blockedSrc(s){return !!s&&BLOCK_RE.test(String(s));}
 /* 1) Playback wall: no non-Suno AUDIO plays on main. Video (MWTV/VOD) untouched
       unless its src is a blocked old-song source. Explicit #dj booth exempt. */
@@ -42,7 +44,7 @@ try{
 function sweep(){
  if(onDjSide())return;
  try{document.querySelectorAll("audio").forEach(function(a){
-  if(a.id==="mw-radio-audio")return;
+  if(isSunoRadio(a))return;
   if(!a.paused){try{a.pause();}catch(_){}}
   a.muted=true;a.removeAttribute("autoplay");
  });}catch(_){}
@@ -55,7 +57,7 @@ try{
  }
  document.addEventListener("play",function(e){
   var el=e.target;
-  if(el&&el.tagName==="AUDIO"&&el.id!=="mw-radio-audio"&&!onDjSide()){try{el.pause();el.muted=true;}catch(_){}}
+  if(el&&el.tagName==="AUDIO"&&!isSunoRadio(el)&&!onDjSide()){try{el.pause();el.muted=true;}catch(_){}}
  },true);
  addEventListener("hashchange",sweep);
  setInterval(sweep,4000);

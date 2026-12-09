@@ -193,7 +193,7 @@
       '<h4 class="ab-feedtitle">ANGEL POSTS</h4>' +
       '<div id="ab-feed">' + ANGELS.map(postHTML).join("") + "</div>";
     var grid = wrap.querySelector(".grid-2");
-    if (grid) wrap.insertBefore(sec, grid); else wrap.appendChild(sec);
+    if (grid && grid.parentNode) grid.parentNode.insertBefore(sec, grid); else wrap.appendChild(sec);
     hydrate(sec);
 
     sec.addEventListener("click", function (e) {
