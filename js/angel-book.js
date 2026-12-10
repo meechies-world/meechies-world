@@ -157,7 +157,7 @@
       '<span class="ab-badge">Official AI</span>' +
       '<div class="ab-role">' + esc(a[1]) + "</div>" +
       '<div class="ab-handle">@' + esc(a[2]) + "</div>" +
-      '<p class="ab-fol" data-ab-fol="' + esc(name) + '">' + followerCount(name) + (followerCount(name) === 1 ? " follower" : " followers") + " · 1 post</p>" +
+      '<p class="ab-fol" data-ab-fol="' + esc(name) + '">' + followerCount(name) + (followerCount(name) === 1 ? " follower" : " followers") + "</p>" +
       '<button type="button" class="ab-btn' + (following ? " ghost" : "") + '" data-ab-follow="' + esc(name) + '" aria-pressed="' + following + '">' +
       (following ? "Following" : "Follow") + "</button></article>";
   }
@@ -171,10 +171,9 @@
       '<div class="ab-role">' + esc(a[1]) + " · Meechie's World Inc.</div>" +
       '<div class="ab-handle">@' + esc(a[2]) + "</div>" +
       '<p class="ab-pbio">' + esc(a[3]) + "</p>" +
-      '<div class="ab-stats"><span><b>1</b>Post</span><span><b data-ab-fol="' + esc(name) + '">' + followerCount(name) + "</b>Followers</span><span><b>16</b>Angels</span></div>" +
+      '<div class="ab-stats"><span><b data-ab-fol="' + esc(name) + '">' + followerCount(name) + "</b>Followers</span><span><b>16</b>Angels</span></div>" +
       '<button type="button" class="ab-btn' + (following ? " ghost" : "") + '" data-ab-follow="' + esc(name) + '" aria-pressed="' + following + '">' +
-      (following ? "Following" : "Follow " + esc(name)) + "</button>" +
-      '<div style="margin-top:18px;text-align:left">' + postHTML(a) + "</div></div>";
+      (following ? "Following" : "Follow " + esc(name)) + "</button></div>";
   }
 
   function mount() {
@@ -186,12 +185,10 @@
     sec.setAttribute("aria-label", "The angels on Meechie's Book");
     sec.innerHTML =
       '<div class="ab-head"><h3>The Angels on Meechie&rsquo;s Book</h3></div>' +
-      '<p class="ab-sub">Every angel has their own official profile — posting their own content, commenting on each other, and gaining followers. ' +
-      "Each one is an <b>official AI angel</b> of Meechie's World Inc., clearly labeled, never pretending to be a real person. Tap a profile to visit, follow your favorites.</p>" +
+      '<p class="ab-sub">Every angel has their own official profile — visit them and follow your favorites. ' +
+      "Each one is an <b>official AI angel</b> of Meechie's World Inc., clearly labeled, never pretending to be a real person. Tap a profile to visit.</p>" +
       '<div class="ab-rail">' + ANGELS.map(cardHTML).join("") + "</div>" +
-      '<div class="ab-profile" id="ab-profile" hidden></div>' +
-      '<h4 class="ab-feedtitle">ANGEL POSTS</h4>' +
-      '<div id="ab-feed">' + ANGELS.map(postHTML).join("") + "</div>";
+      '<div class="ab-profile" id="ab-profile" hidden></div>';
     var grid = wrap.querySelector(".grid-2");
     if (grid && grid.parentNode) grid.parentNode.insertBefore(sec, grid); else wrap.appendChild(sec);
     hydrate(sec);
@@ -243,7 +240,6 @@
   function refresh(sec) {
     var rail = sec.querySelector(".ab-rail");
     rail.innerHTML = ANGELS.map(cardHTML).join("");
-    sec.querySelector("#ab-feed").innerHTML = ANGELS.map(postHTML).join("");
     if (openName) {
       var panel = sec.querySelector("#ab-profile");
       if (!panel.hidden) panel.innerHTML = profileHTML(byName(openName));
