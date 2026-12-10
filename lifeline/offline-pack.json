@@ -1,17 +1,15 @@
 {
- "v": "1794615927",
+ "v": "1796939760",
  "files": [
   {
    "url": "/lifeline/audio/f68448245c2242dfa9d8.mp3",
    "bytes": 5747109,
-   "kind": "radio",
-   "etag": "\"55ef113032250d4499e5751131a683e1\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/304e7d94a0194befa066.mp3",
    "bytes": 6083784,
-   "kind": "radio",
-   "etag": "\"33b57e14e3ade870d064873b7b8fcaa6\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/33c9cc66b6b04e13b2e4.mp3",
@@ -22,13 +20,13 @@
   {
    "url": "/lifeline/audio/1879e7272d87462aacb6.mp3",
    "bytes": 4522676,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"45645fb6e0b90586759c602885d76a4d\""
   },
   {
    "url": "/lifeline/audio/rn3358975939etpg.mp3",
    "bytes": 2390773,
-   "kind": "radio",
-   "etag": "\"651688c93066f57d9ed6b6cb98d113ae\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/rn33640782x86us8.mp3",
@@ -51,13 +49,13 @@
   {
    "url": "/lifeline/audio/rn33687876p0ki6d.mp3",
    "bytes": 5174773,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"3edac099f5bd4b468be06ee67551dcb8\""
   },
   {
    "url": "/lifeline/audio/rn33707260ka0and.mp3",
    "bytes": 6592426,
-   "kind": "radio",
-   "etag": "\"c9c5d6c164580a7d33d6bd6233186acd\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/rn33707538fnsun4.mp3",
@@ -68,8 +66,7 @@
   {
    "url": "/lifeline/audio/rn33728774812jhk.mp3",
    "bytes": 5872068,
-   "kind": "radio",
-   "etag": "\"3e5cf775858e59ae109de1a5e5b54d17\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/rn33730755l2l3xw.mp3",
@@ -80,8 +77,7 @@
   {
    "url": "/lifeline/audio/rn337519384zlron.mp3",
    "bytes": 3378090,
-   "kind": "radio",
-   "etag": "\"c9ddb512d495c9582d29fa0a167b7ed1\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/a9da82beaeba46b4ac4e.mp3",
@@ -109,8 +105,7 @@
   {
    "url": "/lifeline/audio/44605806dac14635be39.mp3",
    "bytes": 5278472,
-   "kind": "radio",
-   "etag": "\"10c48ed8e10d81ed5845755a9d9550a7\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/561078ead1a4481bbed0.mp3",
@@ -151,7 +146,8 @@
   {
    "url": "/lifeline/audio/663aee6c306c4e81810b.mp3",
    "bytes": 6820762,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"f2dbdb4e78553471bd95f3dcdf555750\""
   },
   {
    "url": "/lifeline/audio/c340e5725d8e4c6e94d6.mp3",
@@ -168,7 +164,8 @@
   {
    "url": "/lifeline/audio/f1bfa6012cc14d2eaa96.mp3",
    "bytes": 5980790,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"0b166ea9b7d7483f70244c8e2fde1acc\""
   },
   {
    "url": "/lifeline/audio/rn33117266i6fh5u.mp3",
@@ -191,7 +188,8 @@
   {
    "url": "/lifeline/audio/rn33481139kesu4v.mp3",
    "bytes": 8489977,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"a16217ff5ca54327e6a2de8feef0a26b\""
   },
   {
    "url": "/lifeline/audio/rn33481163llp2bm.mp3",
@@ -202,7 +200,8 @@
   {
    "url": "/lifeline/audio/rn33483912d2u1px.mp3",
    "bytes": 6873734,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"8384e3b2bb114cacc93bedf123cffb6f\""
   },
   {
    "url": "/lifeline/audio/rn33578337wlvkc8.mp3",
@@ -225,7 +224,8 @@
   {
    "url": "/lifeline/audio/rn336809020rx8ad.mp3",
    "bytes": 4494323,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"c642bb20af9798cd453f15d1a94798b2\""
   },
   {
    "url": "/lifeline/audio/rn337173128y2scs.mp3",
@@ -236,19 +236,18 @@
   {
    "url": "/lifeline/audio/rn337356134yg4z9.mp3",
    "bytes": 3874872,
-   "kind": "radio"
+   "kind": "radio",
+   "etag": "\"7bf4a015e1a52f136eb2410ef1706069\""
   },
   {
    "url": "/lifeline/audio/rn33737042339dfd.mp3",
    "bytes": 3881782,
-   "kind": "radio",
-   "etag": "\"09849447dfb0144c75fc87505f149170\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/a00905ce8d724992bd9b.mp3",
    "bytes": 4041221,
-   "kind": "radio",
-   "etag": "\"a251af03ac1784fe2fe31c17d6ff76eb\""
+   "kind": "radio"
   },
   {
    "url": "/lifeline/audio/d2508c08cef1426aa801.mp3",
@@ -313,7 +312,8 @@
   {
    "url": "/media/spmw-ep3-p1.mp4",
    "bytes": 20943552,
-   "kind": "tv-show"
+   "kind": "tv-show",
+   "etag": "\"8d38f1088a2ab7dda970dc3f11ba7ed0\""
   },
   {
    "url": "/media/spmw-ep3-p2.mp4",
@@ -354,23 +354,25 @@
   {
    "url": "/media/squishy-saga-s1e1-p2.mp4",
    "bytes": 12514584,
-   "kind": "tv-show",
-   "etag": "\"b751542bebd09ac25ce6e242d53d6595\""
+   "kind": "tv-show"
   },
   {
    "url": "/media/squishy-saga-s1e1-part2.mp4",
    "bytes": 23869331,
-   "kind": "tv-show"
+   "kind": "tv-show",
+   "etag": "\"2f9670b7a83783f3978b914311c3ba87\""
   },
   {
    "url": "/media/my-empire-commercial-v2.mp4",
    "bytes": 5797914,
-   "kind": "tv-break"
+   "kind": "tv-break",
+   "etag": "\"15c732dd217fefc1ce75d9cab324aa7e\""
   },
   {
    "url": "/media/spot-bandz.mp4",
    "bytes": 15691178,
-   "kind": "tv-break"
+   "kind": "tv-break",
+   "etag": "\"861cdf3fd9cde135ac1b609c76af1503\""
   },
   {
    "url": "/media/my-empire-8oclock.mp4",
