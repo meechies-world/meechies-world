@@ -62,5 +62,34 @@ try{
  addEventListener("hashchange",sweep);
  setInterval(sweep,4000);
 }catch(_){}
+/* 4) Malik law 2026-12-14: scrolling past a feed video/post STOPS it —
+      pause when out of view, no audio bleeding. Native video/audio pause
+      (fires pause -> radio resumes via MW_videoSound). TikTok iframes are
+      cross-origin with no pause API: an interacted-with embed is blanked
+      out of view (guaranteed silence) and restored when scrolled back. */
+try{
+ var feedIO=null;
+ function feedRatio(el){var r=el.getBoundingClientRect();if(!r.height)return 0;var vh=window.innerHeight||document.documentElement.clientHeight||0;var vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));return vis/Math.min(r.height,vh||r.height);}
+ function feedStop(el){
+  if(el.tagName==="VIDEO"||el.tagName==="AUDIO"){if(!el.paused){try{el.pause();}catch(_){}}return;}
+  if(el.tagName==="IFRAME"&&el.__mwArmed&&!el.__mwStopped){el.__mwStopped=true;el.__mwSrc=el.getAttribute("src")||el.__mwSrc||"";try{el.src="about:blank";}catch(_){}
+   try{if(!document.querySelectorAll("#feed video,#feed audio").length||![].some.call(document.querySelectorAll("#feed video,#feed audio"),function(m){return !m.paused&&!m.muted;})){if(window.MW_videoSound&&MW_videoSound.end)MW_videoSound.end();}}catch(_){}}
+ }
+ function feedBack(el){if(el.tagName==="IFRAME"&&el.__mwStopped&&el.__mwSrc){el.__mwStopped=false;try{el.src=el.__mwSrc;}catch(_){}}}
+ function feedScan(){
+  var els=document.querySelectorAll("#feed video,#feed audio,#feed iframe.ttvid");
+  els.forEach(function(el){
+   if(el.tagName==="IFRAME"&&!el.__mwArmWired){el.__mwArmWired=true;var arm=function(){el.__mwArmed=true;};el.addEventListener("pointerdown",arm,true);el.addEventListener("focus",arm,true);if(el.parentNode)el.parentNode.addEventListener("pointerdown",arm,true);}
+   if(feedIO&&!el.__mwFeedObserved){el.__mwFeedObserved=true;feedIO.observe(el);}
+  });
+ }
+ if(window.IntersectionObserver){
+  feedIO=new IntersectionObserver(function(entries){entries.forEach(function(en){var el=en.target;if(!en.isIntersecting||feedRatio(el)<0.25)feedStop(el);else if(feedRatio(el)>=0.25)feedBack(el);});},{threshold:[0,0.25,0.5]});
+  var feedStart=function(){feedScan();try{new MutationObserver(feedScan).observe(document.documentElement,{childList:true,subtree:true});}catch(_){}};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",feedStart);else feedStart();
+  setInterval(feedScan,4000);
+ }
+ window.MW_FEED_PAUSE={scan:feedScan,stop:feedStop,ratio:feedRatio};
+}catch(_){}
 window.MW_RADIO_WALL={sunoHost:SUNO_HOST,mainOnly:"grant-boy-suno-444",djSide:onDjSide};
 })();
