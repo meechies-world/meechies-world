@@ -26,11 +26,11 @@ footer{padding:22px;text-align:center;color:#a98f4e;font-size:13px;line-height:1
    connected and links are created. Buy click -> Stripe checkout -> webhook
    /api/stripe-webhook auto-orders from supplier. Empty link = order email
    fallback so no sale is ever lost. */
-var PAYLINKS={"lav-mics":"","spin-scrubber":"","charging-station":"","mini-vacuum":"","pet-roller":"","hand-warmer":"","squishy-bundle":"","mw-hoodie":""};
 function buy(slug,name,price){
-  var link=PAYLINKS[slug];
-  if(link){location.href=link+(link.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(slug);return;}
-  location.href='mailto:meechiesworldinc@gmail.com?subject='+encodeURIComponent('ORDER: '+name+' $'+price.toFixed(2))+'&body='+encodeURIComponent('I want to order: '+name+' ($'+price.toFixed(2)+')\nName:\nShipping address:\nPhone:');
+  fetch('/api/store-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:slug})})
+  .then(function(r){return r.json();})
+  .then(function(j){ if(j&&j.url){location.href=j.url;} else { throw new Error('no url'); } })
+  .catch(function(){ location.href='mailto:meechiesworldinc@gmail.com?subject='+encodeURIComponent('ORDER: '+name+' $'+price.toFixed(2))+'&body='+encodeURIComponent('I want to order: '+name+' ($'+price.toFixed(2)+')\nName:\nShipping address:\nPhone:'); });
 }
 if(location.search.indexOf('paid=1')>-1){document.querySelector('.trust').insertAdjacentHTML('afterend','<p style="text-align:center;color:#ffe9a8;font-size:18px">👑 Payment received — your order is being placed with our supplier now. Tracking will be emailed to you.</p>');}
 </script></body></html>
