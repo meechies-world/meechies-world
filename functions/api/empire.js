@@ -22,7 +22,7 @@
  * total — no second compression generation was taken. */
 import { json, userFrom, isAdmin } from "../../lib/cf.js";
 
-const PARTS = [1, 2, 3, 4, 5, 6].map((n) => "/media/my-empire-ep1-v3-p" + n + ".mp4");
+const PARTS = ["/media/my-empire-ep1.mp4"];
 
 export async function onRequest({ request, env }) {
   if (!env.DB) return json({ error: "Database not connected." }, 503);
@@ -30,5 +30,5 @@ export async function onRequest({ request, env }) {
   const u = await userFrom(request, env);
   if (!u) return json({ error: "Sign in first." }, 401);
   if (!(await isAdmin(env, u.id))) return json({ error: "Owner only." }, 403);
-  return json({ ok: true, title: "MY EMPIRE — Episode 1", cut: "v3", totalDur: 1043.5, parts: PARTS });
+  return json({ ok: true, title: "MY EMPIRE — Episode 1", cut: "v6", totalDur: 924.3, parts: PARTS });
 }

@@ -25,7 +25,7 @@ video{width:100%;border-radius:10px;background:#000}
 <div class="card">
 <div id="gate">Checking your owner sign-in…</div>
 <div id="stage" hidden>
-<video id="player" controls playsinline preload="metadata"></video>
+<video id="player" controls playsinline preload="auto"></video>
 <video id="warmer" hidden preload="auto" muted></video>
 <div class="meta" id="partline"></div>
 </div>
@@ -68,7 +68,7 @@ video{width:100%;border-radius:10px;background:#000}
   function playPart(n) {
     cur = n;
     player.src = parts[n];
-    partline.textContent = "Part " + (n + 1) + " of " + parts.length + " — the parts chain on their own; the full episode is 17:23.";
+    partline.textContent = "Part " + (n + 1) + " of " + parts.length + " — the parts chain on their own; the full episode is 15:24.";
     var p = player.play(); if (p && p.catch) p.catch(function () {});
     if (parts[n + 1]) { warmer.src = parts[n + 1]; }
   }
@@ -91,10 +91,10 @@ video{width:100%;border-radius:10px;background:#000}
     const j = await r.json().catch(() => null);
     if (!r.ok || !j || !Array.isArray(j.parts) || !j.parts.length) { refuse(); return; }
     parts = j.parts;
-    gate.textContent = "Owner verified — MY EMPIRE, Episode 1 (v2). Tap play.";
+    gate.textContent = "Owner verified — MY EMPIRE, Episode 1 (v6). Tap play.";
     stage.hidden = false;
     player.src = parts[0];
-    partline.textContent = "Full episode, " + fmt(j.totalDur || 1043) + " — " + parts.length + " parts that chain on their own.";
+    partline.textContent = "Full episode, " + fmt(j.totalDur || 924) + " — " + parts.length + " parts that chain on their own.";
     if (parts[1]) warmer.src = parts[1];
   })().catch(function () { refuse(); });
 })();
