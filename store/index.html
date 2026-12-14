@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meechie's World Store — Trending Picks, Malik's Prices</title>
+<meta name="description" content="Meechie's World Inc store: trending tech, home, pet and merch picks at Malik's prices. Ships 3-8 days, tracking on every order.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0703;color:#f5e9c9;font-family:Georgia,'Times New Roman',serif}
+header{padding:28px 18px 10px;text-align:center;background:radial-gradient(ellipse 80% 300px at 50% 0,rgba(232,193,90,.22),transparent 70%)}
+h1{margin:0;font-size:clamp(28px,6vw,46px);letter-spacing:2px;color:#e8c15a;text-transform:uppercase}
+.sub{color:#cbb26a;margin:6px 0 0}.trust{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:12px;font-size:14px;color:#ffe9a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:16px;max-width:1180px;margin:auto}
+.card{background:#171208;border:1px solid #453716;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .ic{font-size:44px;text-align:center;padding:14px;background:radial-gradient(circle,rgba(232,193,90,.18),transparent 70%);border-radius:10px}
+.card h2{margin:0;font-size:19px;color:#ffe9a8}.card p{margin:0;color:#d8c690;font-size:14px;line-height:1.45}
+.price{font-size:26px;color:#e8c15a;font-weight:bold}.badge{font-size:12px;color:#0a0703;background:#e8c15a;border-radius:20px;padding:2px 10px;align-self:flex-start;font-weight:bold}
+button{background:linear-gradient(180deg,#ffe9a8,#c79a2e);border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer;color:#171208}
+button:active{transform:scale(.98)}footer{padding:22px;text-align:center;color:#a98f4e;font-size:13px;line-height:1.6}
+a{color:#ffe9a8}
+</style></head><body>
+<header><h1>👑 Meechie's World Store</h1><p class="sub">Trending picks. Malik's prices. Global, not local.</p></header>
+<div class="trust"><span>🔒 Secure checkout</span><span>📦 Tracking on every order</span><span>↩️ 30-day returns</span><span>🚚 Ships 3–8 days</span></div>
+<main class="grid" id="grid"></main>
+<footer>30-day returns on unused items · Defective/damaged: free replacement or refund with photo proof · Questions: <a href="mailto:meechiesworldinc@gmail.com">meechiesworldinc@gmail.com</a> · <a href="/">← Back to Meechie's World</a></footer>
+<script>
+var PRODUCTS=[
+{id:"lav-mics",ic:"🎙️",name:"Wireless Lav Mics 2-Pack",price:29.99,cat:"Tech",desc:"Clip-on wireless mics for lives, videos and content. Malik demos these himself."},
+{id:"spin-scrubber",ic:"🧽",name:"Electric Spin Scrubber 7-in-1",price:44.99,cat:"Home",desc:"Power scrubbing for bathroom, kitchen and tile. Seven heads, rechargeable."},
+{id:"charger-3in1",ic:"🔌",name:"3-in-1 Charging Station",price:29.99,cat:"Tech",desc:"Phone, watch and earbuds charging in one clean stand."},
+{id:"mini-vacuum",ic:"🧹",name:"Mini Desktop Vacuum",price:19.99,cat:"Home",desc:"Crumbs, dust and desk mess gone in seconds. USB rechargeable."},
+{id:"pet-roller",ic:"🐾",name:"Pet Hair Roller — Self-Cleaning",price:14.99,cat:"Pet",desc:"Rolls pet hair off couches, beds and clothes. No refills, empties in one click."},
+{id:"hand-warmer",ic:"🔥",name:"Rechargeable Hand Warmer",price:19.99,cat:"Tech",desc:"Pocket heat for cold days, doubles as a power bank."},
+{id:"squishy-bundle",ic:"🧸",name:"Squishy Bundle",price:14.99,cat:"Kids",desc:"The squishy bundle everybody's grabbing. Soft, slow-rising, gift-ready."},
+{id:"mw-hoodie",ic:"👑",name:"Meechie's World Hoodie",price:49.99,cat:"Merch",desc:"Black and gold movement hoodie. More than clothing — it's a movement."}
+];
+/* Stripe Payment Links slot in here per product id when Stripe is connected.
+   Until then Buy opens an order request so no sale is lost and no fake checkout is shown. */
+var PAYLINKS={};
+var grid=document.getElementById('grid');
+PRODUCTS.forEach(function(p){
+ var c=document.createElement('section');c.className='card';
+ c.innerHTML='<div class="ic">'+p.ic+'</div><span class="badge">Ships 3–8 days</span><h2>'+p.name+'</h2><p>'+p.desc+'</p><div class="price">$'+p.price.toFixed(2)+'</div>';
+ var b=document.createElement('button');b.textContent='Buy Now — $'+p.price.toFixed(2);
+ b.onclick=function(){
+   if(PAYLINKS[p.id]){location.href=PAYLINKS[p.id];return;}
+   location.href='mailto:meechiesworldinc@gmail.com?subject='+encodeURIComponent('ORDER: '+p.name+' $'+p.price.toFixed(2))+'&body='+encodeURIComponent('I want to order: '+p.name+' ($'+p.price.toFixed(2)+')\nName:\nShipping address:\nPhone:');
+ };
+ c.appendChild(b);grid.appendChild(c);
+});
+</script></body></html>
