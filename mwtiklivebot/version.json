@@ -1,9 +1,11 @@
 {
-  "build": "2026-12-13-onetap",
+  "build": "2026-12-16-chat-offline-fix",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-install-dec13-onetap.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-install-dec13-onetap.zip",
-  "sha256": "b218d9431172cb83a8c091d829934138bd0a4b4bd65edfad46f2d4fc076efd15",
-  "size": 35430568,
-  "notes": "1-tap install, guided setup, premium icons, Talk fixes. Keeps settings, store, character, license."
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-chat-offline-fix-dec16.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-chat-offline-fix-dec16.zip",
+  "sha256": "48ebc7dd7cd8afde3bf370911392bacad760b71069ba52d1ef1363382748b8ac",
+  "size": 132745,
+  "notes": "Fixes Armonia chat saying live is offline when you are live. Press Upgrade, no reinstall.",
+  "min_version": "1.0.0",
+  "released": "2026-12-16T22:21:19Z"
 }
