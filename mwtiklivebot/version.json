@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-16-chat-offline-fix",
+  "build": "2026-12-16-competitor-gaps",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-chat-offline-fix-dec16.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-chat-offline-fix-dec16.zip",
-  "sha256": "48ebc7dd7cd8afde3bf370911392bacad760b71069ba52d1ef1363382748b8ac",
-  "size": 132745,
-  "notes": "Fixes Armonia chat saying live is offline when you are live. Press Upgrade, no reinstall.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps-dec16.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps-dec16.zip",
+  "sha256": "61b837e87e0826eab0261ce6d30bd4a02150823d98b153291354d953b577f223",
+  "size": 213090,
+  "notes": "Competitor gaps update: priority lanes gift/product/greeting/chat, barge-in, anti-spam, captions, Live Simulator, exact-price guard, deep-search source card, auto-reconnect.",
   "min_version": "1.0.0",
-  "released": "2026-12-16T22:21:19Z"
+  "released": "2026-12-16T22:48:20Z"
 }
