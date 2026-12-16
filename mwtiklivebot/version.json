@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-16-competitor-gaps",
+  "build": "2026-12-16-competitor-gaps2",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps-dec16.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps-dec16.zip",
-  "sha256": "61b837e87e0826eab0261ce6d30bd4a02150823d98b153291354d953b577f223",
-  "size": 213090,
-  "notes": "Competitor gaps update: priority lanes gift/product/greeting/chat, barge-in, anti-spam, captions, Live Simulator, exact-price guard, deep-search source card, auto-reconnect.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps2-dec16.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps2-dec16.zip",
+  "sha256": "4a339bf7229f7d29cbc34df27f2ef053a0f6647b03cb3287029b77445c7815aa",
+  "size": 270765,
+  "notes": "Finished competitor upgrade: brain-line captions on stage, deep-search instant ack and source card, capped auto-reconnect, Live Simulator button.",
   "min_version": "1.0.0",
-  "released": "2026-12-16T22:48:20Z"
+  "released": "2026-12-16T23:15:04Z"
 }
