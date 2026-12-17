@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-16-all-weakness",
+  "build": "2026-12-17-lipsync-everywhere",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-all-weakness-dec16.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-all-weakness-dec16.zip",
-  "sha256": "a1b0b04e59257988c9841ad8ac4add1cc02f935a4fd5f538e355cd26ddb4de6d",
-  "size": 703408,
-  "notes": "All-weakness upgrade: games/search/TV spoken jobs wired, TV and search attach on Go LIVE, priority queue in classic dashboard, conflicting Quilt price refused everywhere, deep-search sources once, graphic inline, installer ships games, hardened build fixed.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-lipsync-dec17.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-lipsync-dec17.zip",
+  "sha256": "f57a007b9476a091cbca11f5d6b7539ab281513529dea18584ba9469aee8022d",
+  "size": 1696794,
+  "notes": "Lip sync everywhere: her lips move on stage, dashboard and web portrait with her real words, syllable by syllable.",
   "min_version": "1.0.0",
-  "released": "2026-12-17T01:14:27Z"
+  "released": "2026-12-17T07:59:53Z"
 }
