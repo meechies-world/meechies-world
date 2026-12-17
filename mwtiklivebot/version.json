@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-17-lipsync-everywhere",
+  "build": "2026-12-17-showmanship-lipsync",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-lipsync-dec17.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-lipsync-dec17.zip",
-  "sha256": "f57a007b9476a091cbca11f5d6b7539ab281513529dea18584ba9469aee8022d",
-  "size": 1696794,
-  "notes": "Lip sync everywhere: her lips move on stage, dashboard and web portrait with her real words, syllable by syllable.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-showmanship-lipsync-dec17.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-showmanship-lipsync-dec17.zip",
+  "sha256": "705bb0a8807b6bf28d51aba199e0478bc57d6b88e6ba02433ef8664da580f32d",
+  "size": 530750,
+  "notes": "Showmanship + lip sync: Armonia greets, reacts and hosts like a real person, and her lips move with her real words on stage, dashboard and web.",
   "min_version": "1.0.0",
-  "released": "2026-12-17T07:59:53Z"
+  "released": "2026-12-17T08:21:33Z"
 }
