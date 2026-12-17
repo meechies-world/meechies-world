@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-16-competitor-gaps2",
+  "build": "2026-12-16-all-weakness",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps2-dec16.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-competitor-gaps2-dec16.zip",
-  "sha256": "4a339bf7229f7d29cbc34df27f2ef053a0f6647b03cb3287029b77445c7815aa",
-  "size": 270765,
-  "notes": "Finished competitor upgrade: brain-line captions on stage, deep-search instant ack and source card, capped auto-reconnect, Live Simulator button.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-all-weakness-dec16.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-all-weakness-dec16.zip",
+  "sha256": "a1b0b04e59257988c9841ad8ac4add1cc02f935a4fd5f538e355cd26ddb4de6d",
+  "size": 703408,
+  "notes": "All-weakness upgrade: games/search/TV spoken jobs wired, TV and search attach on Go LIVE, priority queue in classic dashboard, conflicting Quilt price refused everywhere, deep-search sources once, graphic inline, installer ships games, hardened build fixed.",
   "min_version": "1.0.0",
-  "released": "2026-12-16T23:15:04Z"
+  "released": "2026-12-17T01:14:27Z"
 }
