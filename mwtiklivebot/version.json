@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-emma-duplex2",
+  "build": "2026-12-20-music-sound",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-emma-duplex2-dec20.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-emma-duplex2-dec20.zip",
-  "sha256": "e8e143de14cb8b1b85990b600a621af3e59d589f9ba81e412bc2577f8fa5bec7",
-  "size": 836984,
-  "notes": "Emma-format full-duplex: listens while speaking, host barge-in, backchannel, gaze/expression, opinion and gift reactions, real-person stage.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-music-sound-dec20.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-music-sound-dec20.zip",
+  "sha256": "c830f2730572661bcc0f1cb4df1677f0ec813f598f21ca99eeff91ea097bb119",
+  "size": 849053,
+  "notes": "Music sound fix: TV sound auto-on, retry until player confirms unmuted, TAP FOR SOUND prompt, duck never sticks, DJ volume guards.",
   "min_version": "1.0.0",
-  "released": "2026-12-21T01:18:51Z"
+  "released": "2026-12-21T04:14:13Z"
 }
