@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-emma-duplex",
+  "build": "2026-12-20-emma-duplex2",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-emma-duplex-dec20.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-emma-duplex-dec20.zip",
-  "sha256": "3737d54a0dc56e3a860779d09020c42cdaa361b62bdf9861c1c8be035106c3ae",
-  "size": 836183,
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-emma-duplex2-dec20.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-emma-duplex2-dec20.zip",
+  "sha256": "e8e143de14cb8b1b85990b600a621af3e59d589f9ba81e412bc2577f8fa5bec7",
+  "size": 836984,
   "notes": "Emma-format full-duplex: listens while speaking, host barge-in, backchannel, gaze/expression, opinion and gift reactions, real-person stage.",
   "min_version": "1.0.0",
-  "released": "2026-12-21T01:09:07Z"
+  "released": "2026-12-21T01:18:51Z"
 }
