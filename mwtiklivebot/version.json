@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-alive-everywhere",
+  "build": "2026-12-20-upgrade-button",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-alive-everywhere-dec20-fixed.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-alive-everywhere-dec20-fixed.zip",
-  "sha256": "916ec7342aad06b2fdc87a0f70e3adf31dcc9315eb06fef0466a74f11caa5477",
-  "size": 746381,
-  "notes": "Alive everywhere: Armonia greets, reacts, moves lips and hosts like a real person on stage, dashboard and web.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-upgrade-button-dec20.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-upgrade-button-dec20.zip",
+  "sha256": "0ef0156039bc01828f44e65c6705cd40ced4dad8450f01a90884354853c89735",
+  "size": 797693,
+  "notes": "Gold Upgrade button on the status bar everywhere, updater installs in place with no installer or policy block, and Armonia lips move on stage, web and overlay.",
   "min_version": "1.0.0",
-  "released": "2026-12-20T18:23:25Z"
+  "released": "2026-12-21T00:10:12Z"
 }
