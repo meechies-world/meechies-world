@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-sentient-easy",
+  "build": "2026-12-21-lipsync-sync",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-sentient-easy-dec20.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-sentient-easy-dec20.zip",
-  "sha256": "2e4feb4b7c7c3c9682c3af08f358d412fc457b79340332ad171efd844072c1b4",
-  "size": 855921,
-  "notes": "Sentient Armonia: memory, opinions and mood carry over, no robot loop. Easy: music found by itself, one tap Play. Plus music sound fix.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-lipsync-sync-dec21.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-lipsync-sync-dec21.zip",
+  "sha256": "93fba599fe85dd20c18a01757e2bfcdac5423b3de3c62f07641fdb8cd9594798",
+  "size": 887451,
+  "notes": "Lip sync fixed: lips on the audio clock. Actions, head and body move with her words and emotion. YouTube TV fixed: embeds, requests, playback and sound.",
   "min_version": "1.0.0",
-  "released": "2026-12-21T04:44:54Z"
+  "released": "2026-12-21T05:04:28Z"
 }
