@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-tv-sync",
+  "build": "2026-12-20-real-person-stage",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-tv-sync-dec20.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-tv-sync-dec20.zip",
-  "sha256": "9d22c91515e01e03034a730e6c7a7d605a8a4ecf423368c27d2b5371e1aabcdb",
-  "size": 3072315,
-  "notes": "TV screens synced: same video, same second on every screen, pause/resume together, reload joins in sync.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-real-person-stage-dec20.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-real-person-stage-dec20.zip",
+  "sha256": "3c0368cdcb068e64164781cccd5bbd2d81164ef9339f3fe68494373830be3de0",
+  "size": 823904,
+  "notes": "Live stage real person: no stuck loop, varied clips, gaze blink head body gesture, talking during speech.",
   "min_version": "1.0.0",
-  "released": "2026-12-21T00:34:30Z"
+  "released": "2026-12-21T01:06:55Z"
 }
