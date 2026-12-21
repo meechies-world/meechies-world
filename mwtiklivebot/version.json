@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-upgrade-button",
+  "build": "2026-12-20-tv-sync",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-upgrade-button-dec20.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-upgrade-button-dec20.zip",
-  "sha256": "0ef0156039bc01828f44e65c6705cd40ced4dad8450f01a90884354853c89735",
-  "size": 797693,
-  "notes": "Gold Upgrade button on the status bar everywhere, updater installs in place with no installer or policy block, and Armonia lips move on stage, web and overlay.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-tv-sync-dec20.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-tv-sync-dec20.zip",
+  "sha256": "9d22c91515e01e03034a730e6c7a7d605a8a4ecf423368c27d2b5371e1aabcdb",
+  "size": 3072315,
+  "notes": "TV screens synced: same video, same second on every screen, pause/resume together, reload joins in sync.",
   "min_version": "1.0.0",
-  "released": "2026-12-21T00:10:12Z"
+  "released": "2026-12-21T00:34:30Z"
 }
