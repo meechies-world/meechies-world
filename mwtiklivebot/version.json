@@ -1,11 +1,11 @@
 {
-  "build": "2026-12-20-music-sound2",
+  "build": "2026-12-20-sentient-easy",
   "version": "1.2.3",
-  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-music-sound2-dec20.zip",
-  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-music-sound2-dec20.zip",
-  "sha256": "c1f8ba94b2b647bc4d8383bb39380c39299281e3a410ad70d499937db59fd282",
-  "size": 849863,
-  "notes": "Music sound fix: TV sound auto-on with retry + TAP FOR SOUND, duck never sticks, DJ Play/resume actually starts music, volume guards.",
+  "zip_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-sentient-easy-dec20.zip",
+  "download_url": "https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtiklivebot/mwtiklivebot-sentient-easy-dec20.zip",
+  "sha256": "2e4feb4b7c7c3c9682c3af08f358d412fc457b79340332ad171efd844072c1b4",
+  "size": 855921,
+  "notes": "Sentient Armonia: memory, opinions and mood carry over, no robot loop. Easy: music found by itself, one tap Play. Plus music sound fix.",
   "min_version": "1.0.0",
-  "released": "2026-12-21T04:31:17Z"
+  "released": "2026-12-21T04:44:54Z"
 }
