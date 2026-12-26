@@ -62,34 +62,114 @@ try{
  addEventListener("hashchange",sweep);
  setInterval(sweep,4000);
 }catch(_){}
-/* 4) Malik law 2026-12-14: scrolling past a feed video/post STOPS it —
-      pause when out of view, no audio bleeding. Native video/audio pause
-      (fires pause -> radio resumes via MW_videoSound). TikTok iframes are
-      cross-origin with no pause API: an interacted-with embed is blanked
-      out of view (guaranteed silence) and restored when scrolled back. */
+/* 4) Malik law 2026-12-14, tightened 2026-12-26: a feed video you are not
+      viewing gets PAUSED and MUTED — scrolled mostly out of view (<50%
+      visible), tab/page hidden, or feed view left. Native video/audio:
+      muted=true + pause() (pause -> radio resumes via MW_videoSound).
+      TikTok player iframes: official postMessage mute+pause. YouTube
+      embeds with enablejsapi=1: postMessage mute+pauseVideo. Any other
+      interacted-with embed has no pause API, so it is blanked out of view
+      (guaranteed silence) and restored muted, never autoplaying, when
+      scrolled back. Nothing auto-unmutes or auto-resumes on return — the
+      viewer taps play/sound themselves. Scope is #feed only: Suno radio
+      (#mw-radio-audio) and MWTV are never touched. */
 try{
  var feedIO=null;
  function feedRatio(el){var r=el.getBoundingClientRect();if(!r.height)return 0;var vh=window.innerHeight||document.documentElement.clientHeight||0;var vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));return vis/Math.min(r.height,vh||r.height);}
- function feedStop(el){
-  if(el.tagName==="VIDEO"||el.tagName==="AUDIO"){if(!el.paused){try{el.pause();}catch(_){}}return;}
-  if(el.tagName==="IFRAME"&&el.__mwArmed&&!el.__mwStopped){el.__mwStopped=true;el.__mwSrc=el.getAttribute("src")||el.__mwSrc||"";try{el.src="about:blank";}catch(_){}
-   try{if(!document.querySelectorAll("#feed video,#feed audio").length||![].some.call(document.querySelectorAll("#feed video,#feed audio"),function(m){return !m.paused&&!m.muted;})){if(window.MW_videoSound&&MW_videoSound.end)MW_videoSound.end();}}catch(_){}}
+ function feedEls(){return document.querySelectorAll("#feed video,#feed audio,#feed iframe");}
+ function feedRelease(){try{if(![].some.call(feedEls(),function(m){return m.tagName!=="IFRAME"&&!m.paused&&!m.muted;})){if(window.MW_videoSound&&MW_videoSound.end)MW_videoSound.end();}}catch(_){}}
+ function feedIframeCmd(el){
+  var src=el.__mwSrc||el.getAttribute("src")||"",win=null;
+  try{win=el.contentWindow;}catch(_){}
+  if(!win||!src||src==="about:blank")return false;
+  try{
+   if(/tiktok\.com\/player\//.test(src)){
+    win.postMessage({"x-tiktok-player":true,type:"mute"},"https://www.tiktok.com");
+    win.postMessage({"x-tiktok-player":true,type:"pause"},"https://www.tiktok.com");
+    return true;
+   }
+   if(/youtube(-nocookie)?\.com\/embed\//.test(src)&&/[?&]enablejsapi=1/.test(src)){
+    var origin=src.indexOf("youtube-nocookie")>-1?"https://www.youtube-nocookie.com":"https://www.youtube.com";
+    win.postMessage(JSON.stringify({event:"command",func:"mute",args:[]}),origin);
+    win.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),origin);
+    return true;
+   }
+  }catch(_){}
+  return false;
  }
- function feedBack(el){if(el.tagName==="IFRAME"&&el.__mwStopped&&el.__mwSrc){el.__mwStopped=false;try{el.src=el.__mwSrc;}catch(_){}}}
+ function feedStop(el){
+  if(el.tagName==="VIDEO"||el.tagName==="AUDIO"){
+   try{el.muted=true;}catch(_){}
+   if(!el.paused){try{el.pause();}catch(_){}}
+   feedRelease();
+   return;
+  }
+  if(el.tagName==="IFRAME"&&el.__mwArmed&&!el.__mwStopped){
+   el.__mwStopped=true;
+   el.__mwSrc=el.getAttribute("src")||el.__mwSrc||"";
+   if(!feedIframeCmd(el)){try{el.src="about:blank";}catch(_){}}
+   feedRelease();
+  }
+ }
+ function feedBack(el){
+  if(el.tagName!=="IFRAME"||!el.__mwStopped)return;
+  el.__mwStopped=false;
+  /* API-stopped embeds keep their src and stay paused+muted until tapped.
+     Blanked embeds come back muted with autoplay stripped. */
+  if(el.__mwSrc&&(el.getAttribute("src")||"")==="about:blank"){
+   var src=el.__mwSrc;
+   try{
+    var u=new URL(src,location.href);
+    u.searchParams.delete("autoplay");
+    if(/tiktok\.com\/player\//.test(src))u.searchParams.set("mute","1");
+    if(/youtube(-nocookie)?\.com\/embed\//.test(src))u.searchParams.set("mute","1");
+    src=u.toString();
+   }catch(_){}
+   try{el.src=src;}catch(_){}
+  }
+ }
+ function feedCheck(){
+  feedEls().forEach(function(el){
+   if(document.hidden||feedRatio(el)<0.5)feedStop(el);else feedBack(el);
+  });
+ }
  function feedScan(){
-  var els=document.querySelectorAll("#feed video,#feed audio,#feed iframe.ttvid");
-  els.forEach(function(el){
-   if(el.tagName==="IFRAME"&&!el.__mwArmWired){el.__mwArmWired=true;var arm=function(){el.__mwArmed=true;};el.addEventListener("pointerdown",arm,true);el.addEventListener("focus",arm,true);if(el.parentNode)el.parentNode.addEventListener("pointerdown",arm,true);}
+  feedEls().forEach(function(el){
+   if(el.tagName==="IFRAME"){
+    if(/[?&]autoplay=1/.test(el.getAttribute("src")||""))el.__mwArmed=true;
+    if(!el.__mwArmWired){
+     el.__mwArmWired=true;
+     var arm=function(){el.__mwArmed=true;};
+     el.addEventListener("pointerdown",arm,true);
+     el.addEventListener("focus",arm,true);
+     if(el.parentNode)el.parentNode.addEventListener("pointerdown",arm,true);
+    }
+   }
    if(feedIO&&!el.__mwFeedObserved){el.__mwFeedObserved=true;feedIO.observe(el);}
   });
  }
  if(window.IntersectionObserver){
-  feedIO=new IntersectionObserver(function(entries){entries.forEach(function(en){var el=en.target;if(!en.isIntersecting||feedRatio(el)<0.25)feedStop(el);else if(feedRatio(el)>=0.25)feedBack(el);});},{threshold:[0,0.25,0.5]});
-  var feedStart=function(){feedScan();try{new MutationObserver(feedScan).observe(document.documentElement,{childList:true,subtree:true});}catch(_){}};
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",feedStart);else feedStart();
-  setInterval(feedScan,4000);
+  feedIO=new IntersectionObserver(function(entries){entries.forEach(function(en){var el=en.target;if(document.hidden||!en.isIntersecting||feedRatio(el)<0.5)feedStop(el);else feedBack(el);});},{threshold:[0,0.5,1]});
  }
- window.MW_FEED_PAUSE={scan:feedScan,stop:feedStop,ratio:feedRatio};
+ var feedStart=function(){
+  feedScan();
+  try{new MutationObserver(feedScan).observe(document.documentElement,{childList:true,subtree:true});}catch(_){}
+  feedCheck();
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",feedStart);else feedStart();
+ setInterval(feedScan,4000);
+ document.addEventListener("visibilitychange",function(){if(document.hidden)feedEls().forEach(feedStop);});
+ addEventListener("pagehide",function(){feedEls().forEach(feedStop);});
+ addEventListener("hashchange",function(){setTimeout(feedCheck,60);});
+ /* Clicking into a cross-origin iframe blurs the parent window and makes
+    the iframe the active element — that counts as interacting with it. */
+ addEventListener("blur",function(){
+  try{
+   var a=document.activeElement;
+   if(a&&a.tagName==="IFRAME"&&a.closest&&a.closest("#feed"))a.__mwArmed=true;
+  }catch(_){}
+ });
+ window.MW_FEED_PAUSE={scan:feedScan,stop:feedStop,check:feedCheck,ratio:feedRatio};
 }catch(_){}
 window.MW_RADIO_WALL={sunoHost:SUNO_HOST,mainOnly:"grant-boy-suno-444",djSide:onDjSide};
 })();
