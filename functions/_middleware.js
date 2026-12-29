@@ -25,7 +25,7 @@ export async function onRequest(ctx) {
     return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
   }
   const ua = ctx.request.headers.get("user-agent") || "";
-  const allowed = url.pathname === "/robots.txt" || url.pathname.startsWith("/api/voice") || ASSISTANTS.test(ua) || (PREVIEW.test(ua) && !/Applebot-Extended|GoogleOther|Google-Extended/i.test(ua));
+  const allowed = url.pathname === "/robots.txt" || url.pathname.startsWith("/api/voice") || url.pathname.startsWith("/api/amani") || ASSISTANTS.test(ua) || (PREVIEW.test(ua) && !/Applebot-Extended|GoogleOther|Google-Extended/i.test(ua));
   if (!allowed && (AI_BOTS.test(ua) || !ua.trim())) {
     return new Response("Access denied. AI bots and scrapers are not allowed on Meechie's World.\n", {
       status: 403, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex, noai, noimageai", "cache-control": "no-store" },
