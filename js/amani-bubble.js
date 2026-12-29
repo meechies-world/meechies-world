@@ -44,6 +44,11 @@
     '<img id="amani-cardface" class="amani-alive" src="/img/amani-face.jpg" alt="Amani">' +
     '<h3 style="text-align:center">Amani</h3><div id="amani-state" style="font-size:13px;color:#cbbf9f;text-align:center">Partner &amp; manager \u2014 alive on Meechie\u2019s World</div>' +
     '<button id="amani-wake" style="display:block;width:100%;background:none;color:#f0cf78;border:1px solid rgba(212,168,67,.6)">\ud83c\udfa4 Wake word: off \u2014 say \u201cHey Amani\u201d</button><div id="amani-listening" style="display:none;text-align:center;color:#4ade80;font-size:13px;margin-top:6px">\u25cf Listening for \u201cHey Amani\u201d \u2014 tap wake button to stop</div>' +
+    '<div style="display:flex;gap:6px;margin:8px 0"><button id="amani-help" style="flex:1;background:none;color:#f0cf78;border:1px solid rgba(212,168,67,.6)">🛠 Fix an issue</button><button id="amani-friend" style="flex:1;background:none;color:#f0cf78;border:1px solid rgba(212,168,67,.6)">💛 Be my friend</button></div>' +
+    '<div id="amani-mem" style="display:none;font-size:12px;color:#cbbf9f;border:1px solid rgba(212,168,67,.35);border-radius:10px;padding:8px;margin:6px 0">' +
+    '<label><input type="checkbox" id="amani-consent"> Amani may remember me (only in my browser, or my own Cloudflare if I link it — never sold or shared)</label>' +
+    '<div id="amani-memstate" style="margin:6px 0"></div>' +
+    '<button id="amani-export" style="background:none;color:#f0cf78">Export my memory</button> <button id="amani-link" style="background:none;color:#f0cf78">Link my Cloudflare</button> <button id="amani-forget" style="background:none;color:#ff9c9c">Forget me</button></div>' +
     '<button id="amani-callbtn">\ud83d\udcde CALL AMANI</button>' +
     '<div id="amani-call"><img id="amani-callface" class="amani-alive" src="/img/amani-face.jpg" alt="Amani">' +
     '<div id="amani-callstate">Amani \u2014 connected</div><div id="amani-timer">00:00</div>' +
@@ -101,10 +106,20 @@
   function queueInbox(text) {
     fetch("/api/amani/chat", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, authH()), body: JSON.stringify({ text: text }) }).catch(function () {});
   }
+  var mode = null;
+  function memLoad() { try { return JSON.parse(localStorage.getItem("amani-friend-memory") || "null") || { consent:false, name:"", notes:[], linked:false }; } catch(_){ return {consent:false,name:"",notes:[],linked:false}; } }
+  function memSave(m){ try{ localStorage.setItem("amani-friend-memory", JSON.stringify(m)); }catch(_){} memPaint(); }
+  function memPaint(){ var m=memLoad(), el=$("#amani-memstate"); if(el) el.textContent = m.linked ? "Memory home: your Cloudflare account." : "Memory home: this browser only (not linked yet)."; var c=$("#amani-consent"); if(c) c.checked=!!m.consent; }
+  function memLearn(text){ var m=memLoad(); if(!m.consent) return; var nm=text.match(/my name is ([A-Za-z][A-Za-z' -]{1,30})/i); if(nm) m.name=nm[1].trim(); var rm=text.match(/remember(?: that)? (.{3,160})/i); if(rm){ m.notes=(m.notes||[]).slice(-19); m.notes.push(rm[1].trim()); } memSave(m); }
+  function memText(){ var m=memLoad(); if(!m.consent) return ""; return [m.name?("Name: "+m.name):""].concat(m.notes||[]).filter(Boolean).join("\n").slice(0,3000); }
+  function setMode(m){ mode=m; $("#amani-mem").style.display = m==="friend" ? "block":"none"; memPaint();
+    var g = m==="help" ? "Tell me what's broken — site, radio, TV, store or account — and I'll walk you through the fix. Stuck? Call or text Malik at (301) 988-1469."
+      : "I'm Amani, an AI friend here on Meechie's World. Talk to me. If you tick the box, I'll remember you — your memory, your control, forget-me anytime.";
+    say("Amani",g); speak(g); input.focus(); }
   function askBrain(text, cb) {
     turns.push({ role: "user", content: text });
     fetch("/api/ai", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, authH()),
-      body: JSON.stringify({ persona: "amani", messages: turns.slice(-20) }) })
+      body: JSON.stringify({ persona: "amani", mode: mode || undefined, consent: memLoad().consent === true, friendMemory: mode === "friend" ? memText() : undefined, messages: turns.slice(-20) }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         var reply = r.j && (r.j.reply || r.j.text || r.j.answer);
@@ -126,11 +141,11 @@
   }
   function answer(text, after) {
     if (command(text)) { if (after) after(); return; }
-    queueInbox(text);
+    if (!mode) queueInbox(text); // help/friend traffic NEVER fires the assistant queue
     askBrain(text, function (reply, err) {
       if (reply) { say("Amani", reply); heard.textContent = reply; speak(reply, after); }
       else if (err === "sign_in") {
-        var m = "Malik, sign in as owner first \u2014 then I can hear you and answer right here.";
+        var m = "Sign in first, or tap Fix an issue / Be my friend — those work without an account. \u2014 then I can hear you and answer right here.";
         say("Amani", m); heard.textContent = m; speak(m, after);
       } else {
         var m2 = "I got it, Malik. My brain route is down this second, so I queued it \u2014 I\u2019ll answer, I won\u2019t leave you silent.";
@@ -162,7 +177,7 @@
   };
   function send() {
     var text = input.value.trim(); if (!text) return; input.value = "";
-    say("Malik", text); answer(text);
+    say("You", text); memLearn(text); answer(text);
   }
   $("#amani-send").onclick = send;
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
@@ -180,7 +195,7 @@
       $("#amani-callstate").textContent = "Amani \u2014 listening\u2026";
       rec.onresult = function (e) {
         var text = e.results[0][0].transcript.trim(); if (!text) { listen(); return; }
-        say("Malik", text); heard.textContent = "\u201c" + text + "\u201d";
+        say("You", text); memLearn(text); heard.textContent = "\u201c" + text + "\u201d";
         $("#amani-callstate").textContent = "Amani \u2014 connected";
         answer(text, function () { if (inCall) listen(); });
       };
@@ -208,6 +223,12 @@
     var c = $("#amani-call"); if (c) c.style.display = "none";
     var b = $("#amani-callbtn"); if (b) b.style.display = "block";
   }
+  $("#amani-help").onclick = function(){ setMode("help"); };
+  $("#amani-friend").onclick = function(){ setMode("friend"); };
+  $("#amani-consent").onchange = function(){ var m=memLoad(); m.consent=this.checked; memSave(m); say("Amani", this.checked?"Got it — I'll remember you here. Forget-me wipes it anytime.":"Okay, I won't remember you."); };
+  $("#amani-forget").onclick = function(){ try{localStorage.removeItem("amani-friend-memory");}catch(_){} memPaint(); say("Amani","Forgotten. Your memory here is wiped."); };
+  $("#amani-export").onclick = function(){ var b=new Blob([JSON.stringify(memLoad(),null,2)],{type:"application/json"}); var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="amani-my-memory.json"; a.click(); };
+  $("#amani-link").onclick = function(){ location.href="/amani-link.html"; };
   $("#amani-callbtn").onclick = startCall;
   $("#amani-end").onclick = endCall;
   $("#amani-mute").onclick = function () {

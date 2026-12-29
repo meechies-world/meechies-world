@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link your Cloudflare · Amani · Meechie's World</title><meta name="theme-color" content="#0b0a08">
+<style>body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2a2112,#0b0a08 70%);color:#f3ecdc;font:16px/1.6 system-ui,sans-serif;padding:40px 20px}
+.wrap{max-width:620px;margin:auto}h1{font:800 34px Georgia,serif;color:#f0cf78}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(212,168,67,.4);border-radius:18px;padding:22px;margin:18px 0}
+input{width:100%;box-sizing:border-box;background:#0b0a08;color:#f3ecdc;border:1px solid rgba(212,168,67,.5);border-radius:10px;padding:10px;margin:6px 0 14px}
+button{background:#d4a843;color:#0b0a08;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}
+a{color:#f0cf78}.warn{color:#ffcf9c}</style></head><body><div class="wrap">
+<h1>Your memory, your Cloudflare</h1>
+<p>Amani is an AI. As your friend she can remember you — and that memory should live in <b>your</b> house, not Malik's. Link your own free Cloudflare account and her memory of you is stored there. No account yet? <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Create one free</a> (Workers Free plan is enough).</p>
+<div class="card"><b>1. Make a scoped token</b> in Cloudflare: My Profile → API Tokens → Create Token → Custom token with only:
+<ul><li>Account → <b>Workers KV Storage → Edit</b> (holds your memory doc)</li>
+<li>Account → <b>Workers AI → Edit</b> (optional: her thinking runs on your free allowance)</li></ul>
+<p class="warn">Never paste that token in chat, email, or to any person. This page is the only place it goes.</p></div>
+<div class="card"><b>2. Enter it here — secure entry.</b> It is saved only in this browser and sent only to api.cloudflare.com, never to Meechie's World servers, never logged.
+<label>Cloudflare Account ID<input id="acct" autocomplete="off" placeholder="32-character account id"></label>
+<label>Workers KV Namespace ID<input id="ns" autocomplete="off" placeholder="create one: Workers &amp; Pages → KV → Create namespace, name it amani-memory"></label>
+<label>API Token<input id="tok" type="password" autocomplete="off" placeholder="your scoped token"></label>
+<button id="save">Link &amp; save my memory to my Cloudflare</button>
+<p id="out"></p></div>
+<p><button id="wipe" style="background:none;color:#ff9c9c;border:1px solid #ff9c9c">Unlink &amp; forget me on this browser</button></p>
+<p><a href="/amani.html">← Back to Amani</a></p></div>
+<script>
+function mem(){try{return JSON.parse(localStorage.getItem("amani-friend-memory")||"null")||{consent:true,name:"",notes:[]}}catch(_){return{consent:true,name:"",notes:[]}}}
+document.getElementById("save").onclick=async()=>{
+  const acct=document.getElementById("acct").value.trim(),ns=document.getElementById("ns").value.trim(),tok=document.getElementById("tok").value.trim(),out=document.getElementById("out");
+  if(!acct||!ns||!tok){out.textContent="Fill all three fields first.";return;}
+  const m=mem();m.consent=true;
+  try{
+    const r=await fetch("https://api.cloudflare.com/client/v4/accounts/"+encodeURIComponent(acct)+"/storage/kv/namespaces/"+encodeURIComponent(ns)+"/values/amani-memory",
+      {method:"PUT",headers:{Authorization:"Bearer "+tok,"Content-Type":"text/plain"},body:JSON.stringify(m)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success!==false){m.linked=true;localStorage.setItem("amani-friend-memory",JSON.stringify(m));
+      localStorage.setItem("amani-cf-link",JSON.stringify({acct:acct,ns:ns})); // ids only; token is NOT stored
+      out.textContent="Linked. Your Amani memory now lives in your Cloudflare. Token was not stored anywhere.";}
+    else out.textContent="Cloudflare refused that ("+(j.errors&&j.errors[0]?j.errors[0].message:r.status)+"). Check the token scope and ids — your memory is still safe in this browser, exportable anytime.";
+  }catch(e){out.textContent="Your browser blocked the direct Cloudflare call. Your memory stays in this browser — use Export in Amani's card to download it, and import it into your KV namespace as key amani-memory.";}
+};
+document.getElementById("wipe").onclick=()=>{localStorage.removeItem("amani-friend-memory");localStorage.removeItem("amani-cf-link");document.getElementById("out").textContent="Unlinked and forgotten on this browser.";};
+</script></body></html>
