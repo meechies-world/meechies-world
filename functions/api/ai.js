@@ -151,7 +151,8 @@ export async function onRequestPost({ request, env: baseEnv, waitUntil }) {
     // Meechie's memory systems, and her lane stays separate (owner, 2026-11-03).
     if (!(await lim("amani", 3600, 60)) || !(await lim("amani-day", 86400, 300)))
       return json({ reply: "You've chatted with Amani a lot this hour. Take a short break and try again later.", limited: true, persona: "amani" });
-    const outA = await answerAmani(env, turns, { origin: new URL(request.url).origin, token });
+    const ownerA = await isAdmin(env, me.id).catch(() => false);
+    const outA = await answerAmani(env, turns, { origin: new URL(request.url).origin, token, owner: ownerA });
     return json(outA, outA.error ? 503 : 200);
   }
   // fair-use limit: 60 questions an hour, 300 a day per member (the reply explains it, so every chat box shows it)
