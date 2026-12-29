@@ -139,7 +139,7 @@ footer img{width:110px;display:block;margin:0 auto 10px}
     <label>Package<select name="pkg"><option>Not sure yet</option><option>Starter</option><option>Business</option><option>Store / Custom</option></select></label>
     <label class="full">What do you want on your website?<textarea name="need" rows="4" placeholder="Services, prices, photos, booking, online store..."></textarea></label>
     <label class="full">Do you have a website or Facebook page now? <input name="now" placeholder="Paste a link, or say none"></label>
-    <div class="full sendrow"><button class="btn" type="submit" data-how="email">📧 Email my request</button><button class="btn ghost" type="submit" data-how="text">💬 Text my request</button><a class="btn ghost" href="tel:+17249706015">📞 Call (724) 970-6015</a></div>
+    <div class="full sendrow"><button class="btn" type="submit" data-how="email">📧 Email my request</button><button class="btn ghost" type="submit" data-how="text">💬 Text my request</button><a class="btn ghost" href="tel:+13019881469">📞 Call (301) 988-1469</a></div>
     <p class="full msg" id="qmsg" aria-live="polite"></p>
   </form>
 </div></section>
@@ -155,7 +155,7 @@ footer img{width:110px;display:block;margin:0 auto 10px}
 <footer><div class="wrap">
   <img src="/img/crest.svg" alt="Meechie's World Inc crest">
   <p><b>Meechie's World Inc</b> · Websites · Music &amp; Media · Legal Document Preparation</p>
-  <p><a href="mailto:meechiesworldinc@aol.com">meechiesworldinc@aol.com</a> · <a href="tel:+17249706015">(724) 970-6015</a></p>
+  <p><a href="mailto:meechiesworldinc@aol.com">meechiesworldinc@aol.com</a> · <a href="tel:+13019881469">(301) 988-1469</a></p>
   <p><a href="/">Join the Meechie's World community</a> · <a href="/privacy">Privacy</a></p>
 </div></footer>
 
@@ -171,7 +171,7 @@ footer img{width:110px;display:block;margin:0 auto 10px}
     if (!d.phone && !d.email) { msg.textContent = "Add a phone number or email so I can reach you."; return; }
     const body = ["Website quote request", "Name: " + d.name, "Business: " + d.biz, d.type && "Type: " + d.type, "Package: " + d.pkg,
       d.phone && "Phone: " + d.phone, d.email && "Email: " + d.email, d.now && "Current site/Facebook: " + d.now, d.need && "What I want: " + d.need].filter(Boolean).join("\n");
-    if (how === "text") location.href = "sms:+17249706015?&body=" + encodeURIComponent(body);
+    if (how === "text") location.href = "sms:+13019881469?&body=" + encodeURIComponent(body);
     else location.href = "mailto:meechiesworldinc@aol.com?subject=" + encodeURIComponent("Website quote: " + d.biz) + "&body=" + encodeURIComponent(body);
     msg.textContent = "Your " + (how === "text" ? "text" : "email") + " app should open with your request filled in. Just tap Send. Thank you!";
   });
