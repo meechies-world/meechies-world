@@ -404,7 +404,7 @@ async function rest(request, env) {
       const where = [], args = [];
       for (const c of ["coll", "path", "owner"]) { const v = f(c); if (v !== undefined) { where.push(c + " = ?"); args.push(String(v)); } }
       // reports are private to the sender and Meechie; the phone-alert channel only to Meechie (same as the old database)
-      if (!(await isAdmin(env, uid))) { where.push("(coll <> 'reports' or owner = ?)", "path <> 'site/alerts'", "coll <> 'pushsubs'", "path not like 'brain/calls/%'", "path not like 'brain/texts/%'", "path not in ('brain/amani','brain/roster','brain/bus')", "(path not like 'brain/member/%' or owner = ?)"); args.push(uid || "-", uid || "-"); }
+      if (!(await isAdmin(env, uid))) { where.push("(coll <> 'reports' or owner = ?)", "path <> 'site/alerts'", "coll <> 'pushsubs'", "path not like 'brain/calls/%'", "path not like 'brain/texts/%'", "path not in ('brain/amani','brain/roster','brain/bus','brain/amani-inbox','brain/amani-queue')", "(path not like 'brain/member/%' or owner = ?)"); args.push(uid || "-", uid || "-"); }
       const W = where.length ? " where " + where.join(" and ") : "";
       /* D1 BURN FIX F5 (2026-11-07, AUDIT3): the counts memo was 60 s
        * per isolate, so the member count (social.js asks every 2 min

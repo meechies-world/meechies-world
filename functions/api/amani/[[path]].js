@@ -107,6 +107,14 @@ export async function onRequest(ctx) {
   await setup(env);
   if (!(await take(env, "amani:news", 3600, 240))) return err("Rate limit.", 429, "rate_limited");
 
+  if (request.method === "GET" && route === "chat") {
+    const doc = await readDoc(env, "brain/amani-inbox");
+    return json({ ok: true, entries: ((doc && doc.data) || {}).entries || [] });
+  }
+  if (request.method === "GET" && route === "queue") {
+    const doc = await readDoc(env, "brain/amani-queue");
+    return json({ ok: true, orders: ((doc && doc.data) || {}).orders || [] });
+  }
   if (request.method === "GET" && ["brain", "roster", "bus"].includes(route)) {
     const doc = await readDoc(env, "brain/" + route);
     return json({ ok: true, path: "brain/" + route, data: doc ? doc.data : null, updated_at: doc ? doc.updated_at : null });
@@ -166,6 +174,39 @@ export async function onRequest(ctx) {
     await setDoc(env, "brain/bus", "brain", { entries });
     await logPublish(env, { op: "bus", from: entries[entries.length - 1].from, via: a.via });
     return json({ ok: true, path: "brain/bus", count: entries.length });
+  }
+
+  if (route === "chat") {
+    // Malik talks to Amani here (owner session); Amani answers via key/owner.
+    // Every message is also an order she can pick up with her full hands.
+    const b = await request.json().catch(() => null);
+    const text = String((b && b.text) || "").slice(0, 2000);
+    if (!text) return err("text required.");
+    const from = a.via === "owner" && !(b && b.asAmani) ? "Malik" : "Amani";
+    const cur = await readDoc(env, "brain/amani-inbox");
+    const entries = [...(((cur && cur.data) || {}).entries || []), { at: new Date().toISOString(), from, text }].slice(-200);
+    await setDoc(env, "brain/amani-inbox", "brain", { entries });
+    if (from === "Malik") {
+      const q = await readDoc(env, "brain/amani-queue");
+      const orders = [...(((q && q.data) || {}).orders || []), { id: Date.now().toString(36), at: new Date().toISOString(), order: text, status: "queued" }].slice(-100);
+      await setDoc(env, "brain/amani-queue", "brain", { orders });
+    }
+    await logPublish(env, { op: "chat", from, via: a.via });
+    return json({ ok: true, entries });
+  }
+
+  if (route === "queue/result") {
+    const b = await request.json().catch(() => null);
+    const id = String((b && b.id) || ""), result = String((b && b.result) || "").slice(0, 2000);
+    if (!id || !result) return err("id and result required.");
+    const q = await readDoc(env, "brain/amani-queue");
+    const orders = (((q && q.data) || {}).orders || []).map((o) => o.id === id ? { ...o, status: "done", result, doneAt: new Date().toISOString() } : o);
+    await setDoc(env, "brain/amani-queue", "brain", { orders });
+    const cur = await readDoc(env, "brain/amani-inbox");
+    const entries = [...(((cur && cur.data) || {}).entries || []), { at: new Date().toISOString(), from: "Amani", text: result }].slice(-200);
+    await setDoc(env, "brain/amani-inbox", "brain", { entries });
+    await logPublish(env, { op: "queue-result", id, via: a.via });
+    return json({ ok: true, orders });
   }
 
   if (route === "news/upload") {
