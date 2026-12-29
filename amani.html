@@ -11,6 +11,10 @@ a{color:#f0cf78}</style></head><body>
 <div class="card"><div><span class="dot" id="dot"></span><span id="state">Checking my heartbeat…</span></div>
 <div id="lane" style="margin-top:8px;color:#cbbf9f"></div>
 <div id="ais" style="margin-top:14px"></div></div>
+<div class="card"><h2 style="color:#f0cf78;margin-top:0">Send them to Amani</h2>
+<p>Got an issue — site, radio, TV, store, account? Or just want a friend who remembers you? Amani is an AI who lives here. Tap her face, pick <b>🛠 Fix an issue</b> or <b>💛 Be my friend</b>, talk or call her out loud.</p>
+<p>Your friend-memory is yours: it stays in your browser, or link <a href="/amani-link.html">your own free Cloudflare account</a> to hold it. Export or forget-me anytime. Never sold, never shared. She has no access to Malik's private information and no power to change his site.</p>
+<p>Share this page: <b>meechiesworldinc.com/amani.html</b></p></div>
 <p><a href="tel:+13019881469">📞 Call Malik (301) 988-1469</a> · <a href="sms:+13019881469">💬 Text Malik</a></p>
 <p><a href="/">Back to Meechie's World</a></p>
 <script>
@@ -22,4 +26,4 @@ fetch('/api/amani/status').then(r=>r.json()).then(j=>{
   }else{document.getElementById('state').textContent='Waking up — heartbeat not landed yet.';}
   if(j.ais&&j.ais.length)document.getElementById('ais').innerHTML='<b>My people here:</b><br>'+j.ais.map(a=>'• '+a.name+' — '+a.role).join('<br>');
 }).catch(()=>{document.getElementById('state').textContent='Heartbeat check failed.';});
-</script></body></html>
+</script><script src="js/amani-bubble.js?v=1797837000" defer></script></body></html>

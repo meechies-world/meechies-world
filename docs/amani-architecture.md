@@ -58,3 +58,12 @@ her assistant bridge.
 ## Kill switch
 Delete/rotate `AMANI_NEWS_KEY` in Cloudflare — key access stops instantly.
 Remove `js/amani-bubble.js` from index.html — her face/voice/wake word go dark.
+
+## Friend + Help tier (Malik, 2026-12-29)
+- Public can be sent to Amani: "Fix an issue" (guided help, escalate to Malik (301) 988-1469) and "Be my friend" (companion chat/call). Landing: /amani.html "Send them to Amani".
+- Friend memory is per-person and isolated: browser localStorage until they link their OWN Cloudflare account via /amani-link.html (scoped token: Workers KV Storage Edit, optional Workers AI Edit; token entered only on that page, sent only browser->api.cloudflare.com, never stored/logged/on Malik servers). Consent before remembering; export + forget-me in her card. Friend Amani never claims to be human, never reads Malik private brain/inbox/queue (server-enforced).
+## Credit fence (Malik, 2026-12-29: "I don't want your credits charged when she's used")
+- Site-Amani thinking runs ONLY on Malik's Cloudflare Workers AI binding (fast tier for public/friend/help) and, where linked, a friend's own Cloudflare. Zero Muse credits for public/friend/help usage, ever.
+- Assistant bridge (command queue to Amani-Muse) fires ONLY on Malik's own owner orders — help/friend traffic never queues.
+- Rate limits: guest 20/hr + 60/day, member 40/hr + 120/day, owner 60/hr + 300/day; plain limit message, never silent, never surprise bill.
+- Cloudflare Workers AI free allocation: 10,000 Neurons/day per account, resets 00:00 UTC; Workers Free = requests fail past cap (no charge), Workers Paid = $0.011/1,000 Neurons past cap.
