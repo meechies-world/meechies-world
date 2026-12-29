@@ -107,7 +107,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         var reply = r.j && (r.j.reply || r.j.text || r.j.answer);
-        if (r.ok && reply) { turns.push({ role: "assistant", content: reply }); cb(reply); }
+        if (r.ok && reply) { turns.push({ role: "assistant", content: reply }); $("#amani-state").textContent = r.j.tier === "owner" ? "Full Amani \u2014 owner" : "Amani \u2014 your host on Meechie\u2019s World"; cb(reply); }
         else if (r.j && r.j.error === "sign_in") cb(null, "sign_in");
         else cb(null, "down");
       }).catch(function () { cb(null, "down"); });
