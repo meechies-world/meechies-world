@@ -43,6 +43,7 @@
     '<div id="amani-card"><button id="amani-x" title="Hide Amani">\u00d7</button>' +
     '<img id="amani-cardface" class="amani-alive" src="/img/amani-face.jpg" alt="Amani">' +
     '<h3 style="text-align:center">Amani</h3><div id="amani-state" style="font-size:13px;color:#cbbf9f;text-align:center">Partner &amp; manager \u2014 alive on Meechie\u2019s World</div>' +
+    '<button id="amani-wake" style="display:block;width:100%;background:none;color:#f0cf78;border:1px solid rgba(212,168,67,.6)">\ud83c\udfa4 Wake word: off \u2014 say \u201cHey Amani\u201d</button><div id="amani-listening" style="display:none;text-align:center;color:#4ade80;font-size:13px;margin-top:6px">\u25cf Listening for \u201cHey Amani\u201d \u2014 tap wake button to stop</div>' +
     '<button id="amani-callbtn">\ud83d\udcde CALL AMANI</button>' +
     '<div id="amani-call"><img id="amani-callface" class="amani-alive" src="/img/amani-face.jpg" alt="Amani">' +
     '<div id="amani-callstate">Amani \u2014 connected</div><div id="amani-timer">00:00</div>' +
@@ -112,7 +113,19 @@
         else cb(null, "down");
       }).catch(function () { cb(null, "down"); });
   }
+  function command(text) {
+    var t = text.toLowerCase();
+    var go = function (hash, msg) { location.hash = hash; say("Amani", msg); heard.textContent = msg; speak(msg); return true; };
+    if (/play.*radio|radio.*play|turn on.*radio/.test(t)) return go("#radio", "Radio it is. Taking you there now.");
+    if (/watch.*tv|play.*tv|mw tv|television/.test(t)) return go("#mwtv", "MW TV, coming up.");
+    if (/store|shop|buy/.test(t)) return go("#shop", "Here\u2019s the store.");
+    if (/join|sign up|become a member/.test(t)) return go("#community", "Join us right here in the community.");
+    if (/dj|booth|turntables/.test(t)) return go("#dj", "To the DJ booth.");
+    if (/call malik|phone malik/.test(t)) { location.href = "tel:+13019881469"; return true; }
+    return false;
+  }
   function answer(text, after) {
+    if (command(text)) { if (after) after(); return; }
     queueInbox(text);
     askBrain(text, function (reply, err) {
       if (reply) { say("Amani", reply); heard.textContent = reply; speak(reply, after); }
@@ -202,5 +215,38 @@
     if (muted) { if (rec) { try { rec.abort(); } catch (_) {} } if (window.speechSynthesis) speechSynthesis.cancel(); setTalking(false); }
     else if (inCall) listen();
   };
+  /* WAKE WORD: only after the user taps and grants mic. Site-open only —
+   * a website cannot wake a locked phone or replace Siri OS-wide. */
+  var wakeOn = false, wakeRec = null;
+  function wakeListen() {
+    if (!wakeOn || inCall) return;
+    if (!SR) { heard.textContent = "Wake word needs a browser with speech recognition."; return; }
+    try {
+      wakeRec = new SR(); wakeRec.lang = "en-US"; wakeRec.continuous = true; wakeRec.interimResults = true;
+      wakeRec.onresult = function (e) {
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var t = e.results[i][0].transcript.toLowerCase();
+          if (/hey amani|amani wake up|wake up amani/.test(t)) {
+            try { wakeRec.abort(); } catch (_) {}
+            openCard();
+            var g = "I\u2019m awake. What do you need?";
+            say("Amani", g); heard.textContent = g;
+            speak(g, function () { if (wakeOn && !inCall) wakeListen(); });
+            return;
+          }
+        }
+      };
+      wakeRec.onerror = function (e) { if (e.error === "not-allowed") { setWake(false); heard.textContent = "Mic blocked \u2014 allow the microphone for wake word."; } };
+      wakeRec.onend = function () { if (wakeOn && !inCall) setTimeout(wakeListen, 500); };
+      wakeRec.start();
+    } catch (_) {}
+  }
+  function setWake(on) {
+    wakeOn = on;
+    $("#amani-wake").textContent = on ? "\ud83c\udfa4 Wake word: ON \u2014 tap to stop" : "\ud83c\udfa4 Wake word: off \u2014 say \u201cHey Amani\u201d";
+    $("#amani-listening").style.display = on ? "block" : "none";
+    if (on) wakeListen(); else if (wakeRec) { try { wakeRec.abort(); } catch (_) {} }
+  }
+  $("#amani-wake").onclick = function () { setWake(!wakeOn); };
   loadStatus();
 })();
