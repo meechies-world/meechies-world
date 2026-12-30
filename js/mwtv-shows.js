@@ -56,7 +56,7 @@ var total=S.reduce(function(a,x){return a+x.d;},0);
 function slot(now){var t=((now/1000)%total+total)%total,acc=0;
  for(var i=0;i<S.length;i++){if(t<acc+S[i].d)return{i:i,off:t-acc,left:acc+S[i].d-t};acc+=S[i].d;}
  return{i:0,off:0,left:S[0].d};}
-var manual=-1,cur=-1,lastGuide=-1,errStreak=0,mnVisible=true,warmed=-1;
+var manual=-1,cur=-1,lastGuide=-1,errStreak=0,mnVisible=true,warmed=-1,soundOn=false,radioWas=false;
 function isTw(){return location.hash.indexOf("mwtv")>-1||(document.body&&document.body.dataset.view==="mwtv");}
 function paintGuide(c){
  if(c===lastGuide)return; lastGuide=c;
@@ -102,7 +102,7 @@ function play(i,off){
  /* featured video never competes with the TV */
  var fv=document.getElementById("fv");if(fv&&!fv.paused&&isTw())fv.pause();
  var x=S[i];cur=i;manual=i;warmed=-1;
- v.loop=false;v.muted=v.id==="mw-shows-video"?true:v.muted;v.preload="auto";
+ v.loop=false;v.muted=!soundOn;v.volume=1;v.preload="auto";
  v.removeAttribute("poster");wire(v);
  var same=v.dataset.mwshow===x.u;
  if(!same){v.dataset.mwshow=x.u;v.src=x.u;
@@ -134,7 +134,17 @@ function tick(){
  /* resume only — NEVER re-seek (re-seek = skipping); buffering keeps playing state */
  if(v.paused&&!v.ended&&v.readyState>=2){var p=v.play();if(p&&p.catch)p.catch(function(){});}
 }
+function setSound(on){soundOn=on;var v=active();
+ if(on){radioWas=!!(window.MW_LIVE_DECKS&&MW_LIVE_DECKS.isPlaying&&MW_LIVE_DECKS.isPlaying());
+  if(radioWas)MW_LIVE_DECKS.pause("tv");}
+ if(v){v.muted=!on;v.volume=1;if(on){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+ if(!on&&radioWas&&window.MW_LIVE_DECKS)MW_LIVE_DECKS.start();
+ if(!on)radioWas=false;
+ var b=document.getElementById("tw-sound");
+ if(b)b.textContent=on?"\uD83D\uDD0A TV sound on \u2014 tap to mute":"\uD83D\uDD07 TV sound off \u2014 tap for sound";}
 document.addEventListener("click",function(e){
+ var sb=e.target.closest&&e.target.closest("#tw-sound");
+ if(sb){e.preventDefault();setSound(!soundOn);return;}
  var a=e.target.closest&&e.target.closest("[data-mwshow]");
  if(a){e.preventDefault();play(+a.dataset.mwshow,0);return;}
  var g=e.target.closest&&e.target.closest("#tw-guidebtn,#tw-what");
