@@ -109,6 +109,8 @@ export async function onRequestPost({ request, env: baseEnv, waitUntil }) {
   if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
   const guestAmani = !me && body.persona === "amani" && (body.mode === "help" || body.mode === "friend");
   if (!me && !guestAmani) return json({ error: "sign_in" }, 401);
+  // guests get Amani's help/friend chat only — never Double-check (paid Claude) or the other model kinds
+  if (!me && (body.verify || body.model)) return json({ error: "sign_in" }, 401);
   if (body.verify && typeof body.verify === "object") { // "Double-check" button: a second opinion on one answer
     // fair-use limit (the double-check can use the paid Claude AI): 10 an hour, 40 a day per member
     if (!(await lim("verify", 3600, 10)) || !(await lim("verify-day", 86400, 40)))

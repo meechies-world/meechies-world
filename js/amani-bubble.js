@@ -269,5 +269,20 @@
     if (on) wakeListen(); else if (wakeRec) { try { wakeRec.abort(); } catch (_) {} }
   }
   $("#amani-wake").onclick = function () { setWake(!wakeOn); };
+  /* Phones-first rule: never stack on the other floating buttons (AI chat,
+   * Messenger, Jarvis). Sit just above whichever of them are under her. */
+  function clearFloats() {
+    if (!wrap.isConnected) return;
+    var me = faceWrap.getBoundingClientRect(), bottom = 86;
+    ["ai-fab", "mx-fab", "mw-jarvis-fab"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.hidden) return;
+      var s = getComputedStyle(el); if (s.display === "none" || s.visibility === "hidden") return;
+      var r = el.getBoundingClientRect(); if (!r.width || r.right < me.left || r.left > me.right) return;
+      bottom = Math.max(bottom, Math.round(innerHeight - r.top + 10));
+    });
+    wrap.style.bottom = bottom + "px";
+    card.style.maxHeight = Math.max(240, innerHeight - bottom - 84) + "px"; card.style.overflowY = "auto";
+  }
+  clearFloats(); setInterval(clearFloats, 1500); addEventListener("resize", clearFloats);
   loadStatus();
 })();
