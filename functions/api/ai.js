@@ -100,14 +100,17 @@ export async function onRequestPost({ request, env: baseEnv, waitUntil }) {
   // keys the owner locked in on the Video Studio's API Keys page fill any gap the dashboard leaves
   const env = await withVault(baseEnv, ["ANTHROPIC_API_KEY", "TAVILY_API_KEY"]);
   const token = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!token) return json({ error: "sign_in" }, 401);
-  // the site's own sign-in (mw_ session tokens), not the old Supabase one
-  const me = await userFrom(request, env);
-  if (!me) return json({ error: "sign_in" }, 401);
-  const lim = async (k, w, m) => cfTake(env, "ai-" + k + ":" + me.id, w, m);
+  const me = token ? await userFrom(request, env).catch(() => null) : null;
+  const ip = request.headers.get("cf-connecting-ip") || "guest";
+  const limId = me ? me.id : "ip:" + ip;
+  const lim = async (k, w, m) => cfTake(env, "ai-" + k + ":" + limId, w, m);
 
   let body; try { body = await request.json(); } catch (_) { return json({ error: "bad_request" }, 400); }
   if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
+  const guestAmani = !me && body.persona === "amani" && (body.mode === "help" || body.mode === "friend");
+  if (!me && !guestAmani) return json({ error: "sign_in" }, 401);
+  // guests get Amani's help/friend chat only — never Double-check (paid Claude) or the other model kinds
+  if (!me && (body.verify || body.model)) return json({ error: "sign_in" }, 401);
   if (body.verify && typeof body.verify === "object") { // "Double-check" button: a second opinion on one answer
     // fair-use limit (the double-check can use the paid Claude AI): 10 an hour, 40 a day per member
     if (!(await lim("verify", 3600, 10)) || !(await lim("verify-day", 86400, 40)))
@@ -137,7 +140,7 @@ export async function onRequestPost({ request, env: baseEnv, waitUntil }) {
      an action ask falls through to the normal brain untouched, and an
      action ask never dies on the chat allowance below. */
   {
-    const intent = HANDS.handsIntent(turns[turns.length - 1].content);
+    const intent = me ? HANDS.handsIntent(turns[turns.length - 1].content) : null; // guests: no hands, no queue
     if (intent) {
       const owner = await isAdmin(env, me.id).catch(() => false);
       const r = await HANDS.handsAct(env, { role: owner ? "owner" : "member", uid: me.id, name: me.name || "" }, intent, { origin: new URL(request.url).origin, fetchFn: fetch, cookie: request.headers.get("cookie") || "", aiText: (p) => HANDS.handsAiText(env, p) });
@@ -149,9 +152,16 @@ export async function onRequestPost({ request, env: baseEnv, waitUntil }) {
     // Amani's chat (her own view): her persona, her own fair-use bucket, and
     // deliberately NO question log and NO member-memory fold — those are
     // Meechie's memory systems, and her lane stays separate (owner, 2026-11-03).
-    if (!(await lim("amani", 3600, 60)) || !(await lim("amani-day", 86400, 300)))
-      return json({ reply: "You've chatted with Amani a lot this hour. Take a short break and try again later.", limited: true, persona: "amani" });
-    const outA = await answerAmani(env, turns, { origin: new URL(request.url).origin, token });
+    // Credit fence (Malik 2026-12-29): public/friend/help runs ONLY on his
+    // Cloudflare Workers AI binding, fast tier, tight buckets — zero Muse
+    // credits, and the assistant command queue never fires from this traffic.
+    const ownerA = me ? await isAdmin(env, me.id).catch(() => false) : false;
+    const hr = ownerA ? 60 : me ? 40 : 20, day = ownerA ? 300 : me ? 120 : 60;
+    if (!(await lim("amani", 3600, hr)) || !(await lim("amani-day", 86400, day)))
+      return json({ reply: "I have hit my free thinking limit for now — no charge, no bill, it resets soon. Try again in a bit, or call/text Malik at (301) 988-1469 if it is urgent.", limited: true, persona: "amani" });
+    const mode = body.mode === "help" || body.mode === "friend" ? body.mode : undefined;
+    const friendMemory = (!ownerA && body.consent === true && typeof body.friendMemory === "string") ? body.friendMemory.slice(0, 3000) : undefined;
+    const outA = await answerAmani(env, turns, { origin: new URL(request.url).origin, token, owner: ownerA, mode, friendMemory });
     return json(outA, outA.error ? 503 : 200);
   }
   // fair-use limit: 60 questions an hour, 300 a day per member (the reply explains it, so every chat box shows it)

@@ -1,0 +1,31 @@
+{
+ "ais": [
+  {
+   "name": "Amani",
+   "role": "PRIMARY \u2014 her own person, host of the site AIs; partner and manager, talk/wake/host/news/roster lanes; calls her assistant (Amani-in-Muse) via command queue when she needs full-tool help",
+   "voice": "Voice 3 (avocado_v2:vdc_6534)",
+   "lane": "operation + news + host",
+   "primary": true
+  },
+  {
+   "name": "Meechie AI",
+   "role": "Site brain and station hands \u2014 TV/radio, Show Studio desk",
+   "voice": "Malik's own voice lane",
+   "lane": "station"
+  },
+  {
+   "name": "Armonia",
+   "role": "Black-and-gold MW Live Studio AI co-host",
+   "voice": "en-US-AriaNeural",
+   "lane": "live studio"
+  },
+  {
+   "name": "Angel hosts",
+   "role": "Grant Boy Records angel voices on songs and news pieces",
+   "voice": "per-angel",
+   "lane": "music + news"
+  }
+ ],
+ "bus": "brain/bus \u2014 Amani hosts the friendship bus; every AI Malik uploads is added to the roster and befriended the same way. Assistant bridge: Amani-in-Muse works for site-Amani via brain/amani-queue, reports back to her, she delivers to Malik.",
+ "law": "Malik 2026-12-29: Make her her own then with u as assistant if she needs help."
+}

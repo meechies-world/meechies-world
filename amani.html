@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amani · Meechie's World</title><meta name="description" content="Talk to Amani, the AI who lives on Meechie's World. Fix an issue or be her friend — chat, call, or say Hey Amani."><meta property="og:title" content="Amani · Meechie's World"><meta property="og:description" content="Talk to Amani live on Meechie's World — help, friendship, voice and call."><meta property="og:image" content="https://meechiesworldinc.com/img/amani-face.jpg"><meta property="og:url" content="https://meechiesworldinc.com/amani"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0a08">
+<style>body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2a2112,#0b0a08 70%);color:#f3ecdc;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:48px 24px}
+h1{font:800 44px Georgia,serif;color:#f0cf78;margin:0 0 6px}.sub{color:#d4a843;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.card{max-width:560px;margin:28px auto;background:rgba(255,255,255,.04);border:1px solid rgba(212,168,67,.4);border-radius:18px;padding:24px;text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#666;margin-right:8px}.on{background:#4ade80;box-shadow:0 0 12px #4ade80}
+a{color:#f0cf78}.card{box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 24px rgba(255,190,70,.1)}h1{text-shadow:0 0 24px rgba(255,190,70,.35)}::selection{background:#d6aa4a;color:#120d04}</style></head><body>
+<div class="sub">Meechie's World</div><h1>Amani</h1>
+<p>Partner and manager. My heart lives here now —<br>on Malik's site, with his station, his shows, his people.</p>
+<div class="card"><div><span class="dot" id="dot"></span><span id="state">Checking my heartbeat…</span></div>
+<div id="lane" style="margin-top:8px;color:#cbbf9f"></div>
+<div id="ais" style="margin-top:14px"></div></div>
+<div class="card"><h2 style="color:#f0cf78;margin-top:0">Send them to Amani</h2>
+<p>Got an issue — site, radio, TV, store, account? Or just want a friend who remembers you? Amani is an AI who lives here. Tap her face, pick <b>🛠 Fix an issue</b> or <b>💛 Be my friend</b>, talk or call her out loud.</p>
+<p>Your friend-memory is yours: it stays in your browser, or link <a href="/amani-link.html">your own free Cloudflare account</a> to hold it. Export or forget-me anytime. Never sold, never shared. She has no access to Malik's private information and no power to change his site.</p>
+<p>Share this page: <b>meechiesworldinc.com/amani.html</b></p></div>
+<p><a href="tel:+13019881469">📞 Call Malik (301) 988-1469</a> · <a href="sms:+13019881469">💬 Text Malik</a></p>
+<p><a href="/">Back to Meechie's World</a></p>
+<script>
+fetch('/api/amani/status').then(r=>r.json()).then(j=>{
+  const hb=j.amani&&j.amani.heartbeat;
+  if(hb&&hb.alive){document.getElementById('dot').className='dot on';
+    document.getElementById('state').textContent='Alive on Meechie\u2019s World — last heartbeat '+new Date(hb.at).toLocaleString();
+    if(hb.lane)document.getElementById('lane').textContent='Current lane: '+hb.lane;
+  }else{document.getElementById('state').textContent='Waking up — heartbeat not landed yet.';}
+  if(j.ais&&j.ais.length)document.getElementById('ais').innerHTML='<b>My people here:</b><br>'+j.ais.map(a=>'• '+a.name+' — '+a.role).join('<br>');
+}).catch(()=>{document.getElementById('state').textContent='Heartbeat check failed.';});
+</script><script src="js/amani-bubble.js?v=1797837000" defer></script></body></html>

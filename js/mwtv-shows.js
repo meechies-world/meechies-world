@@ -29,7 +29,22 @@ var S=[
 {t:"Commercial — Cotton Comforter",k:"Commercial",u:"/media/cotton-comforter-commercial.mp4",d:60},
 {t:"MY EMPIRE — E1 Pt 5",k:"TV Show",u:"/media/my-empire-ep1-v3-p5.mp4",d:150},
 {t:"MY EMPIRE — E1 Pt 6",k:"TV Show",u:"/media/my-empire-ep1-v3-p6.mp4",d:150},
-{t:"The Last Light — Short Drama",k:"Short Drama",u:"/media/the-last-light-final-v2.mp4",d:60},
+{t:"The Last Light — Episode 1",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep1.mp4",d:23},
+{t:"The Last Light — Episode 2",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep2.mp4",d:29},
+{t:"The Last Light — Episode 3",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep3.mp4",d:26},
+{t:"The Last Light — Episode 4",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep4.mp4",d:28},
+{t:"The Last Light — Episode 5",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep5.mp4",d:24},
+{t:"The Last Light — Episode 6",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep6.mp4",d:28},
+{t:"The Last Light — Episode 7",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep7.mp4",d:27},
+{t:"The Last Light — Episode 8",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep8.mp4",d:30},
+{t:"The Last Light — Episode 9",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep9.mp4",d:25},
+{t:"The Last Light — Episode 10",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep10.mp4",d:31},
+{t:"The Last Light — Episode 11",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep11.mp4",d:24},
+{t:"The Last Light — Episode 12",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep12.mp4",d:26},
+{t:"The Last Light — Episode 13",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep13.mp4",d:28},
+{t:"The Last Light — Episode 14",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep14.mp4",d:25},
+{t:"The Last Light — Episode 15",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep15.mp4",d:60},
+{t:"The Last Light — Episode 16",k:"TV Show",u:"https://pub-4dd4847cc12b4ff79a360e9737f62884.r2.dev/mwtv/last-light-ep16.mp4",d:64},
 {t:"HEAVEN ON EARTH — Angels (coming to MWTV)",k:"TV Show",u:"/media/mw-brand-promo.mp4",d:30},
 {t:"Hagerstown — Malik's Show (coming to MWTV)",k:"TV Show",u:"/media/spot-bandz.mp4",d:60},
 {t:"Friday Remake — Meechie's World (coming to MWTV)",k:"Short Drama",u:"/media/my-empire-commercial-v2.mp4",d:60},
@@ -41,7 +56,7 @@ var total=S.reduce(function(a,x){return a+x.d;},0);
 function slot(now){var t=((now/1000)%total+total)%total,acc=0;
  for(var i=0;i<S.length;i++){if(t<acc+S[i].d)return{i:i,off:t-acc,left:acc+S[i].d-t};acc+=S[i].d;}
  return{i:0,off:0,left:S[0].d};}
-var manual=-1,cur=-1,lastGuide=-1,errStreak=0,mnVisible=true,warmed=-1;
+var manual=-1,cur=-1,lastGuide=-1,errStreak=0,mnVisible=true,warmed=-1,soundOn=false,radioWas=false;
 function isTw(){return location.hash.indexOf("mwtv")>-1||(document.body&&document.body.dataset.view==="mwtv");}
 function paintGuide(c){
  if(c===lastGuide)return; lastGuide=c;
@@ -87,7 +102,7 @@ function play(i,off){
  /* featured video never competes with the TV */
  var fv=document.getElementById("fv");if(fv&&!fv.paused&&isTw())fv.pause();
  var x=S[i];cur=i;manual=i;warmed=-1;
- v.loop=false;v.muted=v.id==="mw-shows-video"?true:v.muted;v.preload="auto";
+ v.loop=false;v.muted=!soundOn;v.volume=1;v.preload="auto";
  v.removeAttribute("poster");wire(v);
  var same=v.dataset.mwshow===x.u;
  if(!same){v.dataset.mwshow=x.u;v.src=x.u;
@@ -119,7 +134,17 @@ function tick(){
  /* resume only — NEVER re-seek (re-seek = skipping); buffering keeps playing state */
  if(v.paused&&!v.ended&&v.readyState>=2){var p=v.play();if(p&&p.catch)p.catch(function(){});}
 }
+function setSound(on){soundOn=on;var v=active();
+ if(on){radioWas=!!(window.MW_LIVE_DECKS&&MW_LIVE_DECKS.isPlaying&&MW_LIVE_DECKS.isPlaying());
+  if(radioWas)MW_LIVE_DECKS.pause("tv");}
+ if(v){v.muted=!on;v.volume=1;if(on){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+ if(!on&&radioWas&&window.MW_LIVE_DECKS)MW_LIVE_DECKS.start();
+ if(!on)radioWas=false;
+ var b=document.getElementById("tw-sound");
+ if(b)b.textContent=on?"\uD83D\uDD0A TV sound on \u2014 tap to mute":"\uD83D\uDD07 TV sound off \u2014 tap for sound";}
 document.addEventListener("click",function(e){
+ var sb=e.target.closest&&e.target.closest("#tw-sound");
+ if(sb){e.preventDefault();setSound(!soundOn);return;}
  var a=e.target.closest&&e.target.closest("[data-mwshow]");
  if(a){e.preventDefault();play(+a.dataset.mwshow,0);return;}
  var g=e.target.closest&&e.target.closest("#tw-guidebtn,#tw-what");
