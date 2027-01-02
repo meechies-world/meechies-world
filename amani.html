@@ -24,6 +24,7 @@ fetch('/api/amani/status').then(r=>r.json()).then(j=>{
     document.getElementById('state').textContent='Alive on Meechie\u2019s World — last heartbeat '+new Date(hb.at).toLocaleString();
     if(hb.lane)document.getElementById('lane').textContent='Current lane: '+hb.lane;
   }else{document.getElementById('state').textContent='Waking up — heartbeat not landed yet.';}
-  if(j.ais&&j.ais.length)document.getElementById('ais').innerHTML='<b>My people here:</b><br>'+j.ais.map(a=>'• '+a.name+' — '+a.role).join('<br>');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if(j.ais&&j.ais.length)document.getElementById('ais').innerHTML='<b>My people here:</b><br>'+j.ais.map(a=>'• '+esc(a.name)+' — '+esc(a.role)).join('<br>');
 }).catch(()=>{document.getElementById('state').textContent='Heartbeat check failed.';});
-</script><script src="js/amani-bubble.js?v=1797837000" defer></script></body></html>
+</script><script src="js/amani-bubble.js?v=1798891158" defer></script></body></html>
