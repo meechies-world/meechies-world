@@ -284,5 +284,7 @@
     card.style.maxHeight = Math.max(240, innerHeight - bottom - 84) + "px"; card.style.overflowY = "auto";
   }
   clearFloats(); setInterval(clearFloats, 1500); addEventListener("resize", clearFloats);
+  // the other buttons move when the view changes (e.g. leaving Messages) — re-check right away, not up to 1.5 s later
+  addEventListener("hashchange", function () { [60, 350, 800].forEach(function (ms) { setTimeout(clearFloats, ms); }); });
   loadStatus();
 })();
